@@ -37,7 +37,7 @@ extends HudElement {
     private String buildText() {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         Watermark p1d01p2 = ModuleManager.WATERMARK;
-        StringBuilder stringBuilder = new StringBuilder("@nativevm");
+        StringBuilder stringBuilder = new StringBuilder("XD VISUALS");
         if (p1d01p2.k()) {
             if (p1d01p2.showFps.get()) {
                 stringBuilder.append(" / ").append(Math.round(minecraftClient.getCurrentFps())).append(" fps");
