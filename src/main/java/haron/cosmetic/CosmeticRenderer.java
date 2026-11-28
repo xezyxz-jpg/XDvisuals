@@ -46,7 +46,9 @@ public final class CosmeticRenderer {
     }
 
     public static WheelchairCosmeticModel wheelchairModel() {
-        int n = 314;
+        if (wheelchair == null) {
+            wheelchair = new WheelchairCosmeticModel();
+        }
         return wheelchair;
     }
 
@@ -59,7 +61,9 @@ public final class CosmeticRenderer {
     }
 
     public static RabbitCosmeticModel rabbitModel() {
-        int n = 902;
+        if (rabbit == null) {
+            rabbit = new RabbitCosmeticModel();
+        }
         return rabbit;
     }
 
@@ -122,6 +126,9 @@ public final class CosmeticRenderer {
     }
 
     private static Cosmetics module() {
+        if (module == null) {
+            module = CosmeticModuleAccess.get();
+        }
         return module;
     }
 
