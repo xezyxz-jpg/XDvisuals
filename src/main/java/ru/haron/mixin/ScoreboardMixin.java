@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 public class ScoreboardMixin
 implements MinecraftClientAccess {
     @Unique
-    private static final Text FAKE_TITLE = Text.literal((String)"@nativevm");
+    private static final Text FAKE_TITLE = Text.literal((String)"XD VISUALS");
     @Unique
     private static volatile boolean cachedHideTitle = false;
     @Unique
