@@ -24,9 +24,6 @@ extends ijsfy3 {
     private static final float AVATAR_BG_SIZE = 22.0f;
     private static final float AVATAR_RADIUS = 7.0f;
     private static final int FONT_SIZE = 14;
-    private static final String TG_PREFIX;
-    private static final String TG_HARON;
-    private static final String TG_VISUALS;
 
     public void renderStandalone(MatrixStack matrixStack, ShapeRenderer s7swsm2, float f, float f2, float f3) {
         if (f3 < 0.01f) {
@@ -93,10 +90,8 @@ extends ijsfy3 {
         float f2 = v6hnga2.a("fps");
         float f3 = v6hnga2.a(String.valueOf(this.getPingMs()));
         float f4 = v6hnga2.a("ms");
-        float f5 = v6hnga2.a("t.me/ ");
-        float f6 = v6hnga2.a("nativevm");
-        float f7 = v6hnga2.a("");
-        float f8 = 19.0f + f + 3.0f + f2 + 8.0f + 1.0f + 8.0f + 10.0f + f3 + 3.0f + f4 + 8.0f + 1.0f + 8.0f + f5 + f6 + f7 + 6.0f;
+        float brandWidth = v6hnga2.a("XD VISUALS");
+        float f8 = 19.0f + f + 3.0f + f2 + 8.0f + 1.0f + 8.0f + 10.0f + f3 + 3.0f + f4 + 8.0f + 1.0f + 8.0f + brandWidth + 6.0f;
         return 38.0f + f8 - 12.0f;
     }
 
@@ -106,9 +101,6 @@ extends ijsfy3 {
     }
 
     static {
-        TG_PREFIX = "t.me/ ";
-        TG_HARON = "nativevm";
-        TG_VISUALS = "";
         TEXT_WHITE = new Color(245, 240, 235, 255);
         TEXT_DIM = new Color(180, 150, 130, 220);
         AVATAR_COLOR = new Color(255, 255, 255, 255);
@@ -149,10 +141,7 @@ extends ijsfy3 {
         f13 = this.drawPart(v6hnga2, "ms", f13, f8, TEXT_DIM, f5, matrixStack);
         this.drawSeparator(s7swsm2, matrixStack, f13 += v6hnga2.a("ms") + 8.0f, f6, this.a(pryrvd.a(pryrvd.ACCENT, 70), f5));
         f13 += 9.0f;
-        f13 = this.drawPart(v6hnga2, "t.me/ ", f13, f7, TEXT_DIM, f5, matrixStack);
-        f13 += v6hnga2.a("t.me/ ");
-        f13 = this.drawPart(v6hnga2, "nativevm", f13, f7, pryrvd.ACCENT, f5, matrixStack);
-        this.drawPart(v6hnga2, "", f13 += v6hnga2.a("nativevm"), f7, TEXT_WHITE, f5, matrixStack);
+        this.drawPart(v6hnga2, "XD VISUALS", f13, f7, pryrvd.ACCENT, f5, matrixStack);
     }
 
     @Override
