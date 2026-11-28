@@ -3,7 +3,8 @@ package haron.module;
 public enum ModuleCategory {
     VISUALS("Visuals"),
     HUD("HUD"),
-    UTILITIES("Utilities");
+    UTILITIES("Utilities"),
+    COSMETICS("Косметика");
 
     private final String displayName;
 
@@ -19,4 +20,3 @@ public enum ModuleCategory {
         return this.displayName;
     }
 }
-
