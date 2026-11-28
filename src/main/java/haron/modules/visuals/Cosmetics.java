@@ -7,7 +7,7 @@ import haron.settings.NumberSetting;
 import haron.settings.ModeSetting;
 import haron.settings.BooleanSetting;
 
-@ModuleInfo(a="Cosmetics", b="Rabbit / Wheelchair cosmetics on self", c=ModuleCategory.VISUALS)
+@ModuleInfo(a="Cosmetics", b="Косметика персонажа: модели и внешний вид", c=ModuleCategory.COSMETICS)
 public class Cosmetics
 extends HaronModule {
     private final ModeSetting model = new ModeSetting("Модель", new String[]{"Кролик", "Коляска"}, "Кролик");
@@ -38,4 +38,3 @@ extends HaronModule {
         return this.size.get();
     }
 }
-
