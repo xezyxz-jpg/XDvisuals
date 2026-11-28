@@ -24,7 +24,7 @@ implements MinecraftClientAccess {
     @Final
     private String string;
     @Unique
-    private static final String FAKE_NICK = "Haron";
+    private static final String FAKE_NICK = "XDvisuals";
     @Unique
     private static final Pattern holyWorldPattern = Pattern.compile("(СолоЛайт|ДуоЛайт|ТриоЛайт|КланЛайт)\\s*#(\\d{1,2})");
     @Unique
@@ -137,10 +137,10 @@ implements MinecraftClientAccess {
         }
         Matcher matcher = holyWorldPattern.matcher(str);
         if (matcher.find()) {
-            return matcher.replaceAll("@nativevm");
+            return matcher.replaceAll("XD VISUALS");
         }
         Matcher matcher2 = funTimePattern.matcher(str);
-        return matcher2.find() ? matcher2.replaceAll("@nativevm") : str;
+        return matcher2.find() ? matcher2.replaceAll("XD VISUALS") : str;
     }
 }
 
