@@ -22,11 +22,9 @@ public class Haron
 implements Runnable,
 ThreadFactory,
 ClientModInitializer {
-    public static final String CLIENT_VERSION = "2.0.1";
-    private static final String TELEGRAM_BOT_URL = "https://t.me/nativevm";
-    private static final String TELEGRAM_CHANNEL_URL = "https://t.me/nativevm";
-    public static final String CLIENT_NAME = "haron";
-    private static final Logger LOGGER = LogManager.getLogger((String)"haron");
+    public static final String CLIENT_VERSION = "1.0.2";
+    public static final String CLIENT_NAME = "XDvisuals";
+    private static final Logger LOGGER = LogManager.getLogger((String)"XDvisuals");
     private static final Haron instance = new Haron();
     private ShapeRenderer render;
     private Screen clickGui;
@@ -43,11 +41,11 @@ ClientModInitializer {
             LOGGER.info("[Haron] Client stop — saving config");
             LocalConfigManager.get().flushSaveNow("client-stop");
         });
-        LOGGER.info("Haron initialized");
+        LOGGER.info("XDvisuals initialized");
     }
 
     public static String getBackendUrl() {
-        return "https://t.me/nativevm";
+        return "https://github.com/xezyxz-jpg/XDvisuals";
     }
 
     public static String getDirectApiUrl() {
@@ -85,17 +83,17 @@ ClientModInitializer {
         this.render = new ShaderShapeRenderer();
         HudServices.initialize();
         ModuleManager.init();
-        LOGGER.info("[Haron] Loading config (dir: {})", (Object)LocalConfigManager.get().configDirectory());
+        LOGGER.info("[XDvisuals] Loading config (dir: {})", (Object)LocalConfigManager.get().configDirectory());
         try {
             LocalConfigManager.get().init();
-            LOGGER.info("[Haron] Config load finished");
+            LOGGER.info("[XDvisuals] Config load finished");
         }
         catch (Exception exception) {
-            LOGGER.warn("[Haron] Config load failed", (Throwable)exception);
+            LOGGER.warn("[XDvisuals] Config load failed", (Throwable)exception);
         }
         this.clickGui = new ClickGuiScreen();
         this.init = true;
-        LOGGER.info("Haron Java GUI initialized");
+        LOGGER.info("XDvisuals Java GUI initialized");
     }
 
     @Override
