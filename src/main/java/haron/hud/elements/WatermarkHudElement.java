@@ -50,7 +50,7 @@ extends HudElement {
                 }
             }
         }
-        return stringBuilder.toString();
+        return stringBuilder.toString().replace("t.me/nativevm", "").replace("@nativevm", "").trim();
     }
 
     public WatermarkHudElement(float f, float f2) {
