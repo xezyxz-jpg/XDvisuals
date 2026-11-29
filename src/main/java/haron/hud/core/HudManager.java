@@ -27,7 +27,7 @@ import java.util.stream.Collectors;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.util.math.MatrixStack;
 import org.lwjgl.glfw.GLFW;
-import ru.haron.Haron;
+import ru.haron.XDvisuals;
 
 public class HudManager {
     private static final int r = 50;
@@ -233,7 +233,7 @@ public class HudManager {
      */
     public void a(MatrixStack matrixStack) {
         ShapeRenderer s7swsm2;
-        if (this.b.world == null || this.b.player == null || (s7swsm2 = Haron.getInstance().getRender()) == null) {
+        if (this.b.world == null || this.b.player == null || (s7swsm2 = XDvisuals.getInstance().getRender()) == null) {
             return;
         }
         ScaledGuiProjection.a(2.0);
