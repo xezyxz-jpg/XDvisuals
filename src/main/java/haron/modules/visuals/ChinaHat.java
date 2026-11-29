@@ -27,7 +27,7 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import org.joml.Matrix4f;
 
-@ModuleInfo(a="China Hat", b="Draws a cone hat above players.", c=ModuleCategory.VISUALS)
+@ModuleInfo(a="Китайская шляпа", b="Анимированная шляпа над головой игрока.", c=ModuleCategory.COSMETICS)
 public class ChinaHat
 extends HaronModule {
     private static final int SEGMENTS = 90;
