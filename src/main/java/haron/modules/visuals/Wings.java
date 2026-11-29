@@ -23,7 +23,7 @@ import net.minecraft.util.math.RotationAxis;
 import net.minecraft.util.math.Vec3d;
 import org.joml.Matrix4f;
 
-@ModuleInfo(a="Wings", b="Добавляет игроку детализированные анимированные крылья", c=ModuleCategory.VISUALS)
+@ModuleInfo(a="Крылья", b="Детализированные анимированные крылья", c=ModuleCategory.COSMETICS)
 public final class Wings
 extends HaronModule {
     private static final float[][] WING_SHAPE = new float[][]{{0.08f, 0.1f}, {0.28f, 0.34f}, {0.56f, 0.82f}, {0.86f, 0.3f}, {1.14f, 0.46f}, {1.24f, 0.04f}, {1.02f, -0.18f}, {1.18f, -0.64f}, {0.86f, -0.46f}, {0.8f, -0.98f}, {0.54f, -0.74f}, {0.3f, -1.16f}, {0.1f, -0.54f}};
