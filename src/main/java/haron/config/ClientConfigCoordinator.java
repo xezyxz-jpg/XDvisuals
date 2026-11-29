@@ -54,7 +54,7 @@ import java.util.function.Consumer;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
 import org.apache.logging.log4j.LogManager;
-import ru.haron.Haron;
+import ru.haron.XDvisuals;
 
 public class ClientConfigCoordinator {
     private static final int b = 30;
@@ -78,17 +78,17 @@ public class ClientConfigCoordinator {
         if (string != null) {
             try {
                 DockPosition dockPosition = DockPosition.valueOf(string);
-                Screen screen = Haron.getInstance().getClickGui();
+                Screen screen = XDvisuals.getInstance().getClickGui();
                 if (screen instanceof ClickGuiScreen) {
                     ClickGuiScreen xm1fpp2 = (ClickGuiScreen)screen;
                     xm1fpp2.setDock(dockPosition);
                 }
             }
             catch (IllegalArgumentException illegalArgumentException) {
-                Haron.getLOGGER().warn(ClientConfigCoordinator.$sf$0(string));
+                XDvisuals.getLOGGER().warn(ClientConfigCoordinator.$sf$0(string));
             }
             catch (Exception exception) {
-                Haron.getLOGGER().error("crypt", (Throwable)exception);
+                XDvisuals.getLOGGER().error("crypt", (Throwable)exception);
             }
         }
     }
@@ -105,7 +105,7 @@ public class ClientConfigCoordinator {
             }
         }
         catch (Exception exception) {
-            Haron.getLOGGER().error("[Haron] friends load failed", (Throwable)exception);
+            XDvisuals.getLOGGER().error("[Haron] friends load failed", (Throwable)exception);
         }
     }
 
@@ -147,14 +147,14 @@ public class ClientConfigCoordinator {
 
     private String s() {
         try {
-            Screen screen = Haron.getInstance().getClickGui();
+            Screen screen = XDvisuals.getInstance().getClickGui();
             if (screen instanceof ClickGuiScreen) {
                 ClickGuiScreen xm1fpp2 = (ClickGuiScreen)screen;
                 return xm1fpp2.getDock().name();
             }
         }
         catch (Exception exception) {
-            Haron.getLOGGER().error("crypt", (Throwable)exception);
+            XDvisuals.getLOGGER().error("crypt", (Throwable)exception);
         }
         return "crypt";
     }
@@ -167,7 +167,7 @@ public class ClientConfigCoordinator {
                     gv8nup.a(new eq8z6w(nafzlb2.a(), nafzlb2.b(), nafzlb2.c(), nafzlb2.d(), new Color(nafzlb2.e()), oo89jz.valueOf(nafzlb2.f())));
                 }
                 catch (Exception exception) {
-                    Haron.getLOGGER().error(ClientConfigCoordinator.$sf$0(nafzlb2.a()), (Throwable)exception);
+                    XDvisuals.getLOGGER().error(ClientConfigCoordinator.$sf$0(nafzlb2.a()), (Throwable)exception);
                 }
             }
         }
@@ -275,7 +275,7 @@ public class ClientConfigCoordinator {
                     ((ItemHighlightSetting)object).a(new Color(bw3xj62.h()));
                 }
                 catch (Exception exception) {
-                    Haron.getLOGGER().error(ClientConfigCoordinator.$sf$0(mmdapc2.f()), (Throwable)exception);
+                    XDvisuals.getLOGGER().error(ClientConfigCoordinator.$sf$0(mmdapc2.f()), (Throwable)exception);
                 }
             }
         }
@@ -370,7 +370,7 @@ public class ClientConfigCoordinator {
                 bw3xj62.a(rangeSetting.a());
                 bw3xj62.a(rangeSetting.e());
             } else {
-                Haron.getLOGGER().warn("crypt", (Object)mmdapc2.getClass().getSimpleName(), (Object)mmdapc2.f());
+                XDvisuals.getLOGGER().warn("crypt", (Object)mmdapc2.getClass().getSimpleName(), (Object)mmdapc2.f());
             }
             hashMap.put(mmdapc2.f(), bw3xj62);
         }
@@ -449,7 +449,7 @@ public class ClientConfigCoordinator {
             }
         }
         catch (Exception exception) {
-            Haron.getLOGGER().error("[Haron] friends save failed", (Throwable)exception);
+            XDvisuals.getLOGGER().error("[Haron] friends save failed", (Throwable)exception);
         }
         return arrayList;
     }
