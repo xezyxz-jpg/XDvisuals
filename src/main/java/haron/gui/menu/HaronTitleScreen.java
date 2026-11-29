@@ -347,7 +347,7 @@ extends Screen {
     }
 
     private void drawStevePreview(DrawContext context) {
-        Identifier skin = DefaultSkinHelper.getTexture();
+        Identifier skin = DefaultSkinHelper.getSteve().texture();
         int scale = 5;
         int baseX = (int)(this.screenW() * 0.70f);
         int baseY = (int)(this.screenH() * 0.22f);
