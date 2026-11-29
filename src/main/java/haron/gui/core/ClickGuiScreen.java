@@ -43,7 +43,7 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
-import ru.haron.Haron;
+import ru.haron.XDvisuals;
 
 public class ClickGuiScreen
 extends Screen {
@@ -455,7 +455,7 @@ extends Screen {
 
     public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
         MatrixStack matrixStack = context.getMatrices();
-        ShapeRenderer s7swsm2 = Haron.getInstance().getRender();
+        ShapeRenderer s7swsm2 = XDvisuals.getInstance().getRender();
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         s7swsm2.a(0.0f, 0.0f, (float)minecraftClient.getWindow().getScaledWidth(), (float)minecraftClient.getWindow().getScaledHeight(), DOCK_BACKDROP, matrixStack);
     }
@@ -623,7 +623,7 @@ extends Screen {
             float f6 = 131.0f;
             float f7 = this.getGuiX();
             float f8 = this.getGuiY();
-            ShapeRenderer s7swsm2 = Haron.getInstance().getRender();
+            ShapeRenderer s7swsm2 = XDvisuals.getInstance().getRender();
             HaronIcons.get("crypt");
             if (this.isSwitching && this.animationState.d()) {
                 this.isSwitching = false;
@@ -742,7 +742,7 @@ extends Screen {
     }
 
     public ClickGuiScreen() {
-        super((Text)Text.literal((String)"Haron"));
+        super((Text)Text.literal((String)"XDvisuals"));
         this.currentTabType = ClickGuiTabType.MODULES;
         this.animationState = new AnimatedValue();
         this.openAnim = new AnimatedValue();
