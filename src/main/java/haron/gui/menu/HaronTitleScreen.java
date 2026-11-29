@@ -21,7 +21,7 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import ru.haron.Haron;
+import ru.haron.XDvisuals;
 
 public class HaronTitleScreen
 extends Screen {
@@ -228,7 +228,7 @@ extends Screen {
         float f3;
         Object object;
         MatrixStack matrixStack = drawContext.getMatrices();
-        ShapeRenderer s7swsm2 = Haron.getInstance().getRender();
+        ShapeRenderer s7swsm2 = XDvisuals.getInstance().getRender();
         if (s7swsm2 == null) {
             super.render(drawContext, n, n2, f);
             return;
