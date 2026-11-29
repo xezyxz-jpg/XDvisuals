@@ -18,7 +18,7 @@ import net.minecraft.client.gui.screen.Screen;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-public class Haron
+public class XDvisuals
 implements Runnable,
 ThreadFactory,
 ClientModInitializer {
@@ -27,7 +27,7 @@ ClientModInitializer {
     private static final String TELEGRAM_CHANNEL_URL = "https://t.me/nativevm";
     public static final String CLIENT_NAME = "XDvisuals";
     private static final Logger LOGGER = LogManager.getLogger((String)"XDvisuals");
-    private static final Haron instance = new Haron();
+    private static final XDvisuals instance = new XDvisuals();
     private ShapeRenderer render;
     private Screen clickGui;
     private boolean init = false;
@@ -40,7 +40,7 @@ ClientModInitializer {
             LocalConfigManager.get().flushSaveNow("disconnect");
         });
         ClientLifecycleEvents.CLIENT_STOPPING.register(minecraftClient -> {
-            LOGGER.info("[Haron] Client stop — saving config");
+            LOGGER.info("[XDvisuals] Client stop — saving config");
             LocalConfigManager.get().flushSaveNow("client-stop");
         });
         LOGGER.info("XDvisuals initialized");
@@ -75,7 +75,7 @@ ClientModInitializer {
     public void run() {
     }
 
-    public static Haron getInstance() {
+    public static XDvisuals getInstance() {
         return instance;
     }
 
@@ -85,13 +85,13 @@ ClientModInitializer {
         this.render = new ShaderShapeRenderer();
         HudServices.initialize();
         ModuleManager.init();
-        LOGGER.info("[Haron] Loading config (dir: {})", (Object)LocalConfigManager.get().configDirectory());
+        LOGGER.info("[XDvisuals] Loading config (dir: {})", (Object)LocalConfigManager.get().configDirectory());
         try {
             LocalConfigManager.get().init();
-            LOGGER.info("[Haron] Config load finished");
+            LOGGER.info("[XDvisuals] Config load finished");
         }
         catch (Exception exception) {
-            LOGGER.warn("[Haron] Config load failed", (Throwable)exception);
+            LOGGER.warn("[XDvisuals] Config load failed", (Throwable)exception);
         }
         this.clickGui = new ClickGuiScreen();
         this.init = true;

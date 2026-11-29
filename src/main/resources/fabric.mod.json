@@ -5,7 +5,7 @@
   "name": "XDvisuals",
   "environment": "client",
   "entrypoints": {
-    "client": ["ru.haron.Haron"]
+    "client": ["ru.haron.XDvisuals"]
   },
   "mixins": ["xdvisuals.mixins.json"],
   "depends": {
