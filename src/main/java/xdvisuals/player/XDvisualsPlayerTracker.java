@@ -36,6 +36,7 @@ public final class XDvisualsPlayerTracker {
     private static final Logger LOGGER = LogManager.getLogger("XDvisualsPlayerTracker");
     private static final XDvisualsPlayerTracker INSTANCE = new XDvisualsPlayerTracker();
     private static final long HEARTBEAT_INTERVAL_MS = 5_000L;
+    private static final String DEFAULT_SERVICE_URL = "https://xdvisuals-2.onrender.com";
     private static final Set<String> PRESENT_PLAYERS = ConcurrentHashMap.newKeySet();
 
     private final HttpClient http = HttpClient.newBuilder()
@@ -116,7 +117,8 @@ public final class XDvisualsPlayerTracker {
             try (var reader = Files.newBufferedReader(config, StandardCharsets.UTF_8)) {
                 properties.load(reader);
             }
-            String configured = properties.getProperty("service_url", "").trim();
+            String configured = properties.getProperty("service_url", DEFAULT_SERVICE_URL).trim();
+            if (configured.isEmpty()) configured = DEFAULT_SERVICE_URL;
             if (!configured.isEmpty()) {
                 URI uri = URI.create(configured.endsWith("/") ? configured : configured + "/");
                 if (!"https".equalsIgnoreCase(uri.getScheme()) && !"http".equalsIgnoreCase(uri.getScheme())) {
