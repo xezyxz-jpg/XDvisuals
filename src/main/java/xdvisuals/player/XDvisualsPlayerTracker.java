@@ -108,9 +108,8 @@ public final class XDvisualsPlayerTracker {
             if (Files.notExists(config)) {
                 Files.createDirectories(config.getParent());
                 Files.writeString(config,
-                        "# XDvisuals presence service URL. Example: https://presence.example.com\n"
-                        + "# Leave empty to disable cross-client TAB icons.\n"
-                        + "service_url=\n",
+                        "# XDvisuals presence service URL.\n"
+                        + "service_url=" + DEFAULT_SERVICE_URL + "\n",
                         StandardCharsets.UTF_8);
             }
             java.util.Properties properties = new java.util.Properties();
