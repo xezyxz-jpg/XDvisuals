@@ -27,7 +27,7 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.math.RotationAxis;
 import net.minecraft.util.math.Vec3d;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import ru.haron.Haron;
+import ru.haron.XDvisuals;
 
 @HudServiceInfo
 public class MarkerHudElement
@@ -185,7 +185,7 @@ implements MinecraftClientAccess {
         }
         ScaledGuiProjection.a(2.0);
         try {
-            ShapeRenderer s7swsm2 = Haron.getInstance().getRender();
+            ShapeRenderer s7swsm2 = XDvisuals.getInstance().getRender();
             MatrixStack matrixStack = tlfhp92.a();
             ArrayList<Waypoint> arrayList = new ArrayList<Waypoint>(MarkerRegistry.a());
             arrayList.sort(Comparator.comparingDouble(yo0tnu2 -> {
