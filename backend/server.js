@@ -63,7 +63,7 @@ const server = http.createServer(async (req, res) => {
   recent.push(now);
   requestsByIp.set(ip, recent);
 
-  const pathname = new URL(req.url, \`http://\${req.headers.host || "localhost"}\`).pathname.replace(/\/+$/, "") || "/";
+  const pathname = new URL(req.url, "http://" + (req.headers.host || "localhost")).pathname.replace(/\/+$/, "") || "/";
 
   if (req.method === "GET" && pathname === "/health") {
     return send(res, 200, { ok: true, service: "XDvisuals presence" });
