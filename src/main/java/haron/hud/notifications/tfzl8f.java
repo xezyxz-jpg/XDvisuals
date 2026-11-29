@@ -93,10 +93,7 @@ extends ijsfy3 {
         float f2 = v6hnga2.a("fps");
         float f3 = v6hnga2.a(String.valueOf(this.getPingMs()));
         float f4 = v6hnga2.a("ms");
-        float f5 = v6hnga2.a("t.me/ ");
-        float f6 = v6hnga2.a("nativevm");
-        float f7 = v6hnga2.a("");
-        float f8 = 19.0f + f + 3.0f + f2 + 8.0f + 1.0f + 8.0f + 10.0f + f3 + 3.0f + f4 + 8.0f + 1.0f + 8.0f + f5 + f6 + f7 + 6.0f;
+        float f8 = 19.0f + f + 3.0f + f2 + 8.0f + 1.0f + 8.0f + 10.0f + f3 + 3.0f + f4 + 6.0f;
         return 38.0f + f8 - 12.0f;
     }
 
@@ -147,12 +144,7 @@ extends ijsfy3 {
         f13 = this.drawPart(v6hnga2, String.valueOf(this.getPingMs()), f13, f7, TEXT_WHITE, f5, matrixStack);
         f13 += v6hnga2.a(String.valueOf(this.getPingMs())) + 3.0f;
         f13 = this.drawPart(v6hnga2, "ms", f13, f8, TEXT_DIM, f5, matrixStack);
-        this.drawSeparator(s7swsm2, matrixStack, f13 += v6hnga2.a("ms") + 8.0f, f6, this.a(pryrvd.a(pryrvd.ACCENT, 70), f5));
-        f13 += 9.0f;
-        f13 = this.drawPart(v6hnga2, "t.me/ ", f13, f7, TEXT_DIM, f5, matrixStack);
-        f13 += v6hnga2.a("t.me/ ");
-        f13 = this.drawPart(v6hnga2, "nativevm", f13, f7, pryrvd.ACCENT, f5, matrixStack);
-        this.drawPart(v6hnga2, "", f13 += v6hnga2.a("nativevm"), f7, TEXT_WHITE, f5, matrixStack);
+
     }
 
     @Override
