@@ -20,6 +20,7 @@ import haron.gui.friends.FriendsTab;
 import haron.gui.markers.MarkersPanel;
 import haron.gui.modules.ModuleSettingsOverlay;
 import haron.gui.modules.ModulesTab;
+import haron.gui.modules.CosmeticsTab;
 import haron.gui.settings.ModeSettingRow;
 import haron.gui.settings.TextSettingRow;
 import haron.hud.core.HudManager;
@@ -750,6 +751,7 @@ extends Screen {
         this.logoOverlay = new LogoOverlay();
         this.tabs = new HashMap<ClickGuiTabType, ClickGuiTab>();
         this.tabs.put(ClickGuiTabType.MODULES, new ModulesTab());
+        this.tabs.put(ClickGuiTabType.COSMETICS, new CosmeticsTab());
         this.tabs.put(ClickGuiTabType.MARKERS, new MarkersPanel());
         this.tabs.put(ClickGuiTabType.FRIENDS, new FriendsTab());
         this.tabs.put(ClickGuiTabType.EVENTS, new CommandBindsPanel());
@@ -766,7 +768,7 @@ extends Screen {
     static {
         DOCK_BACKDROP = new Color(0, 0, 0, 10);
         ClickGuiScreen.updateColors();
-        DOCK_TABS = new DockTab[]{DockTab.MODULES_VISUALS, DockTab.MODULES_HUD, DockTab.MODULES_UTILITIES, DockTab.MARKERS, DockTab.FRIENDS, DockTab.EVENTS};
+        DOCK_TABS = new DockTab[]{DockTab.MODULES_VISUALS, DockTab.MODULES_HUD, DockTab.MODULES_UTILITIES, DockTab.COSMETICS, DockTab.MARKERS, DockTab.FRIENDS, DockTab.EVENTS};
     }
 
     public static float e() {
