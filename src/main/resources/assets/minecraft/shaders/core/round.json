@@ -5,7 +5,7 @@
     "dstrgb": "1-srcalpha"
   },
   "vertex": "round",
-  "fragment": "minecraft:core/round",
+  "fragment": "round",
   "attributes": [
     "Position",
     "Color"
