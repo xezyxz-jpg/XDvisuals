@@ -8,7 +8,7 @@ import net.minecraft.text.MutableText;
 import net.minecraft.text.Style;
 import net.minecraft.text.Text;
 import net.minecraft.text.TextColor;
-import ru.haron.Haron;
+import ru.haron.XDvisuals;
 
 public final class w53bpe
 implements MinecraftClientAccess {
@@ -54,7 +54,7 @@ implements MinecraftClientAccess {
             object = "null";
         }
         if (w53bpe.c.player == null) {
-            Haron.getLOGGER().info(w53bpe.$sf$0(String.valueOf(object)));
+            XDvisuals.getLOGGER().info(w53bpe.$sf$0(String.valueOf(object)));
         } else {
             w53bpe.c.inGameHud.getChatHud().addMessage((Text)w53bpe.b("[Haron] ").append((Text)Text.literal((String)"» ").setStyle(Style.EMPTY.withColor(TextColor.fromRgb((int)0xFFFFFF)))).append((Text)Text.literal((String)w53bpe.$sf$1(String.valueOf(object)).replace("&", "§"))));
         }
