@@ -37,6 +37,7 @@ import java.util.Map;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screen.ingame.InventoryScreen;
 import net.minecraft.client.sound.PositionedSoundInstance;
 import net.minecraft.client.sound.SoundInstance;
 import net.minecraft.client.util.math.MatrixStack;
@@ -685,6 +686,21 @@ extends Screen {
         }
         super.render(context, mouseX, mouseY, delta);
         ScaledGuiProjection.a();
+        if (this.client != null && this.client.player != null && this.width >= 780) {
+            int previewLeft = this.width - 146;
+            int previewTop = Math.max(12, this.height / 2 - 108);
+            int previewRight = this.width - 16;
+            int previewBottom = Math.min(this.height - 12, previewTop + 216);
+            context.fill(previewLeft, previewTop, previewRight, previewBottom, 0xB20B1018);
+            context.fill(previewLeft, previewTop, previewLeft + 2, previewBottom,
+                    ClientColor.currentColor() != null ? ClientColor.currentColor().getRGB() : 0xFFFF9B23);
+            context.drawCenteredTextWithShadow(this.textRenderer,
+                    Text.literal(this.client.getSession().getUsername()),
+                    (previewLeft + previewRight) / 2, previewTop + 10, 0xFFFFFFFF);
+            InventoryScreen.drawEntity(context, previewLeft + 7, previewTop + 32,
+                    previewRight - 7, previewBottom - 7, 92, 0.0625f,
+                    mouseX, mouseY, this.client.player);
+        }
     }
 
     public DockPosition getDock() {

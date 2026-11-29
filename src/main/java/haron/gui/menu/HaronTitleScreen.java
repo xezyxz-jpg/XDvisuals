@@ -12,6 +12,8 @@ import haron.render.ShapeRenderer;
 import haron.theme.pryrvd;
 import java.awt.Color;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.client.util.DefaultSkinHelper;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.multiplayer.MultiplayerScreen;
 import net.minecraft.client.gui.screen.option.OptionsScreen;
@@ -341,6 +343,44 @@ extends Screen {
             this.exitProgress = Math.max(0.0f, this.exitProgress - f * 0.15f);
         }
         ScaledGuiProjection.a();
+        this.drawStevePreview(drawContext);
+    }
+
+    private void drawStevePreview(DrawContext context) {
+        Identifier skin = DefaultSkinHelper.getTexture();
+        int scale = 5;
+        int baseX = (int)(this.screenW() * 0.70f);
+        int baseY = (int)(this.screenH() * 0.22f);
+        int width = 16 * scale;
+        int height = 32 * scale;
+        context.fill(baseX - 10, baseY - 12, baseX + width + 10, baseY + height + 12, 0x55000000);
+
+        // Legs and torso
+        drawSkinPart(context, skin, baseX + 4 * scale, baseY + 20 * scale, 4, 20, 4, 12, scale);
+        drawSkinPart(context, skin, baseX + 8 * scale, baseY + 20 * scale, 20, 52, 4, 12, scale);
+        drawSkinPart(context, skin, baseX + 4 * scale, baseY + 8 * scale, 20, 20, 8, 12, scale);
+
+        // Arms
+        drawSkinPart(context, skin, baseX, baseY + 8 * scale, 44, 20, 4, 12, scale);
+        drawSkinPart(context, skin, baseX + 12 * scale, baseY + 8 * scale, 36, 52, 4, 12, scale);
+
+        // Head
+        drawSkinPart(context, skin, baseX + 4 * scale, baseY, 8, 8, 8, 8, scale);
+
+        // Outer skin layers
+        drawSkinPart(context, skin, baseX + 4 * scale, baseY + 20 * scale, 4, 36, 4, 12, scale);
+        drawSkinPart(context, skin, baseX + 8 * scale, baseY + 20 * scale, 4, 52, 4, 12, scale);
+        drawSkinPart(context, skin, baseX + 4 * scale, baseY + 8 * scale, 20, 36, 8, 12, scale);
+        drawSkinPart(context, skin, baseX, baseY + 8 * scale, 44, 36, 4, 12, scale);
+        drawSkinPart(context, skin, baseX + 12 * scale, baseY + 8 * scale, 52, 52, 4, 12, scale);
+        drawSkinPart(context, skin, baseX + 4 * scale, baseY, 40, 8, 8, 8, scale);
+    }
+
+    private void drawSkinPart(DrawContext context, Identifier skin, int x, int y,
+                              int u, int v, int partWidth, int partHeight, int scale) {
+        context.drawTexture(RenderLayer::getEntityCutoutNoCull, skin, x, y,
+                (float)u, (float)v, partWidth * scale, partHeight * scale,
+                partWidth, partHeight, 64, 64);
     }
 
     public boolean shouldCloseOnEsc() {
