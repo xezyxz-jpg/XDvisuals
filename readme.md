@@ -22,7 +22,7 @@ The distributable JAR is created in `build/libs/` and uses the `xdvisuals-1.0.0`
 
 ## Source compatibility notes
 
-This is a conservative rebrand of the existing Haron source tree. The original Java package names, entrypoint class (`ru.haron.Haron`), Mixin package/configuration, and `assets/haron` resource namespace are intentionally retained so existing imports, mixins, identifiers, textures, sounds, shaders, and configuration behavior are not broken by a cosmetic rename.
+The player-facing mod name, mod id, artifact name, runtime client label, and log messages use **XDvisuals**. Internal Java package/class names and resource namespaces are retained in this compatibility build so existing imports, mixins, textures, sounds, shaders, and configuration references continue to resolve. These internal identifiers are not the name shown in the Minecraft Mods list.
 
 Fabric mod id: `xdvisuals`  
 Display name: `XDvisuals`  
