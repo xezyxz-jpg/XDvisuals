@@ -24,7 +24,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.screen.slot.Slot;
 import net.minecraft.text.Text;
 import net.minecraft.util.hit.EntityHitResult;
-import ru.haron.Haron;
+import ru.haron.XDvisuals;
 
 public final class ShulkerPreviewRenderer {
     private static final float SLOT = 18.0f;
@@ -117,7 +117,7 @@ public final class ShulkerPreviewRenderer {
 
     private static void renderPanel(DrawContext drawContext, float f, float f2, float f3, float f4, List<ItemStack> list, ItemStack itemStack, float f5) {
         MatrixStack matrixStack = drawContext.getMatrices();
-        ShapeRenderer s7swsm2 = Haron.getInstance().getRender();
+        ShapeRenderer s7swsm2 = XDvisuals.getInstance().getRender();
         if (s7swsm2 == null) {
             return;
         }
