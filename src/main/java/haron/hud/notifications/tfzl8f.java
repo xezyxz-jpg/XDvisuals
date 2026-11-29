@@ -24,9 +24,6 @@ extends ijsfy3 {
     private static final float AVATAR_BG_SIZE = 22.0f;
     private static final float AVATAR_RADIUS = 7.0f;
     private static final int FONT_SIZE = 14;
-    private static final String TG_PREFIX;
-    private static final String TG_HARON;
-    private static final String TG_VISUALS;
 
     public void renderStandalone(MatrixStack matrixStack, ShapeRenderer s7swsm2, float f, float f2, float f3) {
         if (f3 < 0.01f) {
@@ -103,9 +100,6 @@ extends ijsfy3 {
     }
 
     static {
-        TG_PREFIX = "t.me/ ";
-        TG_HARON = "nativevm";
-        TG_VISUALS = "";
         TEXT_WHITE = new Color(245, 240, 235, 255);
         TEXT_DIM = new Color(180, 150, 130, 220);
         AVATAR_COLOR = new Color(255, 255, 255, 255);
