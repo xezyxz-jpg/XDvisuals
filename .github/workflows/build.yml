@@ -32,6 +32,8 @@ jobs:
 
           # Update text contents (Java packages/imports, metadata, resource IDs, configs, docs).
           for current, dirs, files in os.walk(root):
+              if ".github/workflows" in Path(current).as_posix():
+                  continue
               dirs[:] = [d for d in dirs if d not in ignored]
               for name in files:
                   path = Path(current) / name
