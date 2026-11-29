@@ -5,13 +5,8 @@ import xdvisuals.module.ModuleManager;
 import xdvisuals.modules.hud.ClientColor;
 import xdvisuals.modules.utilities.StreamerMode;
 import xdvisuals.modules.visuals.Animations;
-import xdvisuals.player.XDvisualsPlayerTracker;
 import xdvisuals.render.icons.XDvisualsIcons;
 import java.awt.Color;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gl.ShaderProgramKey;
@@ -41,27 +36,11 @@ public class PlayerListHudMixin {
     @Shadow
     private Text header;
     @Unique
-    private static final Logger PULSE_LOG = LogManager.getLogger((String)"XDvisualsTab");
-    @Unique
     private static final int ICON_SIZE = 8;
     @Unique
     private static final int ICON_PADDING = 2;
     @Unique
-    private static final long NAMES_REFRESH_MS = 1000L;
-    @Unique
-    private static final long LABEL_CACHE_TTL_MS = 2000L;
-    @Unique
     private static final long FLAGS_TTL_MS = 500L;
-    @Unique
-    private static final String NO_MATCH = "";
-    @Unique
-    private final List<String[]> tabNamesLower = new ArrayList<String[]>();
-    @Unique
-    private long tabNamesTime = 0L;
-    @Unique
-    private final Map<String, String> labelCache = new HashMap<String, String>();
-    @Unique
-    private long labelCacheTime = 0L;
     @Unique
     private long flagsTime = 0L;
     @Unique
@@ -97,23 +76,6 @@ public class PlayerListHudMixin {
     }
 
     @Unique
-    private List<String[]> getTabNames() {
-        long now = System.currentTimeMillis();
-        if (now - this.tabNamesTime > 1000L) {
-            this.tabNamesTime = now;
-            this.tabNamesLower.clear();
-            if (this.client.player != null && this.client.player.networkHandler != null) {
-                for (PlayerListEntry PlayerListEntryVar : this.client.player.networkHandler.getListedPlayerListEntries()) {
-                    String name;
-                    if (PlayerListEntryVar.getProfile() == null || PlayerListEntryVar.getProfile().getName() == null || (name = PlayerListEntryVar.getProfile().getName()).length() < 3) continue;
-                    this.tabNamesLower.add(new String[]{name.toLowerCase(), name});
-                }
-            }
-        }
-        return this.tabNamesLower;
-    }
-
-    @Unique
     private boolean isSelfRow(String label) {
         if (!this.fHighlightSelf) {
             return false;
@@ -123,7 +85,6 @@ public class PlayerListHudMixin {
 
     @Redirect(method={"render"}, at=@At(value="INVOKE", target="Lnet/minecraft/client/gui/DrawContext;drawTextWithShadow(Lnet/minecraft/client/font/TextRenderer;Lnet/minecraft/text/Text;III)I"))
     private int redirectDrawText(DrawContext DrawContextVar, TextRenderer TextRendererVar, Text TextVar, int i, int i2, int i3) {
-        String strFindXDvisualsPlayer;
         this.refreshFlags();
         String string = TextVar.getString();
         if (this.isSelfRow(string)) {
@@ -132,11 +93,7 @@ public class PlayerListHudMixin {
             int textW = TextRendererVar.getWidth((StringVisitable)TextVar);
             DrawContextVar.fill(i - 2, i2 - 1, i + textW + 2, i2 + 9, highlight);
         }
-        if ((strFindXDvisualsPlayer = this.findXDvisualsPlayer(string)) == null) {
-            return DrawContextVar.drawTextWithShadow(TextRendererVar, TextVar, i, i2, i3);
-        }
-        this.renderLogo(DrawContextVar, i, i2);
-        return DrawContextVar.drawTextWithShadow(TextRendererVar, TextVar, i + 8 + 2, i2, i3);
+        return DrawContextVar.drawTextWithShadow(TextRendererVar, TextVar, i, i2, i3);
     }
 
     @Unique
@@ -191,18 +148,4 @@ public class PlayerListHudMixin {
         return result;
     }
 
-    @Unique
-    private void renderLogo(DrawContext DrawContextVar, int i, int i2) {
-        Identifier IdentifierVar = XDvisualsIcons.get("logo");
-        Color cc = ClientColor.currentColor();
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.setShader((ShaderProgramKey)ShaderProgramKeys.POSITION_TEX);
-        RenderSystem.setShaderTexture((int)0, (Identifier)IdentifierVar);
-        RenderSystem.setShaderColor((float)((float)cc.getRed() / 255.0f), (float)((float)cc.getGreen() / 255.0f), (float)((float)cc.getBlue() / 255.0f), (float)1.0f);
-        DrawContextVar.drawTexture(RenderLayer::getGuiTextured, IdentifierVar, i, i2, 0.0f, 0.0f, 8, 8, 8, 8);
-        RenderSystem.setShaderColor((float)1.0f, (float)1.0f, (float)1.0f, (float)1.0f);
-        RenderSystem.disableBlend();
-    }
 }
-
