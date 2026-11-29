@@ -1,7 +1,7 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "ru.haron.mixin",
+  "package": "ru.xdvisuals.mixin",
   "mixins": [],
   "client": [
     "accessor.BossBarHudAccessor",

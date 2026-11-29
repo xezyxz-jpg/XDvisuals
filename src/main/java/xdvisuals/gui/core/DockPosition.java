@@ -1,0 +1,8 @@
+package xdvisuals.gui.core;
+
+public enum DockPosition {
+    BOTTOM,
+    LEFT,
+    RIGHT;
+
+}
