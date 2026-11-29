@@ -9,7 +9,7 @@ import net.minecraft.client.MinecraftClient;
 import org.joml.Matrix4f;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL30;
-import ru.haron.Haron;
+import ru.haron.XDvisuals;
 
 public class ShaderProgram {
     private static final int a = 0;
@@ -47,7 +47,7 @@ public class ShaderProgram {
         GL30.glBindAttribLocation((int)this.c, (int)1, (CharSequence)"UV0");
         GL30.glLinkProgram((int)this.c);
         if (GL30.glGetProgrami((int)this.c, (int)35714) == 0) {
-            Haron.getLOGGER().error("ShaderProgram {} link error: \n{}", (Object)this.c, (Object)GL30.glGetProgramInfoLog((int)this.c));
+            XDvisuals.getLOGGER().error("ShaderProgram {} link error: \n{}", (Object)this.c, (Object)GL30.glGetProgramInfoLog((int)this.c));
             this.d = false;
         }
     }
@@ -157,7 +157,7 @@ public class ShaderProgram {
         if (GL30.glGetShaderi((int)n2, (int)35713) != 0) {
             GL30.glAttachShader((int)this.c, (int)n2);
         } else {
-            Haron.getLOGGER().error("Shader {} compile error: \n{}", (Object)n2, (Object)GL30.glGetShaderInfoLog((int)n2));
+            XDvisuals.getLOGGER().error("Shader {} compile error: \n{}", (Object)n2, (Object)GL30.glGetShaderInfoLog((int)n2));
             this.d = false;
         }
     }
