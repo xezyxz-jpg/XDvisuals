@@ -37,14 +37,17 @@ extends HudElement {
     private String buildText() {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         Watermark p1d01p2 = ModuleManager.WATERMARK;
-        StringBuilder stringBuilder = new StringBuilder("@nativevm");
+        String username = minecraftClient.getSession() != null ? minecraftClient.getSession().getUsername() : "Player";
+        StringBuilder stringBuilder = new StringBuilder(username);
         if (p1d01p2.k()) {
             if (p1d01p2.showFps.get()) {
                 stringBuilder.append(" / ").append(Math.round(minecraftClient.getCurrentFps())).append(" fps");
             }
-            if (p1d01p2.showPing.get() && minecraftClient.getNetworkHandler() != null) {
-                int n = minecraftClient.getNetworkHandler().getPlayerListEntry(minecraftClient.player.getUuid()).getLatency();
-                stringBuilder.append(" / ").append(n).append(" ms");
+            if (p1d01p2.showPing.get() && minecraftClient.getNetworkHandler() != null && minecraftClient.player != null) {
+                net.minecraft.client.network.PlayerListEntry entry = minecraftClient.getNetworkHandler().getPlayerListEntry(minecraftClient.player.getUuid());
+                if (entry != null) {
+                    stringBuilder.append(" / ").append(entry.getLatency()).append(" ms");
+                }
             }
         }
         return stringBuilder.toString();

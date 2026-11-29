@@ -19,7 +19,6 @@ import net.minecraft.client.gui.screen.world.SelectWorldScreen;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.Util;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.haron.Haron;
@@ -76,11 +75,6 @@ extends Screen {
         s7swsm2.a(f - 4.0f, f2 - 2.5f, 8.0f, 5.0f, 2.0f, color, color, color, color, matrixStack);
         s7swsm2.a(f - 2.5f, f2 + 1.5f, 2.0f, 1.5f, 0.5f, color, color, color, color, matrixStack);
         s7swsm2.a(f + 0.5f, f2 + 1.5f, 2.0f, 1.5f, 0.5f, color, color, color, color, matrixStack);
-    }
-
-    private void drawTelegramIcon(ShapeRenderer s7swsm2, MatrixStack matrixStack, float f, float f2, Color color, Color color2) {
-        s7swsm2.a(f - 3.5f, f2 - 3.0f, 7.0f, 6.0f, 1.0f, color, color, color, color, matrixStack);
-        s7swsm2.a(f - 1.5f, f2 - 1.0f, 3.0f, 3.0f, 0.5f, color2, color2, color2, color2, matrixStack);
     }
 
     private void drawButtonIcon(int n, ShapeRenderer s7swsm2, MatrixStack matrixStack, float f, float f2, Color color) {
@@ -168,13 +162,15 @@ extends Screen {
                 return true;
             }
             float f7 = f6 + (float)MENU_BUTTONS.length * 34.0f + 6.0f;
-            f2 = 60.0f;
-            f = (f3 - 60.0f) / 2.0f;
-            if ((float)n >= f && (float)n <= f + 26.0f && (float)n2 >= f7 && (float)n2 <= f7 + 26.0f) {
-                Util.getOperatingSystem().open("https://t.me/nativevm");
+            String nick = this.client != null && this.client.getSession() != null ? this.client.getSession().getUsername() : "Player";
+            FontRenderer nickFont = ClientFonts.a[11];
+            float nickWidth = Math.max(74.0f, Math.min(140.0f, nickFont.a(nick) + 18.0f));
+            float socialWidth = nickWidth + 8.0f + 26.0f;
+            f = (f3 - socialWidth) / 2.0f;
+            if ((float)n >= f && (float)n <= f + nickWidth && (float)n2 >= f7 && (float)n2 <= f7 + 26.0f) {
                 return true;
             }
-            float f8 = f + 26.0f + 8.0f;
+            float f8 = f + nickWidth + 8.0f;
             if ((float)n >= f8 && (float)n <= f8 + 26.0f && (float)n2 >= f7 && (float)n2 <= f7 + 26.0f) {
                 return true;
             }
@@ -271,7 +267,7 @@ extends Screen {
         object = ClientFonts.b[14];
         FontRenderer v6hnga2 = ClientFonts.a[10];
         String string = "src by";
-        String string2 = " @nativevm";
+        String string2 = " XD Visuals";
         float f12 = ((FontRenderer)object).a(string);
         float f13 = ((FontRenderer)object).a(string2);
         float f14 = f12 + f13;
@@ -309,15 +305,20 @@ extends Screen {
             v6hnga4.a(string6, f22, (double)f23, color, matrixStack);
         }
         float f24 = f21 + (float)MENU_BUTTONS.length * 34.0f + 6.0f;
-        f3 = 60.0f;
-        f2 = (f4 - 60.0f) / 2.0f;
-        bl = (float)n3 >= f2 && (float)n3 <= f2 + 26.0f && (float)n4 >= f24 && (float)n4 <= f24 + 26.0f;
+        String playerNick = this.client != null && this.client.getSession() != null ? this.client.getSession().getUsername() : "Player";
+        FontRenderer nickFont = ClientFonts.a[11];
+        float nickWidth = Math.max(74.0f, Math.min(140.0f, nickFont.a(playerNick) + 18.0f));
+        float socialWidth = nickWidth + 8.0f + 26.0f;
+        f3 = (f4 - socialWidth) / 2.0f;
+        f2 = f3;
+        bl = (float)n3 >= f2 && (float)n3 <= f2 + nickWidth && (float)n4 >= f24 && (float)n4 <= f24 + 26.0f;
         color2 = bl ? this.getBtnHoverBg() : this.getBtnIdleBg();
-        color = bl ? pryrvd.ACCENT : this.TEXT_MUTED;
-        s7swsm2.a(f2 - 0.8f, f24 - 0.8f, 27.6f, 27.6f, 8.8f, this.getBtnIdleBorder(), this.getBtnIdleBorder(), this.getBtnIdleBorder(), this.getBtnIdleBorder(), matrixStack);
-        s7swsm2.a(f2, f24, 26.0f, 26.0f, 8.0f, color2, color2, color2, color2, matrixStack);
-        this.drawTelegramIcon(s7swsm2, matrixStack, f2 + 13.0f, f24 + 13.0f, color, color2);
-        float f25 = f2 + 26.0f + 8.0f;
+        color = bl ? pryrvd.ACCENT : this.TEXT_WHITE;
+        s7swsm2.a(f2 - 0.8f, f24 - 0.8f, nickWidth + 1.6f, 27.6f, 8.8f, this.getBtnIdleBorder(), this.getBtnIdleBorder(), this.getBtnIdleBorder(), this.getBtnIdleBorder(), matrixStack);
+        s7swsm2.a(f2, f24, nickWidth, 26.0f, 8.0f, color2, color2, color2, color2, matrixStack);
+        nickFont.a(playerNick, f2 + (nickWidth - nickFont.a(playerNick)) / 2.0f,
+                (double)(f24 + (26.0f - nickFont.b(playerNick)) / 2.0f + 1.0f), color, matrixStack);
+        float f25 = f2 + nickWidth + 8.0f;
         boolean bl2 = (float)n3 >= f25 && (float)n3 <= f25 + 26.0f && (float)n4 >= f24 && (float)n4 <= f24 + 26.0f;
         Color color5 = bl2 ? this.getBtnHoverBg() : this.getBtnIdleBg();
         Color color6 = bl2 ? pryrvd.ACCENT : this.TEXT_MUTED;
@@ -361,7 +362,7 @@ extends Screen {
     }
 
     public HaronTitleScreen() {
-        super((Text)Text.literal((String)"src by @nativevm"));
+        super((Text)Text.literal((String)"XD Visuals"));
     }
 }
 
