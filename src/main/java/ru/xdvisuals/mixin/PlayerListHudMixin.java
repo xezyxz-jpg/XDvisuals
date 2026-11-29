@@ -1,26 +1,17 @@
 package ru.xdvisuals.mixin;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import xdvisuals.module.ModuleManager;
 import xdvisuals.modules.hud.ClientColor;
 import xdvisuals.modules.utilities.StreamerMode;
 import xdvisuals.modules.visuals.Animations;
-import xdvisuals.render.icons.XDvisualsIcons;
 import java.awt.Color;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
-import net.minecraft.client.gl.ShaderProgramKey;
-import net.minecraft.client.gl.ShaderProgramKeys;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.hud.PlayerListHud;
-import net.minecraft.client.network.PlayerListEntry;
-import net.minecraft.client.render.RenderLayer;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.text.StringVisitable;
 import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -94,31 +85,6 @@ public class PlayerListHudMixin {
             DrawContextVar.fill(i - 2, i2 - 1, i + textW + 2, i2 + 9, highlight);
         }
         return DrawContextVar.drawTextWithShadow(TextRendererVar, TextVar, i, i2, i3);
-    }
-
-    @Unique
-    private String findXDvisualsPlayer(String str) {
-        String cached;
-        if (str == null || str.isBlank()) {
-            return null;
-        }
-        long now = System.currentTimeMillis();
-        if (now - this.labelCacheTime > 2000L) {
-            this.labelCacheTime = now;
-            this.labelCache.clear();
-        }
-        if ((cached = this.labelCache.get(str)) != null) {
-            return cached == NO_MATCH ? null : cached;
-        }
-        String result = null;
-        String lowerCase = str.toLowerCase();
-        for (String[] name : this.getTabNames()) {
-            if (!lowerCase.contains(name[0]) || !XDvisualsPlayerTracker.get().has(name[1])) continue;
-            result = name[1];
-            break;
-        }
-        this.labelCache.put(str, result == null ? NO_MATCH : result);
-        return result;
     }
 
     @Redirect(method={"render"}, at=@At(value="FIELD", target="Lnet/minecraft/client/gui/hud/PlayerListHud;header:Lnet/minecraft/text/Text;", opcode=180))
