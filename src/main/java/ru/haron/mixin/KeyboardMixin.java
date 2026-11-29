@@ -30,7 +30,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import ru.haron.Haron;
+import ru.haron.XDvisuals;
 
 @Mixin(value={Keyboard.class})
 public class KeyboardMixin {
@@ -64,7 +64,7 @@ public class KeyboardMixin {
                 return;
             }
             if (ClickGuiKeybind.OPEN_KEY.matchesKey(i, i2)) {
-                MinecraftClientAccess.c.setScreen(Haron.getInstance().getClickGui());
+                MinecraftClientAccess.c.setScreen(XDvisuals.getInstance().getClickGui());
                 return;
             }
             CommandBindsPanel.onKeyPress(i);
