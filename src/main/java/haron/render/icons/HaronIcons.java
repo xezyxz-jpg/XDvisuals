@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.texture.NativeImage;
 import net.minecraft.util.Identifier;
-import ru.haron.Haron;
+import ru.haron.XDvisuals;
 
 public final class HaronIcons {
     public static final String WATER = "water";
@@ -117,14 +117,14 @@ public final class HaronIcons {
         try {
             InputStream inputStream = HaronIcons.class.getResourceAsStream(HaronIcons.$sf$0(string2));
             if (inputStream == null) {
-                Haron.getLOGGER().warn("[HaronIcons] Texture file NOT FOUND on classpath: /assets/haron/{} (key={}, id={})", (Object)string2, (Object)string, (Object)identifier);
+                XDvisuals.getLOGGER().warn("[HaronIcons] Texture file NOT FOUND on classpath: /assets/haron/{} (key={}, id={})", (Object)string2, (Object)string, (Object)identifier);
             } else {
                 NativeImage nativeImage = NativeImage.read((InputStream)inputStream);
                 n = nativeImage.getWidth();
                 n2 = nativeImage.getHeight();
                 nativeImage.close();
                 if (string.equals("logo")) {
-                    Haron.getLOGGER().info("[HaronIcons] Loaded LOGO texture: path=/assets/haron{} id={} size={}x{}", (Object)string2, (Object)identifier, (Object)n, (Object)n2);
+                    XDvisuals.getLOGGER().info("[HaronIcons] Loaded LOGO texture: path=/assets/haron{} id={} size={}x{}", (Object)string2, (Object)identifier, (Object)n, (Object)n2);
                 }
             }
             if (inputStream != null) {
@@ -132,7 +132,7 @@ public final class HaronIcons {
             }
         }
         catch (IOException iOException) {
-            Haron.getLOGGER().warn("[HaronIcons] Failed to read texture: /assets/haron/{}", (Object)string2, (Object)iOException);
+            XDvisuals.getLOGGER().warn("[HaronIcons] Failed to read texture: /assets/haron/{}", (Object)string2, (Object)iOException);
         }
         TEXTURES.put(string, new IconTexture(identifier, n, n2));
     }
