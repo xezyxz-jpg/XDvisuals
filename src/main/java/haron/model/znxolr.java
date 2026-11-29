@@ -13,7 +13,7 @@ import haron.model.qvj2pe;
 import haron.model.yur0a9;
 import java.util.HashMap;
 import java.util.Iterator;
-import ru.haron.Haron;
+import ru.haron.XDvisuals;
 
 public class znxolr {
     public static int a;
@@ -105,7 +105,7 @@ public class znxolr {
             return znxolr.a(new JsonParser().parse(string).getAsJsonObject());
         }
         catch (Exception exception) {
-            Haron.getLOGGER().error("crypt", (Throwable)exception);
+            XDvisuals.getLOGGER().error("crypt", (Throwable)exception);
             return null;
         }
     }
@@ -200,7 +200,7 @@ public class znxolr {
     private static l926yt a(JsonObject jsonObject) {
         JsonArray jsonArray = jsonObject.getAsJsonArray("crypt");
         if (jsonArray == null || jsonArray.size() == 0) {
-            Haron.getLOGGER().error("crypt");
+            XDvisuals.getLOGGER().error("crypt");
             return null;
         }
         JsonObject jsonObject2 = jsonArray.get(0).getAsJsonObject();
@@ -236,7 +236,7 @@ public class znxolr {
                 throw new IllegalAccessError();
             }
         }
-        Haron.getLOGGER().info("crypt", (Object)l926yt2.a.size());
+        XDvisuals.getLOGGER().info("crypt", (Object)l926yt2.a.size());
         return l926yt2;
     }
 
