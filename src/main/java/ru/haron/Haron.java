@@ -25,8 +25,8 @@ ClientModInitializer {
     public static final String CLIENT_VERSION = "2.0.1";
     private static final String TELEGRAM_BOT_URL = "https://t.me/nativevm";
     private static final String TELEGRAM_CHANNEL_URL = "https://t.me/nativevm";
-    public static final String CLIENT_NAME = "haron";
-    private static final Logger LOGGER = LogManager.getLogger((String)"haron");
+    public static final String CLIENT_NAME = "XDvisuals";
+    private static final Logger LOGGER = LogManager.getLogger((String)"XDvisuals");
     private static final Haron instance = new Haron();
     private ShapeRenderer render;
     private Screen clickGui;
@@ -36,14 +36,14 @@ ClientModInitializer {
         HaronPlayerTracker.get().init();
         ClickGuiKeybind.register();
         ClientPlayConnectionEvents.DISCONNECT.register((clientPlayNetworkHandler, minecraftClient) -> {
-            LOGGER.info("[Haron] Disconnect — saving config");
+            LOGGER.info("[XDvisuals] Disconnect — saving config");
             LocalConfigManager.get().flushSaveNow("disconnect");
         });
         ClientLifecycleEvents.CLIENT_STOPPING.register(minecraftClient -> {
             LOGGER.info("[Haron] Client stop — saving config");
             LocalConfigManager.get().flushSaveNow("client-stop");
         });
-        LOGGER.info("Haron initialized");
+        LOGGER.info("XDvisuals initialized");
     }
 
     public static String getBackendUrl() {
@@ -95,7 +95,7 @@ ClientModInitializer {
         }
         this.clickGui = new ClickGuiScreen();
         this.init = true;
-        LOGGER.info("Haron Java GUI initialized");
+        LOGGER.info("XDvisuals Java GUI initialized");
     }
 
     @Override
