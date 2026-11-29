@@ -28,7 +28,7 @@ import net.minecraft.client.util.DefaultSkinHelper;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
-import ru.haron.Haron;
+import ru.haron.XDvisuals;
 import ru.haron.mixin.accessor.MinecraftClientAccessor;
 
 public class AltManagerScreen
@@ -278,7 +278,7 @@ extends Screen {
             ((MinecraftClientAccessor)this.client).setSession(session);
         }
         catch (Throwable throwable) {
-            Haron.getLOGGER().error("[Haron] login failed", throwable);
+            XDvisuals.getLOGGER().error("[Haron] login failed", throwable);
         }
     }
 
@@ -306,7 +306,7 @@ extends Screen {
         float f;
         float f2;
         MatrixStack matrixStack = context.getMatrices();
-        ShapeRenderer s7swsm2 = Haron.getInstance().getRender();
+        ShapeRenderer s7swsm2 = XDvisuals.getInstance().getRender();
         ScaledGuiProjection.a(2.0);
         ScreenPoint screenPoint = ScaledGuiProjection.a(mouseX, mouseY);
         int n = screenPoint.x();
