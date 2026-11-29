@@ -6,7 +6,9 @@
   },
   "vertex": "minecraft:core/round_texture",
   "fragment": "minecraft:core/round_texture",
-  "attributes": [],
+  "attributes": [
+    "Position"
+  ],
   "samplers": [
     { "name": "tex" }
   ],
