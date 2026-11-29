@@ -7,7 +7,7 @@
   "entrypoints": {
     "client": ["ru.haron.Haron"]
   },
-  "mixins": ["haron.mixins.json"],
+  "mixins": ["xdvisuals.mixins.json"],
   "depends": {
     "fabricloader": ">=0.15.0",
     "minecraft": "*",
