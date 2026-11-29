@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import ru.haron.Haron;
+import ru.haron.XDvisuals;
 
 @Mixin(value={MinecraftClient.class})
 public class MinecraftClientMixin
@@ -37,7 +37,7 @@ implements MinecraftClientAccess {
 
     @Inject(method={"<init>"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/render/debug/DebugRenderer;<init>(Lnet/minecraft/client/MinecraftClient;)V")})
     public void init(RunArgs RunArgsVar, CallbackInfo callbackInfo) {
-        Haron.getInstance().init();
+        XDvisuals.getInstance().init();
     }
 
     @Inject(method={"render"}, at={@At(value="FIELD", target="Lnet/minecraft/client/MinecraftClient;fpsCounter:I", opcode=181, ordinal=0)})
