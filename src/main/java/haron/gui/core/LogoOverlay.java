@@ -32,7 +32,7 @@ implements ClickGuiOverlay {
         Color color = ClientColor.currentColor();
         s7swsm2.a(identifier, f3, f4, 22.0f, 22.0f, 6.6000004f, 0.0f, 0.0f, 1.0f, 1.0f, color != null ? color : new Color(255, 255, 255, 255), matrixStack);
         FontRenderer v6hnga2 = ClientFonts.b[14];
-        String string = "Haron";
+        String string = "XD Visuals";
         float f5 = v6hnga2.a(string);
         float f6 = v6hnga2.b(string);
         float f7 = f3 + 22.0f + 6.0f;

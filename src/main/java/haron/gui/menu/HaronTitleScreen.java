@@ -71,12 +71,6 @@ extends Screen {
         s7swsm2.a(f + 1.0f, f2 - 1.0f, 3.0f, 2.0f, 0.5f, color, color, color, color, matrixStack);
     }
 
-    private void drawDiscordIcon(ShapeRenderer s7swsm2, MatrixStack matrixStack, float f, float f2, Color color) {
-        s7swsm2.a(f - 4.0f, f2 - 2.5f, 8.0f, 5.0f, 2.0f, color, color, color, color, matrixStack);
-        s7swsm2.a(f - 2.5f, f2 + 1.5f, 2.0f, 1.5f, 0.5f, color, color, color, color, matrixStack);
-        s7swsm2.a(f + 0.5f, f2 + 1.5f, 2.0f, 1.5f, 0.5f, color, color, color, color, matrixStack);
-    }
-
     private void drawButtonIcon(int n, ShapeRenderer s7swsm2, MatrixStack matrixStack, float f, float f2, Color color) {
         switch (n) {
             case 0: {
@@ -165,13 +159,8 @@ extends Screen {
             String nick = this.client != null && this.client.getSession() != null ? this.client.getSession().getUsername() : "Player";
             FontRenderer nickFont = ClientFonts.a[11];
             float nickWidth = Math.max(74.0f, Math.min(140.0f, nickFont.a(nick) + 18.0f));
-            float socialWidth = nickWidth + 8.0f + 26.0f;
-            f = (f3 - socialWidth) / 2.0f;
+            f = (f3 - nickWidth) / 2.0f;
             if ((float)n >= f && (float)n <= f + nickWidth && (float)n2 >= f7 && (float)n2 <= f7 + 26.0f) {
-                return true;
-            }
-            float f8 = f + nickWidth + 8.0f;
-            if ((float)n >= f8 && (float)n <= f8 + 26.0f && (float)n2 >= f7 && (float)n2 <= f7 + 26.0f) {
                 return true;
             }
             float f9 = (f3 - 150.0f) / 2.0f;
@@ -308,8 +297,7 @@ extends Screen {
         String playerNick = this.client != null && this.client.getSession() != null ? this.client.getSession().getUsername() : "Player";
         FontRenderer nickFont = ClientFonts.a[11];
         float nickWidth = Math.max(74.0f, Math.min(140.0f, nickFont.a(playerNick) + 18.0f));
-        float socialWidth = nickWidth + 8.0f + 26.0f;
-        f3 = (f4 - socialWidth) / 2.0f;
+        f3 = (f4 - nickWidth) / 2.0f;
         f2 = f3;
         bl = (float)n3 >= f2 && (float)n3 <= f2 + nickWidth && (float)n4 >= f24 && (float)n4 <= f24 + 26.0f;
         color2 = bl ? this.getBtnHoverBg() : this.getBtnIdleBg();
@@ -318,13 +306,6 @@ extends Screen {
         s7swsm2.a(f2, f24, nickWidth, 26.0f, 8.0f, color2, color2, color2, color2, matrixStack);
         nickFont.a(playerNick, f2 + (nickWidth - nickFont.a(playerNick)) / 2.0f,
                 (double)(f24 + (26.0f - nickFont.b(playerNick)) / 2.0f + 1.0f), color, matrixStack);
-        float f25 = f2 + nickWidth + 8.0f;
-        boolean bl2 = (float)n3 >= f25 && (float)n3 <= f25 + 26.0f && (float)n4 >= f24 && (float)n4 <= f24 + 26.0f;
-        Color color5 = bl2 ? this.getBtnHoverBg() : this.getBtnIdleBg();
-        Color color6 = bl2 ? pryrvd.ACCENT : this.TEXT_MUTED;
-        s7swsm2.a(f25 - 0.8f, f24 - 0.8f, 27.6f, 27.6f, 8.8f, this.getBtnIdleBorder(), this.getBtnIdleBorder(), this.getBtnIdleBorder(), this.getBtnIdleBorder(), matrixStack);
-        s7swsm2.a(f25, f24, 26.0f, 26.0f, 8.0f, color5, color5, color5, color5, matrixStack);
-        this.drawDiscordIcon(s7swsm2, matrixStack, f25 + 13.0f, f24 + 13.0f, color6);
         float f26 = (f4 - 150.0f) / 2.0f;
         float f27 = f5 - 32.0f - 18.0f;
         s7swsm2.a(f26 - 0.8f, f27 - 0.8f, 151.6f, 33.6f, 16.8f, this.getBtnIdleBorder(), this.getBtnIdleBorder(), this.getBtnIdleBorder(), this.getBtnIdleBorder(), matrixStack);
