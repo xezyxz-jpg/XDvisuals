@@ -2,6 +2,7 @@ package haron.gui.core;
 
 public enum ClickGuiTabType {
     MODULES("modules", ""),
+    COSMETICS("cosmetics", "✦"),
     MARKERS("markers", ""),
     FRIENDS("friends", ""),
     EVENTS("events", ""),
