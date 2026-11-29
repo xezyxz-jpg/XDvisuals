@@ -8,7 +8,7 @@ import net.minecraft.client.gl.Framebuffer;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
 import org.lwjgl.opengl.GL11;
-import ru.haron.Haron;
+import ru.haron.XDvisuals;
 
 public final class HudIconRenderer {
     private static boolean loggedWatermarkIcon = false;
@@ -29,7 +29,7 @@ public final class HudIconRenderer {
             return;
         }
         loggedWatermarkIcon = true;
-        Haron.getLOGGER().info("[PulseIcons] drawWatermarkIcon -> identifier={} size={} tint=rgba({},{},{},{})", (Object)identifier, (Object)Float.valueOf(f), (Object)color.getRed(), (Object)color.getGreen(), (Object)color.getBlue(), (Object)color.getAlpha());
+        XDvisuals.getLOGGER().info("[PulseIcons] drawWatermarkIcon -> identifier={} size={} tint=rgba({},{},{},{})", (Object)identifier, (Object)Float.valueOf(f), (Object)color.getRed(), (Object)color.getGreen(), (Object)color.getBlue(), (Object)color.getAlpha());
     }
 
     private static void tryEnableStencil() {
