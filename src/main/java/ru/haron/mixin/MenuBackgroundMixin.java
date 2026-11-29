@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import ru.haron.Haron;
+import ru.haron.XDvisuals;
 
 @Mixin(value={Screen.class})
 public class MenuBackgroundMixin {
@@ -29,7 +29,7 @@ public class MenuBackgroundMixin {
             float sw = context.getScaledWindowWidth();
             float sh = context.getScaledWindowHeight();
             MinecraftClient client = MinecraftClient.getInstance();
-            ShapeRenderer r = Haron.getInstance().getRender();
+            ShapeRenderer r = XDvisuals.getInstance().getRender();
             if (r != null) {
                 Color tint = ClientColor.currentColor();
                 if (tint == null) {
