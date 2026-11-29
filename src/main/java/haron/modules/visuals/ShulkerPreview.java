@@ -7,7 +7,7 @@ import haron.module.HaronModule;
 import haron.modules.visuals.ShulkerPreviewRenderer;
 import haron.settings.BooleanSetting;
 import meteordevelopment.orbit.EventHandler;
-import ru.haron.Haron;
+import ru.haron.XDvisuals;
 
 @ModuleInfo(a="ShulkerPreview", b="Просмотр содержимого шалкеров без открытия (в инвентаре при наводении и когда шалкер дропнут).", c=ModuleCategory.VISUALS)
 public class ShulkerPreview
@@ -17,7 +17,7 @@ extends HaronModule {
 
     @EventHandler
     public void onHudRenderPost(HudRenderPostEvent f3zcs42) {
-        ShulkerPreviewRenderer.renderWorldTarget(c, f3zcs42.a(), Haron.getInstance().getRender());
+        ShulkerPreviewRenderer.renderWorldTarget(c, f3zcs42.a(), XDvisuals.getInstance().getRender());
     }
 
     public ShulkerPreview() {
