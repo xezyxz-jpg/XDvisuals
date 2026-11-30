@@ -3,8 +3,7 @@ package xdvisuals.module;
 public enum ModuleCategory {
     VISUALS("Visuals"),
     HUD("HUD"),
-    UTILITIES("Utilities"),
-    COSMETICS("Cosmetics");
+    UTILITIES("Utilities");
 
     private final String displayName;
 
