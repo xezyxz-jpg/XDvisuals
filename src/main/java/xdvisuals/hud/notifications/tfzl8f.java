@@ -223,7 +223,7 @@ public class tfzl8f extends ijsfy3 {
         r.a(x, cy - 4.0f, 8.0f, 3.0f, 1.0f, c, c, c, c, m);
         r.a(x, cy + 1.0f, 8.0f, 3.0f, 1.0f, c, c, c, c, m);
         r.a(x + 2.0f, cy - 3.0f, 1.0f, 1.0f, 0.5f, this.a(Color.BLACK, c.getAlpha() / 255.0f), m);
-        r.a(x + 2.0f, cy + 2.0f, 1.0f, 1.0f, 0.5f, this.a(Color.BLACK, alphaOf(c)), m);
+        r.a(x + 2.0f, cy + 2.0f, 1.0f, 1.0f, 0.5f, this.a(Color.BLACK, c.getAlpha() / 255.0f), m);
     }
 
 
