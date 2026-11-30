@@ -78,8 +78,26 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Build
-        run: chmod +x gradlew && ./gradlew build --no-daemon
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build (retry transient Maven rate limits)
+        shell: bash
+        run: |
+          chmod +x gradlew
+          for attempt in 1 2 3 4; do
+            echo "Gradle build attempt $attempt/4"
+            if ./gradlew build --no-daemon --max-workers=2 --stacktrace; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 4 ]; then
+              delay=$((attempt * 30))
+              echo "Build failed; waiting ${delay}s before retrying (Maven Central may be rate-limiting requests)."
+              sleep "$delay"
+            fi
+          done
+          echo "Gradle build failed after 4 attempts. See the first dependency-resolution error above."
+          exit 1
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
