@@ -41,7 +41,7 @@ public abstract class EntityMixin {
         }
     }
 
-    @Inject(method={"isInvisibleTo(Lnet/minecraft/entity/player/PlayerEntity;)Z"}, at={@At(value="HEAD")}, cancellable=true)
+    @Inject(method={"method_5756"}, at={@At(value="HEAD")}, cancellable=true, remap=false)
     private void xdvisuals$seeInvisiblePlayers(PlayerEntity viewer, CallbackInfoReturnable<Boolean> cir) {
         Entity self = (Entity)(Object)this;
         if (self instanceof PlayerEntity && self != viewer && ModuleManager.SEE_INVISIBLE.k()) {
