@@ -14,11 +14,9 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
 
 public class WatermarkHudElement extends HudElement {
-    private static final float HEIGHT = 22.0f;
-    private static final float RADIUS = 11.0f;
-    private static final float PAD = 7.0f;
-    private static final float ICON_SIZE = 10.0f;
-    private static final float SKIN_SIZE = 10.0f;
+    private static final float WIDTH = 172.0f;
+    private static final float HEIGHT = 32.0f;
+    private static final float RADIUS = 16.0f;
     private boolean settingsBound;
 
     public WatermarkHudElement(float x, float y) {
@@ -31,16 +29,6 @@ public class WatermarkHudElement extends HudElement {
         this.settingsBound = true;
     }
 
-    private static Color alpha(Color color, float multiplier) {
-        return new Color(color.getRed(), color.getGreen(), color.getBlue(),
-                Math.max(0, Math.min(255, Math.round(color.getAlpha() * multiplier))));
-    }
-
-    private String username() {
-        MinecraftClient client = MinecraftClient.getInstance();
-        return client.getSession() == null ? "Player" : client.getSession().getUsername();
-    }
-
     private int ping() {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player == null || client.getNetworkHandler() == null) return 0;
@@ -48,21 +36,16 @@ public class WatermarkHudElement extends HudElement {
         return entry == null ? 0 : Math.max(0, entry.getLatency());
     }
 
-    private FontRenderer font(float scale) {
-        return ClientFonts.b[Math.max(6, Math.min(16, Math.round(13.0f * scale)))];
+    private static Color alpha(Color color, float multiplier) {
+        return new Color(color.getRed(), color.getGreen(), color.getBlue(),
+                Math.max(0, Math.min(255, Math.round(color.getAlpha() * multiplier))));
     }
 
     @Override
     protected void a() {
         this.bindSettings();
-        Watermark module = ModuleManager.WATERMARK;
-        float scale = this.g() * (module.k() ? module.scale.get() : 1.0f);
-        FontRenderer font = this.font(scale);
-        String name = this.username();
-        float width = (PAD * 2.0f + ICON_SIZE + 7.0f + SKIN_SIZE + 5.0f) * scale + font.a(name);
-        if (module.showPing.get()) width += 7.0f * scale + font.a(this.ping() + " ms");
-        if (module.showFps.get()) width += 7.0f * scale + font.a(Math.round(MinecraftClient.getInstance().getCurrentFps()) + " FPS");
-        this.d = width;
+        float scale = this.g() * (ModuleManager.WATERMARK.k() ? ModuleManager.WATERMARK.scale.get() : 1.0f);
+        this.d = WIDTH * scale;
         this.e = HEIGHT * scale;
     }
 
@@ -76,54 +59,49 @@ public class WatermarkHudElement extends HudElement {
         float scale = this.g() * (module.k() ? module.scale.get() : 1.0f);
         float x = this.b;
         float y = this.c;
+        float w = WIDTH * scale;
         float h = HEIGHT * scale;
-        float radius = RADIUS * scale;
-        float pad = PAD * scale;
-        float iconSize = ICON_SIZE * scale;
-        float skinSize = SKIN_SIZE * scale;
 
-        Color background = new Color(35, 67, 91, 238);
-        Color outline = new Color(116, 164, 196, 90);
-        Color accent = new Color(151, 92, 255, 255);
-        Color white = new Color(245, 249, 255, 255);
+        // Match the supplied compact blue capsule, including its thin pale outline.
+        Color bg = new Color(34, 67, 94, 245);
+        Color edge = new Color(125, 177, 207, 135);
+        Color logoTint = new Color(154, 91, 255, 255);
+        Color mainText = new Color(239, 245, 250, 255);
+        Color mutedText = new Color(194, 211, 224, 255);
+        shapes.a(x - 0.6f * scale, y - 0.6f * scale, w + 1.2f * scale, h + 1.2f * scale,
+                RADIUS * scale + 0.6f * scale, edge, edge, edge, edge, matrices);
+        shapes.a(x, y, w, h, RADIUS * scale, bg, bg, bg, bg, matrices);
 
-        shapes.a(x - 0.6f * scale, y - 0.6f * scale, this.d + 1.2f * scale,
-                h + 1.2f * scale, radius + 0.6f * scale, alpha(outline, 0.75f),
-                alpha(outline, 0.75f), alpha(outline, 0.75f), alpha(outline, 0.75f), matrices);
-        shapes.a(x, y, this.d, h, radius, background, background, background, background, matrices);
-
-        float cursor = x + pad;
+        // Left mark replaces the pulse glyph.
+        float iconSize = 12.0f * scale;
+        float iconX = x + 9.0f * scale;
         float iconY = y + (h - iconSize) / 2.0f;
-        shapes.a(XDvisualsIcons.get("logo"), cursor, iconY, iconSize, iconSize,
-                accent, matrices);
-        cursor += iconSize + 7.0f * scale;
+        shapes.a(XDvisualsIcons.get("logo"), iconX, iconY, iconSize, iconSize, logoTint, matrices);
 
-        float avatarY = y + (h - skinSize) / 2.0f;
+        // Render the local player's actual skin head (base face + hat layer).
+        float headSize = 12.0f * scale;
+        float headX = x + 39.0f * scale;
+        float headY = y + (h - headSize) / 2.0f;
         Identifier skin = client.player.getSkinTextures().texture();
-        Color tint = Color.WHITE;
-        // Face layer (8x8 pixels from the player's actual 64x64 skin texture).
-        shapes.a(skin, cursor, avatarY, skinSize, skinSize,
-                0.0f, 8.0f / 64.0f, 8.0f / 64.0f, 16.0f / 64.0f, 16.0f / 64.0f,
-                tint, matrices);
-        // Hat/outer head layer, so custom skin headwear is visible too.
-        shapes.a(skin, cursor, avatarY, skinSize, skinSize,
-                0.0f, 40.0f / 64.0f, 8.0f / 64.0f, 48.0f / 64.0f, 16.0f / 64.0f,
-                tint, matrices);
-        cursor += skinSize + 5.0f * scale;
+        shapes.a(skin, headX, headY, headSize, headSize,
+                8.0f / 64.0f, 8.0f / 64.0f, 16.0f / 64.0f, 16.0f / 64.0f,
+                Color.WHITE, matrices);
+        shapes.a(skin, headX, headY, headSize, headSize,
+                40.0f / 64.0f, 8.0f / 64.0f, 48.0f / 64.0f, 16.0f / 64.0f,
+                Color.WHITE, matrices);
 
-        FontRenderer font = this.font(scale);
-        float textY = y + (h - font.b(username())) / 2.0f;
-        font.a(username(), cursor, (double) textY, white, matrices);
-        cursor += font.a(username()) + 7.0f * scale;
+        FontRenderer font = ClientFonts.b[Math.max(6, Math.min(16, Math.round(10.0f * scale)))];
+        float textY = y + (h - font.b("pulse")) / 2.0f;
+        // Keep the original label from the reference; do not replace it with the username.
+        font.a("pulse", x + 68.0f * scale, (double) textY, mainText, matrices);
 
         if (module.showPing.get()) {
             String pingText = ping() + " ms";
-            font.a(pingText, cursor, (double) textY, alpha(white, 0.88f), matrices);
-            cursor += font.a(pingText) + 7.0f * scale;
+            font.a(pingText, x + 119.0f * scale, (double) textY, mutedText, matrices);
         }
         if (module.showFps.get()) {
             String fpsText = Math.round(client.getCurrentFps()) + " FPS";
-            font.a(fpsText, cursor, (double) textY, white, matrices);
+            font.a(fpsText, x + 151.0f * scale, (double) textY, mainText, matrices);
         }
     }
 }
