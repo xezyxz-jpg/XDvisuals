@@ -308,9 +308,12 @@ implements ClickGuiOverlay {
     }
 
     private float k() {
-        int n = this.a.f();
-        float f = ClickGuiScreen.d() - 6.0f - 19.0f;
-        return n == 1 ? f - 2.0f : (f - 6.5f) / 2.0f - 1.0f;
+        int columns = Math.max(1, this.a.f());
+        float available = ClickGuiScreen.d() - 6.0f - 19.0f;
+        if (columns == 1) {
+            return available - 2.0f;
+        }
+        return (available - 6.5f * (columns - 1)) / columns - 1.0f;
     }
 
     public void g() {
