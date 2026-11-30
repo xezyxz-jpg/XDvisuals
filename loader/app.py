@@ -18,8 +18,9 @@ from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QDialog, QDialogButtonBox, QHBoxLayout,
     QLabel, QLineEdit, QMainWindow, QMessageBox, QPushButton,
-    QProgressBar, QTextEdit, QVBoxLayout, QWidget, QInputDialog, QFormLayout
+    QProgressBar, QTextEdit, QVBoxLayout, QWidget, QInputDialog, QFormLayout, QFileDialog, QCheckBox
 )
+from PySide6.QtCore import QSettings
 
 APP_NAME = "XDvisuals Loader"
 OWNER = "xezyxz-jpg"
@@ -35,11 +36,13 @@ class Worker(QObject):
     done = Signal(str)
     failed = Signal(str)
 
-    def __init__(self, action: str, username: str = "", login_data: dict | None = None):
+    def __init__(self, action: str, username: str = "", login_data: dict | None = None, game_dir: Path | None = None, ram_gb: int = 4):
         super().__init__()
         self.action = action
         self.username = username
         self.login_data = login_data
+        self.game_dir = Path(game_dir) if game_dir else self.game_dir
+        self.ram_gb = max(2, min(int(ram_gb), 16)
 
     def run(self):
         try:
@@ -62,14 +65,14 @@ class Worker(QObject):
         return {"setStatus": status, "setMax": maximum, "setProgress": progress}
 
     def install_game(self):
-        GAME_DIR.mkdir(parents=True, exist_ok=True)
+        self.game_dir.mkdir(parents=True, exist_ok=True)
         self.progress.emit(0, "Проверяем и устанавливаем Minecraft…")
         minecraft_launcher_lib.install.install_minecraft_version(
-            GAME_VERSION, str(GAME_DIR), callback=self.callback()
+            GAME_VERSION, str(self.game_dir), callback=self.callback()
         )
         self.progress.emit(65, "Устанавливаем Fabric…")
         minecraft_launcher_lib.fabric.install_fabric(
-            GAME_VERSION, str(GAME_DIR), callback=self.callback()
+            GAME_VERSION, str(self.game_dir), callback=self.callback()
         )
         self.progress.emit(85, "Загружаем XDvisuals…")
         self.install_mod()
@@ -77,7 +80,7 @@ class Worker(QObject):
         self.done.emit("Установка завершена. Выбери оффлайн-аккаунт или войди через Ely.by, затем нажми «Играть».")
 
     def install_mod(self):
-        mods_dir = GAME_DIR / "mods"
+        mods_dir = self.game_dir / "mods"
         mods_dir.mkdir(parents=True, exist_ok=True)
         api = f"https://api.github.com/repos/{OWNER}/{REPO}/releases/latest"
         request = urllib.request.Request(api, headers={"User-Agent": "XDvisuals-Loader"})
@@ -123,7 +126,7 @@ class Worker(QObject):
         (mods_dir / fabric_file["filename"]).write_bytes(fabric_data)
 
     def ensure_authlib_injector(self):
-        injector_dir = GAME_DIR / "libraries" / "authlib-injector"
+        injector_dir = self.game_dir / "libraries" / "authlib-injector"
         injector_dir.mkdir(parents=True, exist_ok=True)
         target = injector_dir / "authlib-injector.jar"
         if target.exists() and target.stat().st_size > 100_000:
@@ -148,16 +151,16 @@ class Worker(QObject):
         if not self.login_data:
             raise RuntimeError("Сначала выберите оффлайн-аккаунт или войдите через Ely.by.")
         self.progress.emit(0, "Проверяем файлы игры…")
-        minecraft_launcher_lib.install.install_minecraft_version(GAME_VERSION, str(GAME_DIR), callback=self.callback())
-        fabric_versions = minecraft_launcher_lib.utils.get_installed_versions(str(GAME_DIR))
+        minecraft_launcher_lib.install.install_minecraft_version(GAME_VERSION, str(self.game_dir), callback=self.callback())
+        fabric_versions = minecraft_launcher_lib.utils.get_installed_versions(str(self.game_dir))
         target = next((v["id"] for v in fabric_versions if v["id"].startswith("fabric-loader-") and v["id"].endswith("-" + GAME_VERSION)), None)
         if not target:
-            minecraft_launcher_lib.fabric.install_fabric(GAME_VERSION, str(GAME_DIR), callback=self.callback())
-            fabric_versions = minecraft_launcher_lib.utils.get_installed_versions(str(GAME_DIR))
+            minecraft_launcher_lib.fabric.install_fabric(GAME_VERSION, str(self.game_dir), callback=self.callback())
+            fabric_versions = minecraft_launcher_lib.utils.get_installed_versions(str(self.game_dir))
             target = next((v["id"] for v in fabric_versions if v["id"].startswith("fabric-loader-") and v["id"].endswith("-" + GAME_VERSION)), None)
         if not target:
             raise RuntimeError("Не удалось найти установленный профиль Fabric.")
-        if not (GAME_DIR / "mods" / "xdvisuals.jar").exists():
+        if not (self.game_dir / "mods" / "xdvisuals.jar").exists():
             self.progress.emit(90, "XDvisuals не найден — устанавливаем мод…")
             self.install_mod()
         options = {
@@ -165,9 +168,12 @@ class Worker(QObject):
             "uuid": self.login_data["id"],
             "token": self.login_data.get("access_token", ""),
             "user_type": "legacy",
-            "gameDirectory": str(GAME_DIR),
+            "gameDirectory": str(self.game_dir),
         }
-        command = minecraft_launcher_lib.command.get_minecraft_command(target, str(GAME_DIR), options)
+        command = minecraft_launcher_lib.command.get_minecraft_command(target, str(self.game_dir), options)
+        cp = next((i for i, arg in enumerate(command) if arg in ("-cp", "-classpath", "--class-path")), None)
+        if cp is not None:
+            command[cp:cp] = ["-Xms1G", f"-Xmx{self.ram_gb}G"]
         if self.login_data["type"] == "elyby":
             injector = self.ensure_authlib_injector()
             agent_arg = "-javaagent:" + str(injector) + "=" + ELYBY_INJECTOR
@@ -176,7 +182,7 @@ class Worker(QObject):
                 raise RuntimeError("Не удалось добавить Ely.by Authlib Injector в параметры Java.")
             command.insert(classpath_index, agent_arg)
         self.progress.emit(100, "Запускаем Minecraft с XDvisuals…")
-        subprocess.Popen(command, cwd=str(GAME_DIR))
+        subprocess.Popen(command, cwd=str(self.game_dir))
         self.done.emit("Minecraft запущен. XDvisuals загружен из папки mods.")
 
 
@@ -287,7 +293,7 @@ class MainWindow(QMainWindow):
     def start_worker(self, action):
         self.set_busy(True)
         self.thread = QThread()
-        self.worker = Worker(action, login_data=self.login_data)
+        self.worker = Worker(action, login_data=self.login_data, game_dir=self.game_dir, ram_gb=self.ram_gb)
         self.worker.moveToThread(self.thread)
         self.thread.started.connect(self.worker.run)
         self.worker.progress.connect(self.on_progress)
