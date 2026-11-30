@@ -24,7 +24,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-The game directory is `%APPDATA%\\.xdvisuals`; the loader does not overwrite the regular Minecraft installation.
+The default game directory is `%APPDATA%\\.xdvisuals`; it can be changed in **Настройки**. Settings are saved between launches. The RAM setting controls the Java `-Xmx` limit (2–16 GB). The loader does not overwrite the regular Minecraft installation.
 
 ## Build
 GitHub Actions workflow `.github/workflows/loader-build.yml` packages the app as a Windows executable.
