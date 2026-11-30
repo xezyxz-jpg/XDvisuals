@@ -302,7 +302,7 @@ extends Screen {
         try {
             Color color = ClientColor.currentColor();
             s7swsm2.a(identifier, f, f2, 22.0f, 22.0f, 6.6000004f, 0.0f, 0.0f, 1.0f, 1.0f, color != null ? color : new Color(255, 255, 255, 255), matrixStack);
-            FontRenderer brandFont = ClientFonts.b[14];
+            FontRenderer brandFont = ClientFonts.b[12];
             brandFont.a("XDvisuals", f + 29.0f, (double)(f2 + 5.0f), pryrvd.LOGO_TEXT, matrixStack);
         }
         catch (Throwable throwable) {
