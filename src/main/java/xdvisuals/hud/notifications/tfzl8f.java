@@ -112,43 +112,54 @@ extends ijsfy3 {
     public void a(MatrixStack matrixStack, ShapeRenderer shapes, float x, float y, float width, float height, float alpha) {
         if (alpha < 0.01f) return;
 
-        // Compact 164x26 capsule, matching the supplied Pulse reference proportions.
+        // Compact watermark: XDvisuals mark, local skin head, brand, ping and FPS.
         float centerY = y + 13.0f;
-        FontRenderer font = ClientFonts.MEDIUM[12];
+        FontRenderer font = ClientFonts.MEDIUM[9];
         Color white = this.a(new Color(238, 244, 249, 255), alpha);
         Color dim = this.a(new Color(184, 207, 220, 235), alpha);
         Color accent = this.a(new Color(157, 94, 255, 255), alpha);
         Color separator = this.a(new Color(135, 174, 196, 115), alpha);
 
-        // XDvisuals logo replaces the pulse glyph at the exact left-hand position.
-        Identifier logo = XDvisualsIcons.get("logo");
+        Identifier logo = XDvisualsIcons.get(XDvisualsIcons.LOGO);
         if (logo != null) {
-            shapes.a(logo, x + 10.0f, centerY - 4.0f, 8.0f, 8.0f, accent, matrixStack);
+            shapes.a(logo, x + 9.0f, centerY - 4.0f, 8.0f, 8.0f, accent, matrixStack);
         }
 
-        // Real head from the current player's skin, including the outer hat layer.
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player != null) {
             Identifier skin = client.player.getSkinTextures().texture();
-            shapes.a(skin, x + 27.0f, centerY - 6.0f, 12.0f, 12.0f, 0.0f,
+            shapes.a(skin, x + 25.0f, centerY - 6.0f, 12.0f, 12.0f, 0.0f,
                     8.0f / 64.0f, 8.0f / 64.0f, 16.0f / 64.0f, 16.0f / 64.0f,
                     this.a(Color.WHITE, alpha), matrixStack);
-            shapes.a(skin, x + 27.0f, centerY - 6.0f, 12.0f, 12.0f, 0.0f,
+            shapes.a(skin, x + 25.0f, centerY - 6.0f, 12.0f, 12.0f, 0.0f,
                     40.0f / 64.0f, 8.0f / 64.0f, 48.0f / 64.0f, 16.0f / 64.0f,
                     this.a(Color.WHITE, alpha), matrixStack);
         }
 
-        // Brand text replaces "pulse"; fixed positions mirror the reference.
-        font.a("XD", x + 43.0f, (double)(centerY - 3.5f), white, matrixStack);
+        font.a("XD", x + 41.0f, (double)(centerY - 3.0f), white, matrixStack);
 
-        this.drawPingIcon(shapes, matrixStack, x + 94.0f, centerY, accent);
-        font.a(String.valueOf(this.getPingMs()), x + 105.0f, (double)(centerY - 3.5f), white, matrixStack);
-        font.a("ms", x + 118.0f, (double)(centerY - 3.5f), dim, matrixStack);
+        String pingText = String.valueOf(this.getPingMs());
+        String fpsText = String.valueOf(this.getFps());
+        float pingTextWidth = font.b(pingText);
+        float msWidth = font.b("ms");
+        float fpsTextWidth = font.b(fpsText);
+        float fpsLabelWidth = font.b("fps");
 
-        this.drawSeparator(shapes, matrixStack, x + 132.0f, centerY, separator);
-        this.drawFpsIcon(shapes, matrixStack, x + 139.0f, centerY, accent);
-        font.a(String.valueOf(this.getFps()), x + 149.0f, (double)(centerY - 3.5f), white, matrixStack);
-        font.a("fps", x + 157.0f, (double)(centerY - 3.5f), dim, matrixStack);
+        float pingIconX = x + 68.0f;
+        this.drawPingIcon(shapes, matrixStack, pingIconX, centerY, accent);
+        float pingValueX = pingIconX + 8.0f;
+        font.a(pingText, pingValueX, (double)(centerY - 3.0f), white, matrixStack);
+        float msX = pingValueX + pingTextWidth + 2.0f;
+        font.a("ms", msX, (double)(centerY - 3.0f), dim, matrixStack);
+
+        float separatorX = msX + msWidth + 5.0f;
+        this.drawSeparator(shapes, matrixStack, separatorX, centerY, separator);
+        float fpsIconX = separatorX + 6.0f;
+        this.drawFpsIcon(shapes, matrixStack, fpsIconX, centerY, accent);
+        float fpsValueX = fpsIconX + 8.0f;
+        font.a(fpsText, fpsValueX, (double)(centerY - 3.0f), white, matrixStack);
+        float fpsLabelX = fpsValueX + fpsTextWidth + 2.0f;
+        font.a("fps", fpsLabelX, (double)(centerY - 3.0f), dim, matrixStack);
     }
 
     @Override
