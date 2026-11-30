@@ -18,7 +18,7 @@ from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QDialog, QDialogButtonBox, QHBoxLayout,
     QLabel, QLineEdit, QMainWindow, QMessageBox, QPushButton,
-    QProgressBar, QTextEdit, QVBoxLayout, QWidget, QInputDialog, QFormLayout, QFileDialog, QCheckBox
+    QProgressBar, QTextEdit, QVBoxLayout, QWidget, QInputDialog, QFormLayout, QFileDialog
 )
 from PySide6.QtCore import QSettings
 
@@ -186,27 +186,12 @@ class Worker(QObject):
         self.done.emit("Minecraft запущен. XDvisuals загружен из папки mods.")
 
 
-class LoginDialog(QDialog):
-    def __init__(self, parent=None):
-        super().__init__(parent)
-        self.setWindowTitle("Вход в Microsoft")
-        self.setMinimumWidth(470)
-        layout = QVBoxLayout(self)
-        layout.addWidget(QLabel("Вставь сюда полный URL, на который перенаправит браузер после входа."))
-        self.url = QLineEdit()
-        self.url.setPlaceholderText("http://localhost/?code=…&state=…")
-        layout.addWidget(self.url)
-        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
-        buttons.accepted.connect(self.accept)
-        buttons.rejected.connect(self.reject)
-        layout.addWidget(buttons)
-
-
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle(APP_NAME)
-        self.setMinimumSize(720, 520)
+        self.setMinimumSize(820, 600)
+        self.resize(900, 660)
         self.login_data = None
         self.thread = None
         self.worker = None
@@ -241,7 +226,15 @@ class MainWindow(QMainWindow):
         header.addWidget(self.settings_button)
         layout.addLayout(header)
 
-        card = QVBoxLayout()
+        hero = QLabel("XDvisuals  /  ТВОЙ MINECRAFT, ТВОИ ПРАВИЛА")
+        hero.setObjectName("hero")
+        layout.addWidget(hero)
+
+        card_widget = QWidget()
+        card_widget.setObjectName("panel")
+        card = QVBoxLayout(card_widget)
+        card.setContentsMargins(18, 16, 18, 16)
+        card.setSpacing(10)
         card.addWidget(QLabel("ВЕРСИЯ ИГРЫ"))
         self.version = QComboBox()
         self.version.addItem("Minecraft 1.21.4 · Fabric", GAME_VERSION)
@@ -251,7 +244,7 @@ class MainWindow(QMainWindow):
         info.setObjectName("muted")
         info.setWordWrap(True)
         card.addWidget(info)
-        layout.addLayout(card)
+        layout.addWidget(card_widget)
 
         self.progress = QProgressBar()
         self.progress.setValue(0)
@@ -280,6 +273,7 @@ class MainWindow(QMainWindow):
 
         self.log = QTextEdit()
         self.log.setReadOnly(True)
+        self.log.setObjectName("log")
         self.log.setPlaceholderText("Здесь будут отображаться установка, обновления и ошибки.")
         layout.addWidget(self.log, 1)
         self.setCentralWidget(root)
