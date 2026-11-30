@@ -31,8 +31,8 @@ extends ijsfy3 {
         if (f3 < 0.01f) {
             return;
         }
-        float width = 166.0f;
-        float height = 32.0f;
+        float width = 164.0f;
+        float height = 26.0f;
         Color background = this.a(new Color(34, 67, 94, 245), f3);
         Color outline = this.a(new Color(112, 158, 188, 95), f3);
         s7swsm2.a(f - 0.5f, f2 - 0.5f, width + 1.0f, height + 1.0f,
@@ -89,11 +89,11 @@ extends ijsfy3 {
 
     private float measureContentWidth() {
         // Fixed dimensions copied from the supplied in-game HUD reference.
-        return 166.0f;
+        return 164.0f;
     }
 
     public tfzl8f() {
-        this.g = 9.0f;
+        this.g = 0.0f;
         this.h = 0.0f;
     }
 
@@ -105,49 +105,50 @@ extends ijsfy3 {
 
     @Override
     public float b() {
-        return 32.0f;
+        return 26.0f;
     }
 
     @Override
-    public void a(MatrixStack matrixStack, ShapeRenderer s7swsm2, float f, float f2, float f3, float f4, float f5) {
-        if (f5 < 0.01f) return;
+    public void a(MatrixStack matrixStack, ShapeRenderer shapes, float x, float y, float width, float height, float alpha) {
+        if (alpha < 0.01f) return;
 
-        FontRenderer font = ClientFonts.MEDIUM[14];
-        float centerY = f2 + 16.0f;
-        Color white = this.a(new Color(238, 244, 249, 255), f5);
-        Color dim = this.a(new Color(184, 207, 220, 235), f5);
-        Color accent = this.a(new Color(151, 92, 255, 255), f5);
-        Color separator = this.a(new Color(135, 174, 196, 115), f5);
+        // Compact 164x26 capsule, matching the supplied Pulse reference proportions.
+        float centerY = y + 13.0f;
+        FontRenderer font = ClientFonts.MEDIUM[12];
+        Color white = this.a(new Color(238, 244, 249, 255), alpha);
+        Color dim = this.a(new Color(184, 207, 220, 235), alpha);
+        Color accent = this.a(new Color(157, 94, 255, 255), alpha);
+        Color separator = this.a(new Color(135, 174, 196, 115), alpha);
 
-        // Logo: draw with normal UV orientation (the old helper flipped it horizontally).
+        // XDvisuals logo replaces the pulse glyph at the exact left-hand position.
         Identifier logo = XDvisualsIcons.get("logo");
         if (logo != null) {
-            s7swsm2.a(logo, f + 9.0f, centerY - 5.0f, 10.0f, 10.0f, accent, matrixStack);
+            shapes.a(logo, x + 10.0f, centerY - 4.0f, 8.0f, 8.0f, accent, matrixStack);
         }
 
-        // Player head from the currently logged-in player's real skin texture.
+        // Real head from the current player's skin, including the outer hat layer.
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player != null) {
             Identifier skin = client.player.getSkinTextures().texture();
-            s7swsm2.a(skin, f + 30.0f, centerY - 7.0f, 14.0f, 14.0f,
-                    0.0f, 8.0f / 64.0f, 8.0f / 64.0f, 16.0f / 64.0f, 16.0f / 64.0f,
-                    this.a(Color.WHITE, f5), matrixStack);
-            s7swsm2.a(skin, f + 30.0f, centerY - 7.0f, 14.0f, 14.0f,
-                    0.0f, 40.0f / 64.0f, 8.0f / 64.0f, 48.0f / 64.0f, 16.0f / 64.0f,
-                    this.a(Color.WHITE, f5), matrixStack);
+            shapes.a(skin, x + 27.0f, centerY - 6.0f, 12.0f, 12.0f, 0.0f,
+                    8.0f / 64.0f, 8.0f / 64.0f, 16.0f / 64.0f, 16.0f / 64.0f,
+                    this.a(Color.WHITE, alpha), matrixStack);
+            shapes.a(skin, x + 27.0f, centerY - 6.0f, 12.0f, 12.0f, 0.0f,
+                    40.0f / 64.0f, 8.0f / 64.0f, 48.0f / 64.0f, 16.0f / 64.0f,
+                    this.a(Color.WHITE, alpha), matrixStack);
         }
 
-        // Exact label and fixed positions from the reference.
-        font.a("XD", f + 51.0f, (double)(centerY - 4.55f), white, matrixStack);
+        // Brand text replaces "pulse"; fixed positions mirror the reference.
+        font.a("XD", x + 43.0f, (double)(centerY - 3.5f), white, matrixStack);
 
-        this.drawPingIcon(s7swsm2, matrixStack, f + 76.0f, centerY, accent);
-        font.a(String.valueOf(this.getPingMs()), f + 86.0f, (double)(centerY - 4.55f), white, matrixStack);
-        font.a("ms", f + 99.0f, (double)(centerY - 4.55f), dim, matrixStack);
+        this.drawPingIcon(shapes, matrixStack, x + 94.0f, centerY, accent);
+        font.a(String.valueOf(this.getPingMs()), x + 105.0f, (double)(centerY - 3.5f), white, matrixStack);
+        font.a("ms", x + 118.0f, (double)(centerY - 3.5f), dim, matrixStack);
 
-        this.drawSeparator(s7swsm2, matrixStack, f + 128.0f, centerY, separator);
-        this.drawFpsIcon(s7swsm2, matrixStack, f + 137.0f, centerY, accent);
-        font.a(String.valueOf(this.getFps()), f + 148.0f, (double)(centerY - 4.55f), white, matrixStack);
-        font.a("fps", f + 161.0f, (double)(centerY - 4.55f), dim, matrixStack);
+        this.drawSeparator(shapes, matrixStack, x + 132.0f, centerY, separator);
+        this.drawFpsIcon(shapes, matrixStack, x + 139.0f, centerY, accent);
+        font.a(String.valueOf(this.getFps()), x + 149.0f, (double)(centerY - 3.5f), white, matrixStack);
+        font.a("fps", x + 157.0f, (double)(centerY - 3.5f), dim, matrixStack);
     }
 
     @Override
