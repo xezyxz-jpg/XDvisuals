@@ -12,6 +12,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.client.network.PlayerListEntry;
 import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.util.Identifier;
 
 public class tfzl8f
 extends ijsfy3 {
@@ -31,8 +32,8 @@ extends ijsfy3 {
         }
         float f4 = this.c();
         float f5 = this.d();
-        Color color = this.a(pryrvd.a(pryrvd.PANEL_BG_TOP, 242), f3);
-        Color color2 = this.a(pryrvd.a(pryrvd.PANEL_BG_BOT, 245), f3);
+        Color color = this.a(new Color(34, 67, 94, 245), f3);
+        Color color2 = this.a(new Color(34, 67, 94, 245), f3);
         s7swsm2.a(f, f2, f4, f5, 12.0f, color, color, color, color, matrixStack);
         s7swsm2.a(f, f2, 42.0f, f5, 12.0f, color2, color2, color2, color2, matrixStack);
         s7swsm2.a(f + 34.0f, f2, 8.0f, f5, 0.0f, color2, color2, color2, color2, matrixStack);
@@ -91,7 +92,7 @@ extends ijsfy3 {
         float f3 = v6hnga2.a(String.valueOf(this.getPingMs()));
         float f4 = v6hnga2.a("ms");
         float f8 = 19.0f + f + 3.0f + f2 + 8.0f + 1.0f + 8.0f + 10.0f + f3 + 3.0f + f4 + 6.0f;
-        return 38.0f + f8 - 12.0f;
+        return 66.0f + f8 - 12.0f;
     }
 
     public tfzl8f() {
@@ -119,25 +120,47 @@ extends ijsfy3 {
         float f6 = f2 + 16.0f;
         float f7 = f6 - 4.55f;
         float f8 = f6 - 3.6f;
-        float f9 = f + 9.0f;
-        float f10 = f6 - 11.0f;
-        Color color = this.a(new Color(18, 12, 9, 190), f5);
-        s7swsm2.a(f9, f10, 22.0f, 22.0f, 7.0f, color, color, color, color, matrixStack);
-        float f11 = f + 10.0f;
-        float f12 = f6 - 10.0f;
-        HudIconRenderer.drawWatermarkIcon(s7swsm2, matrixStack, f11, f12, 20.0f, this.a(ClientColor.currentColor() != null ? ClientColor.currentColor() : AVATAR_COLOR, f5));
-        float f13 = f + 47.0f;
-        this.drawFpsIcon(s7swsm2, matrixStack, f13, f6, this.a(pryrvd.ACCENT, f5));
+        // XDvisuals pill: brand mark, live player skin head, XD label, ping, then FPS.
+        float logoSize = 14.0f;
+        float logoX = f + 8.0f;
+        float logoY = f6 - logoSize / 2.0f;
+        HudIconRenderer.drawWatermarkIcon(s7swsm2, matrixStack, logoX, logoY, logoSize,
+                this.a(new Color(157, 94, 255, 255), f5));
+
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client.player != null) {
+            float headSize = 14.0f;
+            float headX = f + 30.0f;
+            float headY = f6 - headSize / 2.0f;
+            Identifier skin = client.player.getSkinTextures().texture();
+            Color skinTint = this.a(Color.WHITE, f5);
+            s7swsm2.a(skin, headX, headY, headSize, headSize, 0.0f,
+                    8.0f / 64.0f, 8.0f / 64.0f, 16.0f / 64.0f, 16.0f / 64.0f,
+                    skinTint, matrixStack);
+            s7swsm2.a(skin, headX, headY, headSize, headSize, 0.0f,
+                    40.0f / 64.0f, 8.0f / 64.0f, 48.0f / 64.0f, 16.0f / 64.0f,
+                    skinTint, matrixStack);
+        }
+
+        FontRenderer brandFont = ClientFonts.MEDIUM[14];
+        float brandX = f + 51.0f;
+        brandFont.a("XD", brandX, (double)(f6 - 4.55f), this.a(TEXT_WHITE, f5), matrixStack);
+
+        float f13 = f + 76.0f;
+        this.drawPingIcon(s7swsm2, matrixStack, f13, f6, this.a(pryrvd.ACCENT, f5));
         f13 += 10.0f;
-        f13 = this.drawPart(v6hnga2, String.valueOf(this.getFps()), f13, f7, TEXT_WHITE, f5, matrixStack);
-        f13 += v6hnga2.a(String.valueOf(this.getFps())) + 3.0f;
-        f13 = this.drawPart(v6hnga2, "fps", f13, f8, TEXT_DIM, f5, matrixStack);
-        this.drawSeparator(s7swsm2, matrixStack, f13 += v6hnga2.a("fps") + 8.0f, f6, this.a(pryrvd.a(pryrvd.ACCENT, 70), f5));
-        this.drawPingIcon(s7swsm2, matrixStack, f13 += 9.0f, f6, this.a(pryrvd.ACCENT, f5));
-        f13 += 10.0f;
-        f13 = this.drawPart(v6hnga2, String.valueOf(this.getPingMs()), f13, f7, TEXT_WHITE, f5, matrixStack);
-        f13 += v6hnga2.a(String.valueOf(this.getPingMs())) + 3.0f;
+        String pingValue = String.valueOf(this.getPingMs());
+        f13 = this.drawPart(v6hnga2, pingValue, f13, f7, TEXT_WHITE, f5, matrixStack);
+        f13 += v6hnga2.a(pingValue) + 3.0f;
         f13 = this.drawPart(v6hnga2, "ms", f13, f8, TEXT_DIM, f5, matrixStack);
+        this.drawSeparator(s7swsm2, matrixStack, f13 += v6hnga2.a("ms") + 8.0f, f6,
+                this.a(pryrvd.a(pryrvd.ACCENT, 70), f5));
+        this.drawFpsIcon(s7swsm2, matrixStack, f13 += 9.0f, f6, this.a(pryrvd.ACCENT, f5));
+        f13 += 10.0f;
+        String fpsValue = String.valueOf(this.getFps());
+        f13 = this.drawPart(v6hnga2, fpsValue, f13, f7, TEXT_WHITE, f5, matrixStack);
+        f13 += v6hnga2.a(fpsValue) + 3.0f;
+        this.drawPart(v6hnga2, "fps", f13, f8, TEXT_DIM, f5, matrixStack);
 
     }
 
