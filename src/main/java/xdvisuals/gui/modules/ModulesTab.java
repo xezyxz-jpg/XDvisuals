@@ -34,8 +34,8 @@ public class ModulesTab
 implements CategorySelectionModel,
 ToggleEntryProvider,
 ClickGuiTab {
-    private static final String[] a = new String[]{"Visuals", "HUD", "Utilities", "Cosmetics"};
-    private static final ModuleCategory[] b = new ModuleCategory[]{ModuleCategory.VISUALS, ModuleCategory.HUD, ModuleCategory.UTILITIES, ModuleCategory.COSMETICS};
+    private static final String[] a = new String[]{"Visuals", "HUD", "Utilities"};
+    private static final ModuleCategory[] b = new ModuleCategory[]{ModuleCategory.VISUALS, ModuleCategory.HUD, ModuleCategory.UTILITIES};
     private static final float c = 117.5f;
     private static final float d = 15.0f;
     private static final float e = 19.0f;
