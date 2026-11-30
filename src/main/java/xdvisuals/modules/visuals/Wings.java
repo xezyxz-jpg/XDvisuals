@@ -36,7 +36,7 @@ public final class Wings extends XDvisualsModule {
             matrices.translate(0.0, -0.12, 0.13);
             matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(18.0f));
         }
-        matrices.translate(0.0, 0.0, -0.12);
+        matrices.translate(0.0, 0.0, -0.70);
         float scale = this.size.a();
         matrices.scale(scale, scale, scale);
         RenderSystem.enableBlend();
