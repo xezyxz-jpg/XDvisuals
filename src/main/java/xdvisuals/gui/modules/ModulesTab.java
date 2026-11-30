@@ -315,7 +315,7 @@ ClickGuiTab {
 
     @Override
     public int f() {
-        return 3;
+        return 2;
     }
 
     public void l() {
