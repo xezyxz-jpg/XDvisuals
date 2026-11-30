@@ -26,18 +26,11 @@ extends ijsfy3 {
     private static final float AVATAR_RADIUS = 7.0f;
     private static final int FONT_SIZE = 14;
 
-    public void renderStandalone(MatrixStack matrixStack, ShapeRenderer s7swsm2, float f, float f2, float f3) {
-        if (f3 < 0.01f) {
+    public void renderStandalone(MatrixStack matrixStack, ShapeRenderer renderer, float x, float y, float alpha) {
+        if (alpha < 0.01f) {
             return;
         }
-        float f4 = this.c();
-        float f5 = this.d();
-        Color color = this.a(pryrvd.a(pryrvd.PANEL_BG_TOP, 242), f3);
-        Color color2 = this.a(pryrvd.a(pryrvd.PANEL_BG_BOT, 245), f3);
-        s7swsm2.a(f, f2, f4, f5, RADIUS, color, color, color, color, matrixStack);
-        s7swsm2.a(f, f2, 36.0f, f5, RADIUS, color2, color2, color2, color2, matrixStack);
-        s7swsm2.a(f + 28.0f, f2, 8.0f, f5, 0.0f, color2, color2, color2, color2, matrixStack);
-        this.a(matrixStack, s7swsm2, f, f2, this.a(), this.b(), f3);
+        this.a(matrixStack, renderer, x, y, this.a(), this.b(), alpha);
     }
 
     private void drawPingIcon(ShapeRenderer s7swsm2, MatrixStack matrixStack, float f, float f2, Color color) {
@@ -94,7 +87,7 @@ extends ijsfy3 {
         return 9.0f + 20.0f + 5.0f + brand + 12.0f
                 + 12.0f + 4.0f + fpsValue + 3.0f + font.a("fps")
                 + 9.0f + 1.0f + 9.0f + 4.0f + pingValue + 3.0f + font.a("ms")
-                + 12.0f + 22.0f + 9.0f;
+                + 12.0f + 22.0f + 9.0f - 18.0f;
     }
 
     private void drawPlayerHead(ShapeRenderer renderer, MatrixStack matrices, float x, float y, float alpha) {
