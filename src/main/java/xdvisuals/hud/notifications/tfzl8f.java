@@ -26,6 +26,11 @@ public class tfzl8f extends ijsfy3 {
     private static final float AVATAR_SIZE = 18.0f;
     private static final float AVATAR_FRAME = 20.0f;
 
+    public void renderStandalone(MatrixStack matrixStack, ShapeRenderer renderer, float x, float y, float alpha) {
+        if (alpha < 0.01f) return;
+        this.a(matrixStack, renderer, x, y, this.a(), this.b(), alpha);
+    }
+
     public tfzl8f() {
         this.g = 9.0f;
         this.h = 0.0f;
