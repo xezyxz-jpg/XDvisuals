@@ -132,6 +132,9 @@ class Worker(QObject):
             target = next((v["id"] for v in fabric_versions if v["id"].startswith("fabric-loader-") and v["id"].endswith("-" + GAME_VERSION)), None)
         if not target:
             raise RuntimeError("Не удалось найти установленный профиль Fabric.")
+        if not (GAME_DIR / "mods" / "xdvisuals.jar").exists():
+            self.progress.emit(90, "XDvisuals не найден — устанавливаем мод…")
+            self.install_mod()
         options = {
             "username": self.login_data["name"],
             "uuid": self.login_data["id"],
