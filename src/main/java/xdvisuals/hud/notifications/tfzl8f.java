@@ -118,9 +118,9 @@ public class tfzl8f extends ijsfy3 {
         cursor += 7.0f;
 
         String server = getServerAddress();
-        float accentAt = getServerAccentIndex(server);
-        String serverPrefix = accentAt >= 0 ? server.substring(0, (int)accentAt + 1) : server;
-        String serverSuffix = accentAt >= 0 && accentAt + 1 < server.length() ? server.substring((int)accentAt + 1) : "";
+        int accentAt = getServerAccentIndex(server);
+        String serverPrefix = accentAt >= 0 ? server.substring(0, accentAt + 1) : server;
+        String serverSuffix = accentAt >= 0 && accentAt + 1 < server.length() ? server.substring(accentAt + 1) : "";
         drawServerIcon(renderer, matrices, cursor, center2, accent);
         cursor += 10.0f + GAP;
         font.a(serverPrefix, cursor, (double)(center2 - 5.0f), white, matrices);
@@ -217,13 +217,10 @@ public class tfzl8f extends ijsfy3 {
     private void drawServerIcon(ShapeRenderer r, MatrixStack m, float x, float cy, Color c) {
         r.a(x, cy - 4.0f, 8.0f, 3.0f, 1.0f, c, c, c, c, m);
         r.a(x, cy + 1.0f, 8.0f, 3.0f, 1.0f, c, c, c, c, m);
-        r.a(x + 2.0f, cy - 3.0f, 1.0f, 1.0f, 0.5f, this.a(Color.BLACK, alphaOf(c)), m);
+        r.a(x + 2.0f, cy - 3.0f, 1.0f, 1.0f, 0.5f, this.a(Color.BLACK, c.getAlpha() / 255.0f), m);
         r.a(x + 2.0f, cy + 2.0f, 1.0f, 1.0f, 0.5f, this.a(Color.BLACK, alphaOf(c)), m);
     }
 
-    private int alphaOf(Color c) {
-        return c.getAlpha();
-    }
 
     private void drawTpsIcon(ShapeRenderer r, MatrixStack m, float x, float cy, Color c) {
         r.a(x, cy - 4.0f, 8.0f, 8.0f, 2.0f, c, m);
