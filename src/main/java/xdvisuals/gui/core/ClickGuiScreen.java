@@ -162,7 +162,7 @@ extends Screen {
         for (int i = 0; i < DOCK_TABS.length; ++i) {
             float f15 = f5 + 8.0f;
             float f16 = f14 + 8.0f + (float)i * 34.0f;
-            if (!((float)n >= f15 - 4.0f) || !((float)n <= f15 + 26.0f + 4.0f) || !((float)n2 >= f16 - 4.0f) || !((float)n2 <= f16 + 26.0f + 4.0f)) continue;
+            if (!((float)n >= f15 - 4.0f) || !((float)n <= f15 + 84.0f + 4.0f) || !((float)n2 >= f16 - 4.0f) || !((float)n2 <= f16 + 26.0f + 4.0f)) continue;
             this.dockHoveredTab = i;
         }
         FontRenderer v6hnga2 = ClientFonts.MEDIUM[20];
@@ -197,6 +197,8 @@ extends Screen {
             float f22 = f18 + (26.0f - f17) / 2.0f;
             float f23 = f19 + 6.5f - 1.0f;
             v6hnga2.a((String)object, f22, (double)f23, color2, matrixStack);
+            FontRenderer labelFont = ClientFonts.MEDIUM[13];
+            labelFont.a(xwbbj72.label, f5 + 43.0f, (double)(f19 + 8.0f), bl ? Color.WHITE : pryrvd.ROW_TEXT_INACTIVE, matrixStack);
         }
     }
 
@@ -532,7 +534,7 @@ extends Screen {
     }
 
     private float dockPanelW() {
-        return 42.0f;
+        return 100.0f;
     }
 
     private float getGuiX() {
