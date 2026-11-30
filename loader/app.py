@@ -250,8 +250,11 @@ class MainWindow(QMainWindow):
         actions = QHBoxLayout()
         self.install_button = QPushButton("УСТАНОВИТЬ XDvisuals")
         self.install_button.clicked.connect(self.install)
-        self.login_button = QPushButton("ВОЙТИ В MICROSOFT")
-        self.login_button.clicked.connect(self.login)
+        self.offline_button = QPushButton("ОФФЛАЙН")
+        self.offline_button.clicked.connect(self.login_offline)
+        self.offline_button.setObjectName("secondary")
+        self.login_button = QPushButton("ВОЙТИ ЧЕРЕЗ ELY.BY")
+        self.login_button.clicked.connect(self.login_elyby)
         self.login_button.setObjectName("secondary")
         self.play_button = QPushButton("ИГРАТЬ")
         self.play_button.clicked.connect(self.play)
@@ -299,6 +302,7 @@ class MainWindow(QMainWindow):
         self.install_button.setEnabled(not busy)
         self.play_button.setEnabled(not busy and self.login_data is not None)
         self.login_button.setEnabled(not busy)
+        self.offline_button.setEnabled(not busy)
         self.offline_button.setEnabled(not busy)
 
     def on_progress(self, value, message):
