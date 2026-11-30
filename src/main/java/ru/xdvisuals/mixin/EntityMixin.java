@@ -9,6 +9,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.ExperienceOrbEntity;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.decoration.DisplayEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -37,6 +38,14 @@ public abstract class EntityMixin {
     private void onIsGlowing(CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
         if (ModuleManager.RENDER_TWEAKS.v()) {
             callbackInfoReturnable.setReturnValue(false);
+        }
+    }
+
+    @Inject(method={"isInvisibleTo(Lnet/minecraft/entity/player/PlayerEntity;)Z"}, at={@At(value="HEAD")}, cancellable=true)
+    private void xdvisuals$seeInvisiblePlayers(PlayerEntity viewer, CallbackInfoReturnable<Boolean> cir) {
+        Entity self = (Entity)(Object)this;
+        if (self instanceof PlayerEntity && self != viewer && ModuleManager.SEE_INVISIBLE.k()) {
+            cir.setReturnValue(false);
         }
     }
 
