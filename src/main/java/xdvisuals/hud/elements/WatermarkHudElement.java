@@ -2,115 +2,106 @@ package xdvisuals.hud.elements;
 
 import xdvisuals.hud.core.HudElement;
 import xdvisuals.module.ModuleManager;
-import xdvisuals.modules.hud.ClientColor;
 import xdvisuals.modules.hud.Watermark;
-import xdvisuals.render.font.FontRenderer;
-import xdvisuals.render.font.ClientFonts;
-import xdvisuals.render.icons.XDvisualsIcons;
 import xdvisuals.render.ShapeRenderer;
-import xdvisuals.theme.pryrvd;
+import xdvisuals.render.font.ClientFonts;
+import xdvisuals.render.font.FontRenderer;
+import xdvisuals.render.icons.XDvisualsIcons;
 import java.awt.Color;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.network.PlayerListEntry;
 import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.util.Identifier;
 
-public class WatermarkHudElement
-extends HudElement {
-    private static final float PAD_X = 2.5f;
-    private static final float PAD_Y = 6.0f;
-    private static final float ICON_BASE = 12.0f;
-    private static final float ICON_GAP = 2.5f;
-    private static final float RADIUS = 6.5f;
+public class WatermarkHudElement extends HudElement {
+    private static final float WIDTH = 172.0f;
+    private static final float HEIGHT = 32.0f;
+    private static final float RADIUS = 16.0f;
     private boolean settingsBound;
 
+    public WatermarkHudElement(float x, float y) {
+        super(x, y);
+    }
+
     private void bindSettings() {
-        if (this.settingsBound) {
-            return;
-        }
+        if (this.settingsBound) return;
         this.f().a(ModuleManager.WATERMARK);
         this.settingsBound = true;
     }
 
-    private static Color withAlpha(Color color, float f) {
-        return new Color(color.getRed(), color.getGreen(), color.getBlue(), Math.max(0, Math.min(255, Math.round((float)color.getAlpha() * f))));
+    private int ping() {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client.player == null || client.getNetworkHandler() == null) return 0;
+        PlayerListEntry entry = client.getNetworkHandler().getPlayerListEntry(client.player.getUuid());
+        return entry == null ? 0 : Math.max(0, entry.getLatency());
     }
 
-    private String buildText() {
-        MinecraftClient minecraftClient = MinecraftClient.getInstance();
-        Watermark p1d01p2 = ModuleManager.WATERMARK;
-        String username = minecraftClient.getSession() != null ? minecraftClient.getSession().getUsername() : "Player";
-        StringBuilder stringBuilder = new StringBuilder(username);
-        if (p1d01p2.k()) {
-            if (p1d01p2.showFps.get()) {
-                stringBuilder.append(" / ").append(Math.round(minecraftClient.getCurrentFps())).append(" fps");
-            }
-            if (p1d01p2.showPing.get() && minecraftClient.getNetworkHandler() != null && minecraftClient.player != null) {
-                net.minecraft.client.network.PlayerListEntry entry = minecraftClient.getNetworkHandler().getPlayerListEntry(minecraftClient.player.getUuid());
-                if (entry != null) {
-                    stringBuilder.append(" / ").append(entry.getLatency()).append(" ms");
-                }
-            }
-        }
-        return stringBuilder.toString().replace("t.me/nativevm", "").replace("@nativevm", "").trim();
-    }
-
-    public WatermarkHudElement(float f, float f2) {
-        super(f, f2);
+    private static Color alpha(Color color, float multiplier) {
+        return new Color(color.getRed(), color.getGreen(), color.getBlue(),
+                Math.max(0, Math.min(255, Math.round(color.getAlpha() * multiplier))));
     }
 
     @Override
     protected void a() {
         this.bindSettings();
-        float f = this.g();
-        Watermark p1d01p2 = ModuleManager.WATERMARK;
-        float f2 = p1d01p2.k() ? p1d01p2.scale.get() : 1.0f;
-        float f3 = f * f2;
-        FontRenderer v6hnga2 = ClientFonts.b[Math.max(6, Math.min(16, Math.round(14.0f * f3)))];
-        float f4 = 12.0f * f3;
-        String string = this.buildText();
-        float f5 = v6hnga2.a(string);
-        float f6 = 2.5f * f3 + f4 + 2.5f * f3 + f5 + 2.5f * f3;
-        float f7 = Math.max(f4, v6hnga2.b(string)) + 6.0f * f3 * 2.0f;
-        this.d = f6;
-        this.e = f7;
+        float scale = this.g() * (ModuleManager.WATERMARK.k() ? ModuleManager.WATERMARK.scale.get() : 1.0f);
+        this.d = WIDTH * scale;
+        this.e = HEIGHT * scale;
     }
 
     @Override
-    public void a(MatrixStack matrixStack, ShapeRenderer s7swsm2, float f, float f2) {
-        if (this.a.player == null) {
-            return;
-        }
+    public void a(MatrixStack matrices, ShapeRenderer shapes, float mouseX, float mouseY) {
+        MinecraftClient client = this.a;
+        if (client.player == null) return;
+
         this.a();
-        float f3 = this.g();
-        Watermark p1d01p2 = ModuleManager.WATERMARK;
-        float f4 = p1d01p2.k() ? p1d01p2.scale.get() : 1.0f;
-        float f5 = f3 * f4;
-        float f6 = this.b;
-        float f7 = this.c;
-        float f8 = this.d;
-        float f9 = this.e;
-        float f10 = 6.5f * f5;
-        float f11 = 2.5f * f5;
-        float f12 = 12.0f * f5;
-        float f13 = 2.5f * f5;
-        Color color = pryrvd.a(pryrvd.PANEL_BG_TOP, 232);
-        Color color2 = pryrvd.a(pryrvd.PANEL_BG_BOT, 236);
-        float f14 = 0.8f * f5;
-        Color color3 = WatermarkHudElement.withAlpha(Color.WHITE, 0.08f);
-        s7swsm2.a(f6 - f14, f7 - f14, f8 + f14 * 2.0f, f9 + f14 * 2.0f, f10 + f14, color3, color3, color3, color3, matrixStack);
-        s7swsm2.a(f6, f7, f8, f9, f10, WatermarkHudElement.withAlpha(color, 1.0f), WatermarkHudElement.withAlpha(color, 1.0f), WatermarkHudElement.withAlpha(color2, 1.0f), WatermarkHudElement.withAlpha(color2, 1.0f), matrixStack);
-        float f15 = f6 + f11;
-        float f16 = f7 + (f9 - f12) / 2.0f;
-        float f17 = 1.5f * f5;
-        float f18 = f12 * 0.25f + f17;
-        Color color4 = WatermarkHudElement.withAlpha(Color.BLACK, 0.35f);
-        s7swsm2.a(f15 - f17, f16 - f17, f12 + f17 * 2.0f, f12 + f17 * 2.0f, f18, color4, color4, color4, color4, matrixStack);
-        Color color5 = ClientColor.currentColor();
-        s7swsm2.a(XDvisualsIcons.get("logo"), f15, f16, f12, f12, f12 * 0.25f, 1.0f, 1.0f, -1.0f, -1.0f, WatermarkHudElement.withAlpha(color5, 1.0f), matrixStack);
-        String string = this.buildText();
-        FontRenderer v6hnga2 = ClientFonts.b[Math.max(6, Math.min(16, Math.round(14.0f * f5)))];
-        float f19 = f15 + f12 + f13;
-        float f20 = f7 + (f9 - v6hnga2.b(string)) / 2.0f;
-        v6hnga2.a(string, f19, (double)f20, WatermarkHudElement.withAlpha(Color.WHITE, 1.0f), matrixStack);
+        Watermark module = ModuleManager.WATERMARK;
+        float scale = this.g() * (module.k() ? module.scale.get() : 1.0f);
+        float x = this.b;
+        float y = this.c;
+        float w = WIDTH * scale;
+        float h = HEIGHT * scale;
+
+        // Match the supplied compact blue capsule, including its thin pale outline.
+        Color bg = new Color(34, 67, 94, 245);
+        Color edge = new Color(125, 177, 207, 135);
+        Color logoTint = new Color(154, 91, 255, 255);
+        Color mainText = new Color(239, 245, 250, 255);
+        Color mutedText = new Color(194, 211, 224, 255);
+        shapes.a(x - 0.6f * scale, y - 0.6f * scale, w + 1.2f * scale, h + 1.2f * scale,
+                RADIUS * scale + 0.6f * scale, edge, edge, edge, edge, matrices);
+        shapes.a(x, y, w, h, RADIUS * scale, bg, bg, bg, bg, matrices);
+
+        // Left mark replaces the pulse glyph.
+        float iconSize = 12.0f * scale;
+        float iconX = x + 9.0f * scale;
+        float iconY = y + (h - iconSize) / 2.0f;
+        shapes.a(XDvisualsIcons.get("logo"), iconX, iconY, iconSize, iconSize, logoTint, matrices);
+
+        // Render the local player's actual skin head (base face + hat layer).
+        float headSize = 12.0f * scale;
+        float headX = x + 39.0f * scale;
+        float headY = y + (h - headSize) / 2.0f;
+        Identifier skin = client.player.getSkinTextures().texture();
+        shapes.a(skin, headX, headY, headSize, headSize, 0.0f,
+                8.0f / 64.0f, 8.0f / 64.0f, 16.0f / 64.0f, 16.0f / 64.0f,
+                Color.WHITE, matrices);
+        shapes.a(skin, headX, headY, headSize, headSize, 0.0f,
+                40.0f / 64.0f, 8.0f / 64.0f, 48.0f / 64.0f, 16.0f / 64.0f,
+                Color.WHITE, matrices);
+
+        FontRenderer font = ClientFonts.b[Math.max(6, Math.min(16, Math.round(10.0f * scale)))];
+        float textY = y + (h - font.b("XD")) / 2.0f;
+        // XDvisuals branding label, replacing the old "pulse" text.
+        font.a("XD", x + 68.0f * scale, (double) textY, mainText, matrices);
+
+        if (module.showPing.get()) {
+            String pingText = ping() + " ms";
+            font.a(pingText, x + 119.0f * scale, (double) textY, mutedText, matrices);
+        }
+        if (module.showFps.get()) {
+            String fpsText = Math.round(client.getCurrentFps()) + " FPS";
+            font.a(fpsText, x + 151.0f * scale, (double) textY, mainText, matrices);
+        }
     }
 }
-

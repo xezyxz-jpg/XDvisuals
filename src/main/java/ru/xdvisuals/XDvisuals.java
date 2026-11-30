@@ -5,7 +5,6 @@ import xdvisuals.gui.core.ClickGuiKeybind;
 import xdvisuals.gui.core.ClickGuiScreen;
 import xdvisuals.hud.core.HudServices;
 import xdvisuals.module.ModuleManager;
-import xdvisuals.player.XDvisualsPlayerTracker;
 import xdvisuals.render.icons.XDvisualsIcons;
 import xdvisuals.render.ShapeRenderer;
 import xdvisuals.render.shader.DefaultShaders;
@@ -33,7 +32,6 @@ ClientModInitializer {
     private boolean init = false;
 
     public void onInitializeClient() {
-        XDvisualsPlayerTracker.get().init();
         ClickGuiKeybind.register();
         ClientPlayConnectionEvents.DISCONNECT.register((clientPlayNetworkHandler, minecraftClient) -> {
             LOGGER.info("[XDvisuals] Disconnect — saving config");

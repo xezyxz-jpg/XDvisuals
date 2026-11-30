@@ -57,8 +57,8 @@ extends Screen {
     public static Color DOCK_CELL_SEL_BOT;
     public static Color DOCK_ACCENT;
     private static final Color DOCK_BACKDROP;
-    private static final float GUI_WIDTH = 436.0f;
-    private static final float GUI_HEIGHT = 262.0f;
+    private static final float GUI_WIDTH = 560.0f;
+    private static final float GUI_HEIGHT = 330.0f;
     private static final float DOCK_CELL_HEIGHT = 10.5f;
     private static final float DOCK_CELL_WIDTH = 28.0f;
     private static final double ANIMATION_SPEED = 0.31;
@@ -113,7 +113,7 @@ extends Screen {
     public static void updateColors() {
         Color color = ClientColor.currentColor();
         if (color == null) {
-            color = new Color(255, 155, 35);
+            color = new Color(151, 54, 255);
         }
         pryrvd.update(color);
         BG_MAIN = ClickGuiScreen.withAlpha(color, 80);
@@ -132,7 +132,7 @@ extends Screen {
     }
 
     private boolean isInsideClickGui(int n, int n2, float f, float f2) {
-        return GuiInput.a(f, f2, 436.0f, 262.0f, (double)n, (double)n2);
+        return GuiInput.a(f, f2, 560.0f, 330.0f, (double)n, (double)n2);
     }
 
     public void renderDockPanel(MatrixStack matrixStack, ShapeRenderer s7swsm2, float f, float f2, int n, int n2) {
@@ -162,7 +162,7 @@ extends Screen {
         for (int i = 0; i < DOCK_TABS.length; ++i) {
             float f15 = f5 + 8.0f;
             float f16 = f14 + 8.0f + (float)i * 34.0f;
-            if (!((float)n >= f15 - 4.0f) || !((float)n <= f15 + 26.0f + 4.0f) || !((float)n2 >= f16 - 4.0f) || !((float)n2 <= f16 + 26.0f + 4.0f)) continue;
+            if (!((float)n >= f15 - 4.0f) || !((float)n <= f15 + 84.0f + 4.0f) || !((float)n2 >= f16 - 4.0f) || !((float)n2 <= f16 + 26.0f + 4.0f)) continue;
             this.dockHoveredTab = i;
         }
         FontRenderer v6hnga2 = ClientFonts.MEDIUM[20];
@@ -197,6 +197,8 @@ extends Screen {
             float f22 = f18 + (26.0f - f17) / 2.0f;
             float f23 = f19 + 6.5f - 1.0f;
             v6hnga2.a((String)object, f22, (double)f23, color2, matrixStack);
+            FontRenderer labelFont = ClientFonts.MEDIUM[13];
+            labelFont.a(xwbbj72.label, f5 + 43.0f, (double)(f19 + 8.0f), bl ? Color.WHITE : pryrvd.ROW_TEXT_INACTIVE, matrixStack);
         }
     }
 
@@ -209,7 +211,7 @@ extends Screen {
         for (int i = 0; i < DOCK_TABS.length; ++i) {
             float f6 = f3 + 8.0f;
             float f7 = f5 + 8.0f + (float)i * 34.0f;
-            if (!((float)n >= f6 - 4.0f) || !((float)n <= f6 + 26.0f + 4.0f) || !((float)n2 >= f7 - 4.0f) || !((float)n2 <= f7 + 26.0f + 4.0f)) continue;
+            if (!((float)n >= f6 - 4.0f) || !((float)n <= f6 + 84.0f + 4.0f) || !((float)n2 >= f7 - 4.0f) || !((float)n2 <= f7 + 26.0f + 4.0f)) continue;
             DockTab xwbbj72 = DOCK_TABS[i];
             if (xwbbj72.tab == null) {
                 return;
@@ -243,12 +245,12 @@ extends Screen {
     }
 
     public static float getGuiWidth() {
-        return 436.0f;
+        return 560.0f;
     }
 
     public static float getGuiHeight() {
         int n = 802;
-        return 262.0f;
+        return 330.0f;
     }
 
     public static float getDockCellWidth() {
@@ -524,7 +526,7 @@ extends Screen {
     }
 
     private float dockPanelH() {
-        return 262.0f;
+        return 330.0f;
     }
 
     public void renderDock(MatrixStack matrixStack, ShapeRenderer s7swsm2, float f, float f2, int n, int n2) {
@@ -532,20 +534,20 @@ extends Screen {
     }
 
     private float dockPanelW() {
-        return 42.0f;
+        return 100.0f;
     }
 
     private float getGuiX() {
-        float f = 218.0f;
-        return (float)MinecraftClientAccess.d.getWidth() / 4.0f - 218.0f + 21.0f;
+        float f = 280.0f;
+        return (float)MinecraftClientAccess.d.getWidth() / 4.0f - 280.0f + 21.0f;
     }
 
     public void onDockDrag(float f, float f2, int n, int n2, double d, double d2) {
     }
 
     private float getGuiY() {
-        float f = 131.0f;
-        return (float)MinecraftClientAccess.d.getHeight() / 4.0f - 131.0f + 0.0f;
+        float f = 165.0f;
+        return (float)MinecraftClientAccess.d.getHeight() / 4.0f - 165.0f + 0.0f;
     }
 
     public void resetAll() {
@@ -619,8 +621,8 @@ extends Screen {
             this.mouseY = n2;
             GuiLayerRegistry.a().b();
             GuiLayerRegistry.a().a(n, n2);
-            float f5 = 218.0f;
-            float f6 = 131.0f;
+            float f5 = 280.0f;
+            float f6 = 165.0f;
             float f7 = this.getGuiX();
             float f8 = this.getGuiY();
             ShapeRenderer s7swsm2 = XDvisuals.getInstance().getRender();
@@ -631,8 +633,8 @@ extends Screen {
             }
             float f9 = (float)this.animationState.j();
             boolean bl = this.getDock() == DockPosition.BOTTOM;
-            float f10 = (float)MinecraftClientAccess.d.getWidth() / 4.0f + 218.0f + 50.0f;
-            float f11 = (float)MinecraftClientAccess.d.getHeight() / 4.0f + 131.0f + 50.0f;
+            float f10 = (float)MinecraftClientAccess.d.getWidth() / 4.0f + 280.0f + 50.0f;
+            float f11 = (float)MinecraftClientAccess.d.getHeight() / 4.0f + 165.0f + 50.0f;
             if (this.isSwitching && this.previousTabType != null && (ta3d0p2 = this.getPreviousTab()) != null) {
                 f4 = 0.0f;
                 f3 = 0.0f;
@@ -753,6 +755,7 @@ extends Screen {
         this.tabs.put(ClickGuiTabType.MARKERS, new MarkersPanel());
         this.tabs.put(ClickGuiTabType.FRIENDS, new FriendsTab());
         this.tabs.put(ClickGuiTabType.EVENTS, new CommandBindsPanel());
+        this.tabs.put(ClickGuiTabType.CONFIGS, new ConfigsTab());
         this.settingsOverlay = new ModuleSettingsOverlay(this);
         this.animationState.d(1.0);
         this.openAnim.d(0.0);
@@ -766,11 +769,11 @@ extends Screen {
     static {
         DOCK_BACKDROP = new Color(0, 0, 0, 10);
         ClickGuiScreen.updateColors();
-        DOCK_TABS = new DockTab[]{DockTab.MODULES_VISUALS, DockTab.MODULES_HUD, DockTab.MODULES_UTILITIES, DockTab.MARKERS, DockTab.FRIENDS, DockTab.EVENTS};
+        DOCK_TABS = new DockTab[]{DockTab.MODULES_VISUALS, DockTab.MODULES_HUD, DockTab.MODULES_UTILITIES, DockTab.MARKERS, DockTab.FRIENDS, DockTab.EVENTS, DockTab.CONFIGS};
     }
 
     public static float e() {
-        return 262.0f;
+        return 330.0f;
     }
 
     private static int clamp(int n) {
@@ -794,7 +797,7 @@ extends Screen {
     }
 
     public static float d() {
-        return 436.0f;
+        return 560.0f;
     }
 
     private int a(ClickGuiTabType xtnc352, ClickGuiTabType xtnc353) {
@@ -807,9 +810,7 @@ extends Screen {
 
     public void a(ClickGuiTabType xtnc352, int n, boolean bl) {
         ClickGuiTab ta3d0p2;
-        if (xtnc352 == ClickGuiTabType.CONFIGS) {
-            return;
-        }
+        
         if (this.currentTabType != xtnc352) {
             ta3d0p2 = this.getCurrentTab();
             if (ta3d0p2 instanceof ModulesTab) {
@@ -829,9 +830,6 @@ extends Screen {
     }
 
     public void a(ClickGuiTabType xtnc352, int n) {
-        if (xtnc352 == ClickGuiTabType.CONFIGS) {
-            return;
-        }
         if (this.currentTabType != xtnc352) {
             ClickGuiTab ta3d0p2 = this.getCurrentTab();
             if (ta3d0p2 instanceof ModulesTab) {
@@ -848,9 +846,6 @@ extends Screen {
     }
 
     public void a(ClickGuiTabType xtnc352) {
-        if (xtnc352 == ClickGuiTabType.CONFIGS) {
-            return;
-        }
         if (this.currentTabType != xtnc352) {
             ClickGuiTab ta3d0p2 = this.getCurrentTab();
             if (ta3d0p2 instanceof ModulesTab) {

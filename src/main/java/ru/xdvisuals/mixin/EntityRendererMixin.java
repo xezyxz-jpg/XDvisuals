@@ -4,7 +4,6 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import xdvisuals.module.ModuleManager;
 import xdvisuals.modules.hud.ClientColor;
 import xdvisuals.modules.utilities.Optimizations;
-import xdvisuals.player.XDvisualsPlayerTracker;
 import xdvisuals.player.PlayerCapeTracker;
 import xdvisuals.render.icons.XDvisualsIcons;
 import xdvisuals.render.SelfNametagRenderState;
@@ -81,7 +80,7 @@ public abstract class EntityRendererMixin<ConfigTextDialog extends Entity, Confi
         if (cached != null && now - cached[0] < 2000L) {
             return cached[1] == 1L;
         }
-        boolean has = PlayerCapeTracker.c().a(name) || XDvisualsPlayerTracker.get().has(name);
+        boolean has = PlayerCapeTracker.c().a(name);
         ICON_CACHE.put(name, new long[]{now, has ? 1L : 0L});
         return has;
     }
@@ -266,4 +265,3 @@ public abstract class EntityRendererMixin<ConfigTextDialog extends Entity, Confi
         BufferRenderer.drawWithGlobalProgram((BuiltBuffer)BufferBuilderVarBegin.end());
     }
 }
-
