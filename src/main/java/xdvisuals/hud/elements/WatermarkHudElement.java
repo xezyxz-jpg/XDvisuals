@@ -91,9 +91,9 @@ public class WatermarkHudElement extends HudElement {
                 Color.WHITE, matrices);
 
         FontRenderer font = ClientFonts.b[Math.max(6, Math.min(16, Math.round(10.0f * scale)))];
-        float textY = y + (h - font.b("pulse")) / 2.0f;
-        // Keep the original label from the reference; do not replace it with the username.
-        font.a("pulse", x + 68.0f * scale, (double) textY, mainText, matrices);
+        float textY = y + (h - font.b("XD")) / 2.0f;
+        // XDvisuals branding label, replacing the old "pulse" text.
+        font.a("XD", x + 68.0f * scale, (double) textY, mainText, matrices);
 
         if (module.showPing.get()) {
             String pingText = ping() + " ms";
