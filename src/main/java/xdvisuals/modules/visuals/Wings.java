@@ -30,14 +30,14 @@ public final class Wings extends XDvisualsModule {
         double z = MathHelper.lerp((double)tickDelta, Wings.c.player.prevZ, Wings.c.player.getZ()) - camera.z;
         float yaw = MathHelper.lerpAngleDegrees(tickDelta, Wings.c.player.prevBodyYaw, Wings.c.player.bodyYaw);
         matrices.push();
-        matrices.translate(x, y + Wings.c.player.getHeight() * 0.72, z);
+        matrices.translate(x, y, z);
         matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-yaw));
         if (Wings.c.player.isSneaking()) {
             matrices.translate(0.0, -0.12, 0.13);
             matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(18.0f));
         }
-        matrices.translate(0.0, 0.0, -0.25);
-        float scale = this.size.a() * 0.55f;
+        matrices.translate(0.0, 0.0, -0.12);
+        float scale = this.size.a();
         matrices.scale(scale, scale, scale);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
