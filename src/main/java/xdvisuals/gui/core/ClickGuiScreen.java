@@ -767,7 +767,7 @@ extends Screen {
     static {
         DOCK_BACKDROP = new Color(0, 0, 0, 10);
         ClickGuiScreen.updateColors();
-        DOCK_TABS = new DockTab[]{DockTab.MODULES_VISUALS, DockTab.MODULES_HUD, DockTab.MODULES_UTILITIES, DockTab.MARKERS, DockTab.FRIENDS, DockTab.EVENTS};
+        DOCK_TABS = new DockTab[]{DockTab.MODULES_VISUALS, DockTab.MODULES_HUD, DockTab.MODULES_UTILITIES, DockTab.MARKERS, DockTab.FRIENDS, DockTab.EVENTS, DockTab.CONFIGS};
     }
 
     public static float e() {
@@ -828,9 +828,6 @@ extends Screen {
     }
 
     public void a(ClickGuiTabType xtnc352, int n) {
-        if (xtnc352 == ClickGuiTabType.CONFIGS) {
-            return;
-        }
         if (this.currentTabType != xtnc352) {
             ClickGuiTab ta3d0p2 = this.getCurrentTab();
             if (ta3d0p2 instanceof ModulesTab) {
@@ -847,9 +844,6 @@ extends Screen {
     }
 
     public void a(ClickGuiTabType xtnc352) {
-        if (xtnc352 == ClickGuiTabType.CONFIGS) {
-            return;
-        }
         if (this.currentTabType != xtnc352) {
             ClickGuiTab ta3d0p2 = this.getCurrentTab();
             if (ta3d0p2 instanceof ModulesTab) {
