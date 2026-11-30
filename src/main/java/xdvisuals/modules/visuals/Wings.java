@@ -24,20 +24,20 @@ public final class Wings extends XDvisualsModule {
             || Wings.c.options.getPerspective().isFirstPerson()) return;
         MatrixStack matrices = event.a();
         float tickDelta = event.b();
-        Vec3d camera = Wings.c.gameRenderer.getCamera().getPos();
-        double x = MathHelper.lerp((double)tickDelta, Wings.c.player.lastRenderX, Wings.c.player.getX()) - camera.x;
-        double y = MathHelper.lerp((double)tickDelta, Wings.c.player.lastRenderY, Wings.c.player.getY()) - camera.y;
-        double z = MathHelper.lerp((double)tickDelta, Wings.c.player.lastRenderZ, Wings.c.player.getZ()) - camera.z;
+        Vec3d camera = event.camera().getPos();
+        double x = MathHelper.lerp((double)tickDelta, Wings.c.player.prevX, Wings.c.player.getX()) - camera.x;
+        double y = MathHelper.lerp((double)tickDelta, Wings.c.player.prevY, Wings.c.player.getY()) - camera.y;
+        double z = MathHelper.lerp((double)tickDelta, Wings.c.player.prevZ, Wings.c.player.getZ()) - camera.z;
         float yaw = MathHelper.lerpAngleDegrees(tickDelta, Wings.c.player.prevBodyYaw, Wings.c.player.bodyYaw);
         matrices.push();
-        matrices.translate(x, y + 1.28, z);
+        matrices.translate(x, y + Wings.c.player.getHeight() * 0.72, z);
         matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-yaw));
         if (Wings.c.player.isSneaking()) {
             matrices.translate(0.0, -0.12, 0.13);
             matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(18.0f));
         }
-        matrices.translate(0.0, 0.0, 0.19);
-        float scale = this.size.a() * 0.42f;
+        matrices.translate(0.0, 0.0, -0.25);
+        float scale = this.size.a() * 0.55f;
         matrices.scale(scale, scale, scale);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
