@@ -57,8 +57,8 @@ extends Screen {
     public static Color DOCK_CELL_SEL_BOT;
     public static Color DOCK_ACCENT;
     private static final Color DOCK_BACKDROP;
-    private static final float GUI_WIDTH = 436.0f;
-    private static final float GUI_HEIGHT = 262.0f;
+    private static final float GUI_WIDTH = 340.0f;
+    private static final float GUI_HEIGHT = 330.0f;
     private static final float DOCK_CELL_HEIGHT = 10.5f;
     private static final float DOCK_CELL_WIDTH = 28.0f;
     private static final double ANIMATION_SPEED = 0.31;
@@ -132,7 +132,7 @@ extends Screen {
     }
 
     private boolean isInsideClickGui(int n, int n2, float f, float f2) {
-        return GuiInput.a(f, f2, 436.0f, 262.0f, (double)n, (double)n2);
+        return GuiInput.a(f, f2, GUI_WIDTH, GUI_HEIGHT, (double)n, (double)n2);
     }
 
     public void renderDockPanel(MatrixStack matrixStack, ShapeRenderer s7swsm2, float f, float f2, int n, int n2) {
@@ -151,7 +151,7 @@ extends Screen {
         s7swsm2.a(f - 1.0f, f6, 18.0f, 14.0f, 0.0f, pryrvd.PANEL_BG_TOP, pryrvd.PANEL_BG_TOP, pryrvd.PANEL_BG_TOP, pryrvd.PANEL_BG_TOP, matrixStack);
         s7swsm2.a(f - 1.0f, f6 + f4 - 14.0f, 18.0f, 14.0f, 0.0f, pryrvd.PANEL_BG_BOT, pryrvd.PANEL_BG_BOT, pryrvd.PANEL_BG_BOT, pryrvd.PANEL_BG_BOT, matrixStack);
         Identifier identifier = XDvisualsIcons.get("logo");
-        float f11 = f5 + (f3 - 24.0f) / 2.0f;
+        float f11 = f5 + 8.0f;
         float f12 = f6 + 8.0f;
         this.renderDockLogo(s7swsm2, identifier, f11, f12, matrixStack);
         float f13 = f6 + 40.0f;
@@ -162,7 +162,7 @@ extends Screen {
         for (int i = 0; i < DOCK_TABS.length; ++i) {
             float f15 = f5 + 8.0f;
             float f16 = f14 + 8.0f + (float)i * 34.0f;
-            if (!((float)n >= f15 - 4.0f) || !((float)n <= f15 + 26.0f + 4.0f) || !((float)n2 >= f16 - 4.0f) || !((float)n2 <= f16 + 26.0f + 4.0f)) continue;
+            if (!((float)n >= f15 - 4.0f) || !((float)n <= f15 + 74.0f + 4.0f) || !((float)n2 >= f16 - 4.0f) || !((float)n2 <= f16 + 26.0f + 4.0f)) continue;
             this.dockHoveredTab = i;
         }
         FontRenderer v6hnga2 = ClientFonts.MEDIUM[20];
@@ -178,17 +178,17 @@ extends Screen {
             this.dockHoverAnims[i].a();
             float f20 = (float)this.dockHoverAnims[i].j();
             if (bl) {
-                s7swsm2.a(f18, f19, 26.0f, 26.0f, 9.0f, pryrvd.ACCENT_SOFT, pryrvd.ACCENT_SOFT, pryrvd.ACCENT_DARK, pryrvd.ACCENT_DARK, matrixStack);
+                s7swsm2.a(f18, f19, 74.0f, 26.0f, 9.0f, pryrvd.ACCENT_SOFT, pryrvd.ACCENT_SOFT, pryrvd.ACCENT_DARK, pryrvd.ACCENT_DARK, matrixStack);
                 object = pryrvd.a(pryrvd.ACCENT, 130);
                 float f21 = f19 + 8.0f;
                 s7swsm2.a(f5 + 2.5f, f21, 2.0f, 10.0f, 1.0f, (Color)object, (Color)object, (Color)object, (Color)object, matrixStack);
             } else {
-                s7swsm2.a(f18 - 2.0f, f19 - 2.0f, 30.0f, 30.0f, 10.0f, pryrvd.CELL_BG_TOP, pryrvd.CELL_BG_TOP, pryrvd.CELL_BG_BOT, pryrvd.CELL_BG_BOT, matrixStack);
+                s7swsm2.a(f18 - 2.0f, f19 - 2.0f, 78.0f, 30.0f, 10.0f, pryrvd.CELL_BG_TOP, pryrvd.CELL_BG_TOP, pryrvd.CELL_BG_BOT, pryrvd.CELL_BG_BOT, matrixStack);
                 if (f20 > 0.01f) {
                     int n3 = (int)(f20 * 28.0f);
                     color2 = new Color(pryrvd.ACCENT.getRed(), pryrvd.ACCENT.getGreen(), pryrvd.ACCENT.getBlue(), n3);
                     f17 = 18.0f;
-                    s7swsm2.a(f18 - 2.0f, f19 - 2.0f, 18.0f, 30.0f, 10.0f, color2, color2, color2, color2, matrixStack);
+                    s7swsm2.a(f18 - 2.0f, f19 - 2.0f, 78.0f, 30.0f, 10.0f, color2, color2, color2, color2, matrixStack);
                 }
             }
             object = xwbbj72.icon;
@@ -197,6 +197,9 @@ extends Screen {
             float f22 = f18 + (26.0f - f17) / 2.0f;
             float f23 = f19 + 6.5f - 1.0f;
             v6hnga2.a((String)object, f22, (double)f23, color2, matrixStack);
+            FontRenderer labelFont = ClientFonts.b[12];
+            Color labelColor = bl ? new Color(255, 255, 255, 235) : pryrvd.a(pryrvd.ROW_TEXT_INACTIVE, 205);
+            labelFont.a(xwbbj72.label, f18 + 34.0f, (double)(f19 + 8.0f), labelColor, matrixStack);
         }
     }
 
@@ -209,7 +212,7 @@ extends Screen {
         for (int i = 0; i < DOCK_TABS.length; ++i) {
             float f6 = f3 + 8.0f;
             float f7 = f5 + 8.0f + (float)i * 34.0f;
-            if (!((float)n >= f6 - 4.0f) || !((float)n <= f6 + 26.0f + 4.0f) || !((float)n2 >= f7 - 4.0f) || !((float)n2 <= f7 + 26.0f + 4.0f)) continue;
+            if (!((float)n >= f6 - 4.0f) || !((float)n <= f6 + 74.0f + 4.0f) || !((float)n2 >= f7 - 4.0f) || !((float)n2 <= f7 + 26.0f + 4.0f)) continue;
             DockTab xwbbj72 = DOCK_TABS[i];
             if (xwbbj72.tab == null) {
                 return;
@@ -243,12 +246,12 @@ extends Screen {
     }
 
     public static float getGuiWidth() {
-        return 436.0f;
+        return GUI_WIDTH;
     }
 
     public static float getGuiHeight() {
         int n = 802;
-        return 262.0f;
+        return GUI_HEIGHT;
     }
 
     public static float getDockCellWidth() {
@@ -298,10 +301,12 @@ extends Screen {
     private void renderDockLogo(ShapeRenderer s7swsm2, Identifier identifier, float f, float f2, MatrixStack matrixStack) {
         try {
             Color color = ClientColor.currentColor();
-            s7swsm2.a(identifier, f, f2, 24.0f, 24.0f, 7.2000003f, 0.0f, 0.0f, 1.0f, 1.0f, color != null ? color : new Color(255, 255, 255, 255), matrixStack);
+            s7swsm2.a(identifier, f, f2, 22.0f, 22.0f, 6.6000004f, 0.0f, 0.0f, 1.0f, 1.0f, color != null ? color : new Color(255, 255, 255, 255), matrixStack);
+            FontRenderer brandFont = ClientFonts.b[12];
+            brandFont.a("XDvisuals", f + 29.0f, (double)(f2 + 5.0f), pryrvd.LOGO_TEXT, matrixStack);
         }
         catch (Throwable throwable) {
-            // empty catch block
+            // Keep the navigation usable if the logo texture is unavailable.
         }
     }
 
@@ -524,7 +529,7 @@ extends Screen {
     }
 
     private float dockPanelH() {
-        return 262.0f;
+        return GUI_HEIGHT;
     }
 
     public void renderDock(MatrixStack matrixStack, ShapeRenderer s7swsm2, float f, float f2, int n, int n2) {
@@ -532,20 +537,20 @@ extends Screen {
     }
 
     private float dockPanelW() {
-        return 42.0f;
+        return 90.0f;
     }
 
     private float getGuiX() {
-        float f = 218.0f;
-        return (float)MinecraftClientAccess.d.getWidth() / 4.0f - 218.0f + 21.0f;
+        float f = GUI_WIDTH / 2.0f;
+        return (float)MinecraftClientAccess.d.getWidth() / 4.0f - (GUI_WIDTH / 2.0f - 45.0f);
     }
 
     public void onDockDrag(float f, float f2, int n, int n2, double d, double d2) {
     }
 
     private float getGuiY() {
-        float f = 131.0f;
-        return (float)MinecraftClientAccess.d.getHeight() / 4.0f - 131.0f + 0.0f;
+        float f = GUI_HEIGHT / 2.0f;
+        return (float)MinecraftClientAccess.d.getHeight() / 4.0f - GUI_HEIGHT / 2.0f;
     }
 
     public void resetAll() {
@@ -619,8 +624,8 @@ extends Screen {
             this.mouseY = n2;
             GuiLayerRegistry.a().b();
             GuiLayerRegistry.a().a(n, n2);
-            float f5 = 218.0f;
-            float f6 = 131.0f;
+            float f5 = GUI_WIDTH / 2.0f;
+            float f6 = GUI_HEIGHT / 2.0f;
             float f7 = this.getGuiX();
             float f8 = this.getGuiY();
             ShapeRenderer s7swsm2 = XDvisuals.getInstance().getRender();
@@ -631,8 +636,8 @@ extends Screen {
             }
             float f9 = (float)this.animationState.j();
             boolean bl = this.getDock() == DockPosition.BOTTOM;
-            float f10 = (float)MinecraftClientAccess.d.getWidth() / 4.0f + 218.0f + 50.0f;
-            float f11 = (float)MinecraftClientAccess.d.getHeight() / 4.0f + 131.0f + 50.0f;
+            float f10 = (float)MinecraftClientAccess.d.getWidth() / 4.0f + GUI_WIDTH / 2.0f + 50.0f;
+            float f11 = (float)MinecraftClientAccess.d.getHeight() / 4.0f + GUI_HEIGHT / 2.0f + 50.0f;
             if (this.isSwitching && this.previousTabType != null && (ta3d0p2 = this.getPreviousTab()) != null) {
                 f4 = 0.0f;
                 f3 = 0.0f;
@@ -770,7 +775,7 @@ extends Screen {
     }
 
     public static float e() {
-        return 262.0f;
+        return GUI_HEIGHT;
     }
 
     private static int clamp(int n) {
@@ -794,7 +799,7 @@ extends Screen {
     }
 
     public static float d() {
-        return 436.0f;
+        return GUI_WIDTH;
     }
 
     private int a(ClickGuiTabType xtnc352, ClickGuiTabType xtnc353) {

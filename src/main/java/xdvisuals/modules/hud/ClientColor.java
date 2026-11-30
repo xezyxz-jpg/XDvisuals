@@ -119,7 +119,7 @@ extends XDvisualsModule {
         DEFAULT_GRADIENT_START = new Color(255, 210, 80);
         DEFAULT_GRADIENT_END = new Color(255, 120, 25);
         ASTOLFO_COLORS = new Color[]{new Color(255, 121, 198), new Color(170, 70, 255), new Color(80, 181, 255)};
-        PRESET_COLORS = new Color[]{new Color(150, 180, 255), new Color(255, 145, 190), new Color(190, 130, 255), new Color(255, 230, 105), new Color(255, 175, 75), new Color(255, 125, 55), new Color(100, 220, 255), new Color(100, 235, 190), new Color(120, 255, 145), new Color(255, 105, 115)};
+        PRESET_COLORS = new Color[]{new Color(150, 180, 255), new Color(255, 145, 190), new Color(190, 130, 255), new Color(255, 230, 105), new Color(255, 175, 75), new Color(255, 125, 55), new Color(100, 220, 255), new Color(100, 235, 190), new Color(120, 255, 145), new Color(255, 105, 115), new Color(70, 130, 255), new Color(160, 90, 255), new Color(255, 90, 180), new Color(70, 230, 220)};
     }
 
     public Color n() {
