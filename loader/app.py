@@ -281,12 +281,15 @@ class MainWindow(QMainWindow):
             QMainWindow, QWidget { background: #0c1017; color: #eef2f8; font-family: Segoe UI; font-size: 13px; }
             QLabel#logo { background: #9bbcff; color: #101827; border-radius: 14px; font-size: 25px; font-weight: 900; min-width: 62px; max-width: 62px; min-height: 62px; qproperty-alignment: AlignCenter; }
             QLabel#title { font-size: 27px; font-weight: 900; letter-spacing: 1px; }
+            QLabel#hero { background: #151f30; color: #a9c8ff; border: 1px solid #293b56; border-radius: 14px; padding: 18px 20px; font-size: 16px; font-weight: 900; letter-spacing: 1px; }
+            QWidget#panel { background: #121923; border: 1px solid #273449; border-radius: 14px; }
             QLabel#muted { color: #9ca3af; }
             QPushButton { background: #9bbcff; color: #101827; border: 0; border-radius: 10px; padding: 13px 16px; font-weight: 850; }
             QPushButton:hover { background: #b6ceff; }
             QPushButton:disabled { background: #34363d; color: #777b84; }
             QPushButton#secondary { background: #202a39; color: #eef2f8; border: 1px solid #344258; }
             QComboBox, QLineEdit, QTextEdit { background: #1a1c22; border: 1px solid #30333b; border-radius: 8px; padding: 10px; }
+            QTextEdit#log { background: #0b111a; border: 1px solid #273449; border-radius: 12px; padding: 12px; }
             QProgressBar { background: #252830; border: 0; border-radius: 6px; height: 12px; text-align: center; }
             QProgressBar::chunk { background: #8db4ff; border-radius: 6px; }
         """)
