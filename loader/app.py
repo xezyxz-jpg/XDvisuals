@@ -7,6 +7,7 @@ import threading
 import urllib.request
 import zipfile
 import io
+import json
 from pathlib import Path
 
 import minecraft_launcher_lib
@@ -15,7 +16,7 @@ from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QDialog, QDialogButtonBox, QHBoxLayout,
     QLabel, QLineEdit, QMainWindow, QMessageBox, QPushButton,
-    QProgressBar, QTextEdit, QVBoxLayout, QWidget
+    QProgressBar, QTextEdit, QVBoxLayout, QWidget, QInputDialog
 )
 
 APP_NAME = "XDvisuals Loader"
@@ -23,7 +24,6 @@ OWNER = "xezyxz-jpg"
 REPO = "XDvisuals"
 GAME_VERSION = "1.21.4"
 GAME_DIR = Path(os.getenv("APPDATA", str(Path.home()))) / ".xdvisuals"
-CLIENT_ID = os.getenv("XDVISUALS_AZURE_CLIENT_ID", "").strip()
 REDIRECT_URI = "http://localhost"
 
 
@@ -284,17 +284,36 @@ class MainWindow(QMainWindow):
     def install(self):
         self.start_worker("install")
 
-    def login(self):
-        if not CLIENT_ID:
-            QMessageBox.information(
-                self, "Нужна настройка Microsoft",
-                "Для официального входа Minecraft нужен Client ID приложения Microsoft Entra. "
-                "Его нельзя заменить выдуманным значением. Следующий шаг — зарегистрировать приложение "
-                "как Public client/native desktop app и добавить Client ID в XDVISUALS_AZURE_CLIENT_ID."
+    def get_client_id(self):
+        settings_file = GAME_DIR / "settings.json"
+        client_id = os.getenv("XDVISUALS_AZURE_CLIENT_ID", "").strip()
+        if not client_id and settings_file.exists():
+            try:
+                client_id = json.loads(settings_file.read_text(encoding="utf-8")).get("microsoft_client_id", "").strip()
+            except Exception:
+                client_id = ""
+        if not client_id:
+            client_id, accepted = QInputDialog.getText(
+                self,
+                "Настройка Microsoft",
+                "Вставь Client ID зарегистрированного приложения Microsoft Entra (Public client):"
             )
+            if not accepted or not client_id.strip():
+                return ""
+            client_id = client_id.strip()
+            GAME_DIR.mkdir(parents=True, exist_ok=True)
+            settings_file.write_text(
+                json.dumps({"microsoft_client_id": client_id}, ensure_ascii=False, indent=2),
+                encoding="utf-8"
+            )
+        return client_id
+
+    def login(self):
+        client_id = self.get_client_id()
+        if not client_id:
             return
         try:
-            login_url, state, verifier = minecraft_launcher_lib.microsoft_account.get_secure_login_data(CLIENT_ID, REDIRECT_URI)
+            login_url, state, verifier = minecraft_launcher_lib.microsoft_account.get_secure_login_data(client_id, REDIRECT_URI)
             import webbrowser
             webbrowser.open(login_url)
             dialog = LoginDialog(self)
@@ -302,7 +321,7 @@ class MainWindow(QMainWindow):
                 return
             auth_code = minecraft_launcher_lib.microsoft_account.parse_auth_code_url(dialog.url.text().strip(), state)
             self.login_data = minecraft_launcher_lib.microsoft_account.complete_login(
-                CLIENT_ID, None, REDIRECT_URI, auth_code, verifier
+                client_id, None, REDIRECT_URI, auth_code, verifier
             )
             self.account_label.setText("Аккаунт: " + self.login_data["name"])
             self.status.setText("Вход выполнен.")
