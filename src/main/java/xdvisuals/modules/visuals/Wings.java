@@ -13,7 +13,7 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.RotationAxis;
 import net.minecraft.util.math.Vec3d;
 
-@ModuleInfo(a="Wings", b="3D-косметика: ангельские и драконьи крылья", c=ModuleCategory.VISUALS)
+@ModuleInfo(a="Wings", b="3D-косметика: ангельские и драконьи крылья", c=ModuleCategory.COSMETICS)
 public final class Wings extends XDvisualsModule {
     private final ModeSetting model = new ModeSetting("Модель", new String[]{"Ангельские крылья", "Драконьи крылья"}, 0);
     private final NumberSetting size = new NumberSetting("Размер", 0.85f, 0.45f, 1.35f, 0.05f);
