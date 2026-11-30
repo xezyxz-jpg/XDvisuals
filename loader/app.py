@@ -41,8 +41,8 @@ class Worker(QObject):
         self.action = action
         self.username = username
         self.login_data = login_data
-        self.game_dir = Path(game_dir) if game_dir else self.game_dir
-        self.ram_gb = max(2, min(int(ram_gb), 16)
+        self.game_dir = Path(game_dir) if game_dir else Path(os.getenv("APPDATA", str(Path.home()))) / ".xdvisuals"
+        self.ram_gb = max(2, min(int(ram_gb), 16))
 
     def run(self):
         try:
@@ -210,6 +210,9 @@ class MainWindow(QMainWindow):
         self.login_data = None
         self.thread = None
         self.worker = None
+        self.settings = QSettings("XDvisuals", "Loader")
+        self.game_dir = Path(self.settings.value("game_dir", str(GAME_DIR)))
+        self.ram_gb = int(self.settings.value("ram_gb", 4))
 
         root = QWidget()
         layout = QVBoxLayout(root)
@@ -232,6 +235,10 @@ class MainWindow(QMainWindow):
         self.account_label = QLabel("Аккаунт не подключён")
         self.account_label.setObjectName("muted")
         header.addWidget(self.account_label)
+        self.settings_button = QPushButton("⚙ Настройки")
+        self.settings_button.setObjectName("secondary")
+        self.settings_button.clicked.connect(self.open_settings)
+        header.addWidget(self.settings_button)
         layout.addLayout(header)
 
         card = QVBoxLayout()
@@ -277,19 +284,60 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.log, 1)
         self.setCentralWidget(root)
         self.setStyleSheet("""
-            QMainWindow, QWidget { background: #101114; color: #f3f4f6; font-family: Segoe UI; font-size: 13px; }
-            QLabel#logo { background: #f3f4f6; color: #101114; border-radius: 12px; font-size: 25px; font-weight: 900; min-width: 62px; max-width: 62px; min-height: 62px; qproperty-alignment: AlignCenter; }
-            QLabel#title { font-size: 25px; font-weight: 800; }
+            QMainWindow, QWidget { background: #0c1017; color: #eef2f8; font-family: Segoe UI; font-size: 13px; }
+            QLabel#logo { background: #9bbcff; color: #101827; border-radius: 14px; font-size: 25px; font-weight: 900; min-width: 62px; max-width: 62px; min-height: 62px; qproperty-alignment: AlignCenter; }
+            QLabel#title { font-size: 27px; font-weight: 900; letter-spacing: 1px; }
             QLabel#muted { color: #9ca3af; }
-            QPushButton { background: #f3f4f6; color: #111827; border: 0; border-radius: 9px; padding: 13px 16px; font-weight: 800; }
-            QPushButton:hover { background: #d1d5db; }
+            QPushButton { background: #9bbcff; color: #101827; border: 0; border-radius: 10px; padding: 13px 16px; font-weight: 850; }
+            QPushButton:hover { background: #b6ceff; }
             QPushButton:disabled { background: #34363d; color: #777b84; }
-            QPushButton#secondary { background: #252830; color: #f3f4f6; }
+            QPushButton#secondary { background: #202a39; color: #eef2f8; border: 1px solid #344258; }
             QComboBox, QLineEdit, QTextEdit { background: #1a1c22; border: 1px solid #30333b; border-radius: 8px; padding: 10px; }
             QProgressBar { background: #252830; border: 0; border-radius: 6px; height: 12px; text-align: center; }
-            QProgressBar::chunk { background: #f3f4f6; border-radius: 6px; }
+            QProgressBar::chunk { background: #8db4ff; border-radius: 6px; }
         """)
 
+    def open_settings(self):
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Настройки XDvisuals")
+        dialog.setMinimumWidth(460)
+        form = QFormLayout(dialog)
+        folder = QLineEdit(str(self.game_dir))
+        browse = QPushButton("Обзор…")
+        browse.setObjectName("secondary")
+        def pick_folder():
+            selected = QFileDialog.getExistingDirectory(dialog, "Папка Minecraft", folder.text())
+            if selected:
+                folder.setText(selected)
+        browse.clicked.connect(pick_folder)
+        row = QHBoxLayout()
+        row.addWidget(folder, 1)
+        row.addWidget(browse)
+        wrapper = QWidget()
+        wrapper.setLayout(row)
+        form.addRow("Папка игры:", wrapper)
+        memory = QComboBox()
+        for amount in (2, 3, 4, 5, 6, 8, 10, 12, 16):
+            memory.addItem(str(amount) + " ГБ", amount)
+        idx = memory.findData(self.ram_gb)
+        memory.setCurrentIndex(idx if idx >= 0 else memory.findData(4))
+        form.addRow("Оперативная память:", memory)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Save | QDialogButtonBox.StandardButton.Cancel)
+        buttons.button(QDialogButtonBox.StandardButton.Save).setText("Сохранить")
+        buttons.accepted.connect(dialog.accept)
+        buttons.rejected.connect(dialog.reject)
+        form.addRow(buttons)
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            path = folder.text().strip()
+            if not path:
+                QMessageBox.warning(self, "Настройки", "Укажи папку игры.")
+                return
+            self.game_dir = Path(path).expanduser()
+            self.ram_gb = int(memory.currentData())
+            self.settings.setValue("game_dir", str(self.game_dir))
+            self.settings.setValue("ram_gb", self.ram_gb)
+            self.log.append("Настройки сохранены. RAM: " + str(self.ram_gb) + " ГБ.")
+            self.status.setText("Настройки сохранены.")
     def start_worker(self, action):
         self.set_busy(True)
         self.thread = QThread()
@@ -309,7 +357,7 @@ class MainWindow(QMainWindow):
         self.play_button.setEnabled(not busy and self.login_data is not None)
         self.login_button.setEnabled(not busy)
         self.offline_button.setEnabled(not busy)
-        self.offline_button.setEnabled(not busy)
+        self.settings_button.setEnabled(not busy)
 
     def on_progress(self, value, message):
         if value >= 0:
