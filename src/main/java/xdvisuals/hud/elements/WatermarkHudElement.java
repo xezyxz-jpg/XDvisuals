@@ -59,10 +59,10 @@ public class WatermarkHudElement extends HudElement {
         float scale = this.g() * (module.k() ? module.scale.get() : 1.0f);
         FontRenderer font = this.font(scale);
         String name = this.username();
-        float width = PAD * 2.0f + ICON_SIZE + 7.0f + SKIN_SIZE + 5.0f + font.a(name);
-        if (module.showPing.get()) width += 7.0f + font.a(this.ping() + " ms");
-        if (module.showFps.get()) width += 7.0f + font.a(Math.round(MinecraftClient.getInstance().getCurrentFps()) + " FPS");
-        this.d = width * scale;
+        float width = (PAD * 2.0f + ICON_SIZE + 7.0f + SKIN_SIZE + 5.0f) * scale + font.a(name);
+        if (module.showPing.get()) width += 7.0f * scale + font.a(this.ping() + " ms");
+        if (module.showFps.get()) width += 7.0f * scale + font.a(Math.round(MinecraftClient.getInstance().getCurrentFps()) + " FPS");
+        this.d = width;
         this.e = HEIGHT * scale;
     }
 
@@ -103,11 +103,11 @@ public class WatermarkHudElement extends HudElement {
         Color tint = Color.WHITE;
         // Face layer (8x8 pixels from the player's actual 64x64 skin texture).
         shapes.a(skin, cursor, avatarY, skinSize, skinSize,
-                8.0f / 64.0f, 8.0f / 64.0f, 16.0f / 64.0f, 16.0f / 64.0f,
+                0.0f, 8.0f / 64.0f, 8.0f / 64.0f, 16.0f / 64.0f, 16.0f / 64.0f,
                 tint, matrices);
         // Hat/outer head layer, so custom skin headwear is visible too.
         shapes.a(skin, cursor, avatarY, skinSize, skinSize,
-                40.0f / 64.0f, 8.0f / 64.0f, 48.0f / 64.0f, 16.0f / 64.0f,
+                0.0f, 40.0f / 64.0f, 8.0f / 64.0f, 48.0f / 64.0f, 16.0f / 64.0f,
                 tint, matrices);
         cursor += skinSize + 5.0f * scale;
 
