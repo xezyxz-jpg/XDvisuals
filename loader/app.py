@@ -82,7 +82,7 @@ class Worker(QObject):
             import json
             release = json.loads(response.read().decode("utf-8"))
         assets = release.get("assets", [])
-        asset = next((a for a in assets if a["name"].lower().endswith(".jar") and "xdvisuals" in a["name"].lower()), None)
+        asset = next((a for a in assets if a["name"].lower().endswith(".jar") and "xdvisuals" in a["name"].lower() and "sources" not in a["name"].lower()), None)
         if asset is None:
             raise RuntimeError("В последнем GitHub Release пока нет JAR-файла XDvisuals. Сначала нужно опубликовать релиз мода.")
         req = urllib.request.Request(asset["browser_download_url"], headers={"User-Agent": "XDvisuals-Loader"})
@@ -92,6 +92,32 @@ class Worker(QObject):
             raise RuntimeError("Скачанный файл не похож на корректный JAR.")
         target = mods_dir / "xdvisuals.jar"
         target.write_bytes(data)
+
+        # The mod is compiled against Fabric API, so install a compatible Fabric API build too.
+        import json
+        from urllib.parse import urlencode
+        params = urlencode({"game_versions": json.dumps([GAME_VERSION]), "loaders": json.dumps(["fabric"])})
+        fabric_api_url = "https://api.modrinth.com/v2/project/fabric-api/version?" + params
+        fabric_request = urllib.request.Request(
+            fabric_api_url,
+            headers={"User-Agent": "XDvisuals-Loader/1.0 (github.com/xezyxz-jpg/XDvisuals)"}
+        )
+        with urllib.request.urlopen(fabric_request, timeout=30) as response:
+            fabric_versions = json.loads(response.read().decode("utf-8"))
+        if not fabric_versions:
+            raise RuntimeError("Modrinth не вернул совместимую версию Fabric API для Minecraft " + GAME_VERSION)
+        fabric_file = next((f for f in fabric_versions[0].get("files", []) if f.get("primary")), None)
+        if fabric_file is None:
+            raise RuntimeError("Не найден основной JAR-файл Fabric API.")
+        fabric_req = urllib.request.Request(
+            fabric_file["url"],
+            headers={"User-Agent": "XDvisuals-Loader/1.0 (github.com/xezyxz-jpg/XDvisuals)"}
+        )
+        with urllib.request.urlopen(fabric_req, timeout=60) as response:
+            fabric_data = response.read()
+        if not fabric_data.startswith(b"PK"):
+            raise RuntimeError("Скачанный Fabric API повреждён.")
+        (mods_dir / fabric_file["filename"]).write_bytes(fabric_data)
 
     def launch_game(self):
         if not self.login_data:
