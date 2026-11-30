@@ -26,6 +26,7 @@ import xdvisuals.modules.utilities.TapeMouse;
 import xdvisuals.modules.utilities.Zoom;
 import xdvisuals.modules.utilities.StreamerMode;
 import xdvisuals.modules.utilities.Sprint;
+import xdvisuals.modules.utilities.InventoryMove;
 import xdvisuals.modules.utilities.FakePlayer;
 import xdvisuals.modules.utilities.FreeLook;
 import xdvisuals.modules.utilities.AutoInvest;
@@ -61,7 +62,6 @@ import xdvisuals.modules.visuals.ShulkerPreview;
 import xdvisuals.modules.visuals.FullBright;
 import xdvisuals.modules.visuals.HitBubble;
 import xdvisuals.modules.visuals.RenderTweaks;
-import xdvisuals.modules.visuals.Wings;
 import xdvisuals.modules.visuals.BlockOverlay;
 import xdvisuals.modules.visuals.HitboxCustomizer;
 import xdvisuals.modules.visuals.Ghost;
@@ -102,6 +102,7 @@ public final class ModuleManager {
     public static final ShulkerPreview SHULKER_PREVIEW = new ShulkerPreview();
     public static final Animations ANIMATIONS = new Animations();
     public static final Sprint SPRINT = new Sprint();
+    public static final InventoryMove INVENTORY_MOVE = new InventoryMove();
     public static final ElytraSwap ELYTRA_SWAP = new ElytraSwap();
     public static final FtHelper FT_HELPER = new FtHelper();
     public static final HealingHelper HEALING_HELPER = new HealingHelper();
@@ -148,7 +149,6 @@ public final class ModuleManager {
     public static final DeathMarker DEATH_MARKER = new DeathMarker();
     public static final GpsCommand GPS_COMMAND = new GpsCommand();
     public static final Optimizations OPTIMIZATIONS = new Optimizations();
-    public static final Wings WINGS = new Wings();
     public static final Ghost GHOST = new Ghost();
     public static final HitGhost HIT_GHOST = new HitGhost();
     public static final SkyShader SKY_SHADER = new SkyShader();
@@ -193,7 +193,7 @@ public final class ModuleManager {
 
     public static void init() {
         MODULES.clear();
-        ModuleManager.register(FULL_BRIGHT, TRAILS, PARTICLES, WORLD_PARTICLES, JUMP_CIRCLES, ASPECT_RATIO, RENDER_TWEAKS, TARGET_ESP, HITBOX_CUSTOMIZER, WORLD_CUSTOMIZER, CROSSHAIR, HIT_COLOR, NO_FLUID, BLOCK_OVERLAY, HIT_BUBBLE, SELF_NAMETAG, TIME_CHANGER, HIT_SOUNDS, SHULKER_PREVIEW, ANIMATIONS, SPRINT, ELYTRA_SWAP, FT_HELPER, HEALING_HELPER, PREDICTIONS, ITEM_SWAP, FAST_SWAP, PVP_SAFE, COOLDOWNS, AUTO_EAT, AUTO_INVEST, AUTO_POTION, AUTO_RESPAWN, AUTO_RECONNECT, AUTO_LEAVE, FC_HELPER, STREAMER_MODE, HW_HELPER, AUTO_REISSUE, TAPE_MOUSE, FREE_LOOK, ITEM_SCROLLER, LOCK_SLOT, ZOOM, TOTEM_TRACKER, ITEM_HIGHLIGHTER, AUTO_DUEL, RW_HELPER, SHIFT_TAB, SOUND_CONTROLLER, RW_JOINER, FAST_EXP, ITEM_PICKUP_LOGGER, POTIONS_HUD, TARGET_HUD, EFFECT_NOTIFY, CLIENT_COLOR, ARMOR_HUD, HOTKEYS_HUD, WATERMARK, CHINA_HAT, NIMB, COOLDOWNS_HUD, FAKE_PLAYER, DEATH_MARKER, GPS_COMMAND, OPTIMIZATIONS, WINGS, GHOST, HIT_GHOST, SKY_SHADER, HAND_SHADER, KILL_EFFECT, CUSTOM_SWORDS);
+        ModuleManager.register(FULL_BRIGHT, TRAILS, PARTICLES, WORLD_PARTICLES, JUMP_CIRCLES, ASPECT_RATIO, RENDER_TWEAKS, TARGET_ESP, HITBOX_CUSTOMIZER, WORLD_CUSTOMIZER, CROSSHAIR, HIT_COLOR, NO_FLUID, BLOCK_OVERLAY, HIT_BUBBLE, SELF_NAMETAG, TIME_CHANGER, HIT_SOUNDS, SHULKER_PREVIEW, ANIMATIONS, SPRINT, ELYTRA_SWAP, FT_HELPER, HEALING_HELPER, PREDICTIONS, ITEM_SWAP, FAST_SWAP, PVP_SAFE, COOLDOWNS, AUTO_EAT, AUTO_INVEST, AUTO_POTION, AUTO_RESPAWN, AUTO_RECONNECT, AUTO_LEAVE, FC_HELPER, STREAMER_MODE, HW_HELPER, AUTO_REISSUE, TAPE_MOUSE, FREE_LOOK, ITEM_SCROLLER, LOCK_SLOT, ZOOM, TOTEM_TRACKER, ITEM_HIGHLIGHTER, AUTO_DUEL, RW_HELPER, SHIFT_TAB, SOUND_CONTROLLER, RW_JOINER, FAST_EXP, ITEM_PICKUP_LOGGER, POTIONS_HUD, TARGET_HUD, EFFECT_NOTIFY, CLIENT_COLOR, ARMOR_HUD, HOTKEYS_HUD, WATERMARK, CHINA_HAT, NIMB, COOLDOWNS_HUD, FAKE_PLAYER, DEATH_MARKER, GPS_COMMAND, OPTIMIZATIONS, INVENTORY_MOVE, GHOST, HIT_GHOST, SKY_SHADER, HAND_SHADER, KILL_EFFECT, CUSTOM_SWORDS);
     }
 
     public static List<XDvisualsModule> all() {
