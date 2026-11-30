@@ -53,7 +53,7 @@ public class ModuleCard {
     public static final float h = 7.0f;
     private static final int k = 25;
     private static final float l = 5.0f;
-    private static final float DOCK_W = 42.0f;
+    private static final float DOCK_W = 90.0f;
     private static final float SIDE_GAP = 8.0f;
     private static final float SCREEN_MARGIN = 4.0f;
     private final ToggleableEntry m;
@@ -89,7 +89,7 @@ public class ModuleCard {
         float f5 = this.s + 75.0f;
         float f6 = f + ClickGuiScreen.d() / 2.0f;
         if (f5 <= f6) {
-            this.w = f - 42.0f - 8.0f - 150.0f;
+            this.w = f - 90.0f - 8.0f - 150.0f;
             this.p = true;
         } else {
             this.w = f3 + 8.0f;
@@ -111,7 +111,7 @@ public class ModuleCard {
 
     private void pushOutOfGui(float f) {
         boolean bl;
-        float f2 = f - 42.0f;
+        float f2 = f - 90.0f;
         float f3 = f + ClickGuiScreen.d();
         boolean bl2 = bl = this.w + 150.0f > f2 - 8.0f && this.w < f3 + 8.0f;
         if (!bl) {
@@ -530,7 +530,7 @@ public class ModuleCard {
         this.x = 8.0f;
         float f10 = f;
         float f11 = f + f4;
-        this.w = f10 + 42.0f + (f11 - f10 - 42.0f - 150.0f) / 2.0f;
+        this.w = f10 + 90.0f + (f11 - f10 - 90.0f - 150.0f) / 2.0f;
         this.clampPopupPosition(150.0f, f3);
         float f12 = 150.0f * f5;
         float f13 = f3 * f5;
