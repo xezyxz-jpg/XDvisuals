@@ -83,10 +83,10 @@ public class WatermarkHudElement extends HudElement {
         float headX = x + 39.0f * scale;
         float headY = y + (h - headSize) / 2.0f;
         Identifier skin = client.player.getSkinTextures().texture();
-        shapes.a(skin, headX, headY, headSize, headSize,
+        shapes.a(skin, headX, headY, headSize, headSize, 0.0f,
                 8.0f / 64.0f, 8.0f / 64.0f, 16.0f / 64.0f, 16.0f / 64.0f,
                 Color.WHITE, matrices);
-        shapes.a(skin, headX, headY, headSize, headSize,
+        shapes.a(skin, headX, headY, headSize, headSize, 0.0f,
                 40.0f / 64.0f, 8.0f / 64.0f, 48.0f / 64.0f, 16.0f / 64.0f,
                 Color.WHITE, matrices);
 
