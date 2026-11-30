@@ -5,6 +5,7 @@ import xdvisuals.module.ModuleManager;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.ingame.HandledScreen;
 import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
 import xdvisuals.events.EventDispatcher;
 import net.minecraft.client.input.Input;
@@ -56,7 +57,7 @@ extends Input {
 
     @Unique
     private static boolean isPhysicallyPressed(KeyBinding binding) {
-        int keyCode = binding.getBoundKey().getCode();
+        int keyCode = InputUtil.fromTranslationKey(binding.getBoundKeyTranslationKey()).getCode();
         if (keyCode < 0) return false;
         long window = MinecraftClient.getInstance().getWindow().getHandle();
         return GLFW.glfwGetKey(window, keyCode) == GLFW.GLFW_PRESS;
@@ -70,4 +71,3 @@ extends Input {
         return z ? 1.0f : -1.0f;
     }
 }
-
