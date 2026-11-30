@@ -259,11 +259,11 @@ public class ModuleCardManager {
             }
         }
         ModuleCard sudbet3 = new ModuleCard(mt5wd72, mt5wd72.e(), n, bl, f, f2, placement);
-        float f7 = (float)MinecraftClientAccess.d.getWidth() / 4.0f - 205.5f;
+        float f7 = (float)MinecraftClientAccess.d.getWidth() / 4.0f - 153.5f;
         float f8 = f7 + ClickGuiScreen.d();
-        float f9 = 42.0f;
-        f3 = ClickGuiScreen.d() - 42.0f;
-        float f10 = f7 + 42.0f + (f3 - 150.0f) / 2.0f;
+        float f9 = 90.0f;
+        f3 = ClickGuiScreen.d() - 90.0f;
+        float f10 = f7 + 90.0f + (f3 - 150.0f) / 2.0f;
         sudbet3.a(f10, f2, false);
         this.c.add(sudbet3);
     }
