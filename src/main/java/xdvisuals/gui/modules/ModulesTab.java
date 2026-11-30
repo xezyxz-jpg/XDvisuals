@@ -89,7 +89,7 @@ ClickGuiTab {
     }
 
     private boolean isInsideColorDot(float f, float f2, int n, int n2) {
-        float f3 = 9.0f;
+        float f3 = 6.0f;
         return (float)n >= f - 9.0f && (float)n <= f + 9.0f && (float)n2 >= f2 - 9.0f && (float)n2 <= f2 + 9.0f;
     }
 
@@ -120,8 +120,8 @@ ClickGuiTab {
         float f10 = Math.max(0.0f, f9 - f8);
         float f11 = colorArray.length <= 1 ? 0.0f : f10 / (float)(colorArray.length - 1);
         float f12 = 16.0f;
-        if (colorArray.length > 1 && f11 < 16.0f) {
-            f11 = 16.0f;
+        if (colorArray.length > 1 && f11 < 10.0f) {
+            f11 = 10.0f;
         }
         float f13 = f4 + 7.5f;
         for (int i = 0; i < colorArray.length; ++i) {
