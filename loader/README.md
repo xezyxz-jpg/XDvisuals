@@ -4,12 +4,14 @@ Standalone Windows launcher for Minecraft Java with Fabric and XDvisuals.
 
 ## Current target
 - Minecraft 1.21.4
-- Fabric Loader (latest stable supported by minecraft-launcher-lib)
+- Fabric Loader
 - Fabric API compatible with Minecraft 1.21.4
-- XDvisuals mod downloaded from the latest GitHub Release of `xezyxz-jpg/XDvisuals`
+- Latest XDvisuals JAR from GitHub Releases
 
-## Microsoft sign-in
-The loader uses the official Microsoft/Minecraft account flow through `minecraft-launcher-lib`. On first sign-in, it asks for the Microsoft Entra **Client ID** of a public-client/desktop application. The ID is saved in `%APPDATA%\\.xdvisuals\\settings.json`. The loader does not ask for or store the Microsoft password. The account must own Minecraft: Java Edition.
+## Account modes
+- **Offline** — choose a nickname (3–16 Latin letters, digits or underscore). This mode does not authenticate with Microsoft or Ely.by and works only in single-player or on servers that permit offline accounts.
+- **Ely.by** — sign in with an Ely.by account. The password is sent over HTTPS directly to Ely.by for authentication and is not saved by the loader. Optional two-factor code is supported. The access token stays in memory for the current launcher session.
+- Ely.by skin/session support is added to the game with Authlib Injector from its official distribution endpoint.
 
 ## Mod release requirement
 The installer fetches the latest non-sources XDvisuals JAR from GitHub Releases. Publish a release with a JAR asset named like `xdvisuals-1.0.0.jar`. The workflow `.github/workflows/release-mod.yml` builds and attaches that JAR when a tag matching `xdvisuals-v*` is pushed.
