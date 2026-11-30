@@ -12,6 +12,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.client.network.PlayerListEntry;
 import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.util.Identifier;
 
 public class tfzl8f
 extends ijsfy3 {
@@ -85,13 +86,38 @@ extends ijsfy3 {
     }
 
     private float measureContentWidth() {
-        FontRenderer v6hnga2 = ClientFonts.MEDIUM[14];
-        float f = v6hnga2.a(String.valueOf(this.getFps()));
-        float f2 = v6hnga2.a("fps");
-        float f3 = v6hnga2.a(String.valueOf(this.getPingMs()));
-        float f4 = v6hnga2.a("ms");
-        float f8 = 19.0f + f + 3.0f + f2 + 8.0f + 1.0f + 8.0f + 10.0f + f3 + 3.0f + f4 + 6.0f;
-        return 30.0f + f8 - 12.0f;
+        FontRenderer font = ClientFonts.MEDIUM[14];
+        float brand = font.a("XD");
+        float fpsValue = font.a(String.valueOf(this.getFps()));
+        float pingValue = font.a(String.valueOf(this.getPingMs()));
+        // Left XD mark + XD label, FPS/PING metrics, and the player's skin head on the right.
+        return 9.0f + 20.0f + 5.0f + brand + 12.0f
+                + 12.0f + 4.0f + fpsValue + 3.0f + font.a("fps")
+                + 9.0f + 1.0f + 9.0f + 4.0f + pingValue + 3.0f + font.a("ms")
+                + 12.0f + 22.0f + 9.0f;
+    }
+
+    private void drawPlayerHead(ShapeRenderer renderer, MatrixStack matrices, float x, float y, float alpha) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client == null || client.player == null) {
+            return;
+        }
+        Identifier skin;
+        try {
+            skin = client.player.getSkinTextures().texture();
+        } catch (Throwable ignored) {
+            return;
+        }
+        if (skin == null) {
+            return;
+        }
+
+        Color tint = this.a(Color.WHITE, alpha);
+        // Base face (8,8)-(16,16) and the hair/hat overlay (40,8)-(48,16) from the 64x64 skin.
+        renderer.a(skin, x, y, 22.0f, 22.0f, 5.0f,
+                0.125f, 0.125f, 0.125f, 0.125f, tint, matrices);
+        renderer.a(skin, x, y, 22.0f, 22.0f, 5.0f,
+                0.625f, 0.125f, 0.125f, 0.125f, tint, matrices);
     }
 
     public tfzl8f() {
@@ -111,34 +137,50 @@ extends ijsfy3 {
     }
 
     @Override
-    public void a(MatrixStack matrixStack, ShapeRenderer s7swsm2, float f, float f2, float f3, float f4, float f5) {
-        if (f5 < 0.01f) {
+    public void a(MatrixStack matrixStack, ShapeRenderer renderer, float x, float y, float width, float height, float alpha) {
+        if (alpha < 0.01f) {
             return;
         }
-        FontRenderer v6hnga2 = ClientFonts.MEDIUM[14];
-        float f6 = f2 + 15.0f;
-        float f7 = f6 - 4.55f;
-        float f8 = f6 - 3.6f;
-        float f9 = f + 8.0f;
-        float f10 = f6 - 11.0f;
-        Color color = this.a(new Color(18, 12, 9, 190), f5);
-        s7swsm2.a(f9, f10, 20.0f, 20.0f, 6.0f, color, color, color, color, matrixStack);
-        float f11 = f + 9.0f;
-        float f12 = f6 - 10.0f;
-        HudIconRenderer.drawWatermarkIcon(s7swsm2, matrixStack, f11, f12, 18.0f, this.a(ClientColor.currentColor() != null ? ClientColor.currentColor() : AVATAR_COLOR, f5));
-        float f13 = f + 39.0f;
-        this.drawFpsIcon(s7swsm2, matrixStack, f13, f6, this.a(pryrvd.ACCENT, f5));
-        f13 += 10.0f;
-        f13 = this.drawPart(v6hnga2, String.valueOf(this.getFps()), f13, f7, TEXT_WHITE, f5, matrixStack);
-        f13 += v6hnga2.a(String.valueOf(this.getFps())) + 3.0f;
-        f13 = this.drawPart(v6hnga2, "fps", f13, f8, TEXT_DIM, f5, matrixStack);
-        this.drawSeparator(s7swsm2, matrixStack, f13 += v6hnga2.a("fps") + 8.0f, f6, this.a(pryrvd.a(pryrvd.ACCENT, 70), f5));
-        this.drawPingIcon(s7swsm2, matrixStack, f13 += 9.0f, f6, this.a(pryrvd.ACCENT, f5));
-        f13 += 10.0f;
-        f13 = this.drawPart(v6hnga2, String.valueOf(this.getPingMs()), f13, f7, TEXT_WHITE, f5, matrixStack);
-        f13 += v6hnga2.a(String.valueOf(this.getPingMs())) + 3.0f;
-        f13 = this.drawPart(v6hnga2, "ms", f13, f8, TEXT_DIM, f5, matrixStack);
 
+        FontRenderer font = ClientFonts.MEDIUM[14];
+        float centerY = y + BLOCK_H / 2.0f;
+        float textTop = centerY - 5.0f;
+        Color panel = this.a(pryrvd.a(pryrvd.PANEL_BG_TOP, 242), alpha);
+        Color accent = this.a(pryrvd.ACCENT, alpha);
+        Color white = this.a(TEXT_WHITE, alpha);
+        Color dim = this.a(TEXT_DIM, alpha);
+
+        renderer.a(x, y, this.c(), BLOCK_H, RADIUS,
+                panel, panel, panel, panel, matrixStack);
+
+        float cursor = x + 9.0f;
+        float logoY = centerY - 10.0f;
+        HudIconRenderer.drawWatermarkIcon(renderer, matrixStack, cursor, logoY, 20.0f,
+                this.a(ClientColor.currentColor() != null ? ClientColor.currentColor() : AVATAR_COLOR, alpha));
+        cursor += 25.0f;
+
+        font.a("XD", cursor, (double)textTop, white, matrixStack);
+        cursor += font.a("XD") + 12.0f;
+
+        this.drawFpsIcon(renderer, matrixStack, cursor, centerY, accent);
+        cursor += 12.0f;
+        String fps = String.valueOf(this.getFps());
+        font.a(fps, cursor, (double)(centerY - 6.0f), white, matrixStack);
+        cursor += font.a(fps) + 3.0f;
+        font.a("fps", cursor, (double)(centerY - 4.0f), dim, matrixStack);
+        cursor += font.a("fps") + 9.0f;
+
+        this.drawSeparator(renderer, matrixStack, cursor, centerY, this.a(pryrvd.a(pryrvd.ACCENT, 70), alpha));
+        cursor += 9.0f;
+        this.drawPingIcon(renderer, matrixStack, cursor, centerY, accent);
+        cursor += 10.0f;
+        String ping = String.valueOf(this.getPingMs());
+        font.a(ping, cursor, (double)(centerY - 6.0f), white, matrixStack);
+        cursor += font.a(ping) + 3.0f;
+        font.a("ms", cursor, (double)(centerY - 4.0f), dim, matrixStack);
+
+        float headX = x + this.c() - 31.0f;
+        drawPlayerHead(renderer, matrixStack, headX, centerY - 11.0f, alpha);
     }
 
     @Override
