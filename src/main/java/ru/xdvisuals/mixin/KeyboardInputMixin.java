@@ -1,6 +1,11 @@
 package ru.xdvisuals.mixin;
 
 import xdvisuals.events.MovementInputEvent;
+import xdvisuals.module.ModuleManager;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.screen.ingame.HandledScreen;
+import net.minecraft.client.option.KeyBinding;
+import org.lwjgl.glfw.GLFW;
 import xdvisuals.events.EventDispatcher;
 import net.minecraft.client.input.Input;
 import net.minecraft.client.input.KeyboardInput;
@@ -23,7 +28,16 @@ extends Input {
 
     @Inject(method={"tick"}, at={@At(value="HEAD")}, cancellable=true)
     private void onTick(CallbackInfo callbackInfo) {
-        this.playerInput = new PlayerInput(this.settings.forwardKey.isPressed(), this.settings.backKey.isPressed(), this.settings.leftKey.isPressed(), this.settings.rightKey.isPressed(), this.settings.jumpKey.isPressed(), this.settings.sneakKey.isPressed(), this.settings.sprintKey.isPressed());
+        boolean inventoryMove = MinecraftClient.getInstance().currentScreen instanceof HandledScreen
+            && ModuleManager.INVENTORY_MOVE.k();
+        boolean forward = inventoryMove ? isPhysicallyPressed(this.settings.forwardKey) : this.settings.forwardKey.isPressed();
+        boolean backward = inventoryMove ? isPhysicallyPressed(this.settings.backKey) : this.settings.backKey.isPressed();
+        boolean left = inventoryMove ? isPhysicallyPressed(this.settings.leftKey) : this.settings.leftKey.isPressed();
+        boolean right = inventoryMove ? isPhysicallyPressed(this.settings.rightKey) : this.settings.rightKey.isPressed();
+        boolean jump = inventoryMove ? isPhysicallyPressed(this.settings.jumpKey) : this.settings.jumpKey.isPressed();
+        boolean sneak = inventoryMove ? isPhysicallyPressed(this.settings.sneakKey) : this.settings.sneakKey.isPressed();
+        boolean sprint = inventoryMove ? isPhysicallyPressed(this.settings.sprintKey) : this.settings.sprintKey.isPressed();
+        this.playerInput = new PlayerInput(forward, backward, left, right, jump, sneak, sprint);
         this.movementForward = KeyboardInputMixin.getMovementMultiplier(this.playerInput.forward(), this.playerInput.backward());
         this.movementSideways = KeyboardInputMixin.getMovementMultiplier(this.playerInput.left(), this.playerInput.right());
         MovementInputEvent movementInputEvent = new MovementInputEvent(this.movementForward, this.movementSideways, this.playerInput.jump(), this.playerInput.sneak(), 0.3f);
@@ -38,6 +52,14 @@ extends Input {
             this.playerInput = new PlayerInput(movementInputEvent.d() > 0.0f, movementInputEvent.d() < 0.0f, movementInputEvent.e() > 0.0f, movementInputEvent.e() < 0.0f, movementInputEvent.f(), movementInputEvent.g(), this.playerInput.sprint());
         }
         callbackInfo.cancel();
+    }
+
+    @Unique
+    private static boolean isPhysicallyPressed(KeyBinding binding) {
+        int keyCode = binding.getBoundKey().getCode();
+        if (keyCode < 0) return false;
+        long window = MinecraftClient.getInstance().getWindow().getHandle();
+        return GLFW.glfwGetKey(window, keyCode) == GLFW.GLFW_PRESS;
     }
 
     @Unique
