@@ -8,6 +8,8 @@ import urllib.request
 import zipfile
 import io
 import json
+import hashlib
+import uuid as uuid_lib
 from pathlib import Path
 
 import minecraft_launcher_lib
@@ -16,7 +18,7 @@ from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QDialog, QDialogButtonBox, QHBoxLayout,
     QLabel, QLineEdit, QMainWindow, QMessageBox, QPushButton,
-    QProgressBar, QTextEdit, QVBoxLayout, QWidget, QInputDialog
+    QProgressBar, QTextEdit, QVBoxLayout, QWidget, QInputDialog, QFormLayout
 )
 
 APP_NAME = "XDvisuals Loader"
@@ -24,7 +26,8 @@ OWNER = "xezyxz-jpg"
 REPO = "XDvisuals"
 GAME_VERSION = "1.21.4"
 GAME_DIR = Path(os.getenv("APPDATA", str(Path.home()))) / ".xdvisuals"
-REDIRECT_URI = "http://localhost"
+ELYBY_API = "https://authserver.ely.by/auth"
+ELYBY_INJECTOR = "https://authserver.ely.by/api/authlib-injector"
 
 
 class Worker(QObject):
@@ -71,7 +74,7 @@ class Worker(QObject):
         self.progress.emit(85, "Загружаем XDvisuals…")
         self.install_mod()
         self.progress.emit(100, "Готово: Minecraft + Fabric + XDvisuals установлены.")
-        self.done.emit("Установка завершена. Теперь можно войти в Microsoft-аккаунт и нажать «Играть».")
+        self.done.emit("Установка завершена. Выбери оффлайн-аккаунт или войди через Ely.by, затем нажми «Играть».")
 
     def install_mod(self):
         mods_dir = GAME_DIR / "mods"
@@ -119,9 +122,31 @@ class Worker(QObject):
             raise RuntimeError("Скачанный Fabric API повреждён.")
         (mods_dir / fabric_file["filename"]).write_bytes(fabric_data)
 
+    def ensure_authlib_injector(self):
+        injector_dir = GAME_DIR / "libraries" / "authlib-injector"
+        injector_dir.mkdir(parents=True, exist_ok=True)
+        target = injector_dir / "authlib-injector.jar"
+        if target.exists() and target.stat().st_size > 100_000:
+            return target
+        self.progress.emit(92, "Загружаем Authlib Injector для Ely.by…")
+        metadata_url = "https://authlib-injector.yushi.moe/artifact/latest.json"
+        request = urllib.request.Request(metadata_url, headers={"User-Agent": "XDvisuals-Loader"})
+        with urllib.request.urlopen(request, timeout=30) as response:
+            metadata = json.loads(response.read().decode("utf-8"))
+        download_url = metadata.get("download_url") or metadata.get("downloadUrl")
+        if not download_url:
+            raise RuntimeError("Сервис Authlib Injector не вернул ссылку на загрузку.")
+        req = urllib.request.Request(download_url, headers={"User-Agent": "XDvisuals-Loader"})
+        with urllib.request.urlopen(req, timeout=60) as response:
+            jar = response.read()
+        if not jar.startswith(b"PK") or len(jar) < 100_000:
+            raise RuntimeError("Не удалось скачать корректный Authlib Injector.")
+        target.write_bytes(jar)
+        return target
+
     def launch_game(self):
         if not self.login_data:
-            raise RuntimeError("Сначала войдите в Microsoft-аккаунт.")
+            raise RuntimeError("Сначала выберите оффлайн-аккаунт или войдите через Ely.by.")
         self.progress.emit(0, "Проверяем файлы игры…")
         minecraft_launcher_lib.install.install_minecraft_version(GAME_VERSION, str(GAME_DIR), callback=self.callback())
         fabric_versions = minecraft_launcher_lib.utils.get_installed_versions(str(GAME_DIR))
@@ -138,10 +163,18 @@ class Worker(QObject):
         options = {
             "username": self.login_data["name"],
             "uuid": self.login_data["id"],
-            "token": self.login_data["access_token"],
+            "token": self.login_data.get("access_token", ""),
+            "user_type": "legacy",
             "gameDirectory": str(GAME_DIR),
         }
         command = minecraft_launcher_lib.command.get_minecraft_command(target, str(GAME_DIR), options)
+        if self.login_data["type"] == "elyby":
+            injector = self.ensure_authlib_injector()
+            agent_arg = "-javaagent:" + str(injector) + "=" + ELYBY_INJECTOR
+            classpath_index = next((i for i, arg in enumerate(command) if arg in ("-cp", "-classpath", "--class-path")), None)
+            if classpath_index is None:
+                raise RuntimeError("Не удалось добавить Ely.by Authlib Injector в параметры Java.")
+            command.insert(classpath_index, agent_arg)
         self.progress.emit(100, "Запускаем Minecraft с XDvisuals…")
         subprocess.Popen(command, cwd=str(GAME_DIR))
         self.done.emit("Minecraft запущен. XDvisuals загружен из папки mods.")
@@ -224,6 +257,7 @@ class MainWindow(QMainWindow):
         self.play_button.clicked.connect(self.play)
         self.play_button.setEnabled(False)
         actions.addWidget(self.install_button)
+        actions.addWidget(self.offline_button)
         actions.addWidget(self.login_button)
         actions.addWidget(self.play_button)
         layout.addLayout(actions)
@@ -265,6 +299,7 @@ class MainWindow(QMainWindow):
         self.install_button.setEnabled(not busy)
         self.play_button.setEnabled(not busy and self.login_data is not None)
         self.login_button.setEnabled(not busy)
+        self.offline_button.setEnabled(not busy)
 
     def on_progress(self, value, message):
         if value >= 0:
@@ -287,51 +322,92 @@ class MainWindow(QMainWindow):
     def install(self):
         self.start_worker("install")
 
-    def get_client_id(self):
-        settings_file = GAME_DIR / "settings.json"
-        client_id = os.getenv("XDVISUALS_AZURE_CLIENT_ID", "").strip()
-        if not client_id and settings_file.exists():
-            try:
-                client_id = json.loads(settings_file.read_text(encoding="utf-8")).get("microsoft_client_id", "").strip()
-            except Exception:
-                client_id = ""
-        if not client_id:
-            client_id, accepted = QInputDialog.getText(
-                self,
-                "Настройка Microsoft",
-                "Вставь Client ID зарегистрированного приложения Microsoft Entra (Public client):"
-            )
-            if not accepted or not client_id.strip():
-                return ""
-            client_id = client_id.strip()
-            GAME_DIR.mkdir(parents=True, exist_ok=True)
-            settings_file.write_text(
-                json.dumps({"microsoft_client_id": client_id}, ensure_ascii=False, indent=2),
-                encoding="utf-8"
-            )
-        return client_id
-
-    def login(self):
-        client_id = self.get_client_id()
-        if not client_id:
+    def login_offline(self):
+        nickname, accepted = QInputDialog.getText(
+            self, "Оффлайн-аккаунт", "Введи игровой ник (3–16 символов):"
+        )
+        if not accepted:
             return
+        nickname = nickname.strip()
+        import re
+        if not re.fullmatch(r"[A-Za-z0-9_]{3,16}", nickname):
+            QMessageBox.warning(self, "Неверный ник", "Ник должен содержать 3–16 символов: латинские буквы, цифры или _.")
+            return
+        raw = bytearray(hashlib.md5(("OfflinePlayer:" + nickname).encode("utf-8")).digest())
+        raw[6] = (raw[6] & 0x0F) | 0x30
+        raw[8] = (raw[8] & 0x3F) | 0x80
+        offline_uuid = str(uuid_lib.UUID(bytes=bytes(raw)))
+        self.login_data = {"type": "offline", "name": nickname, "id": offline_uuid, "access_token": ""}
+        self.account_label.setText("Оффлайн: " + nickname)
+        self.status.setText("Оффлайн-аккаунт выбран.")
+        self.log.append("Выбран оффлайн-аккаунт: " + nickname)
+        self.play_button.setEnabled(True)
+
+    def login_elyby(self):
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Вход через Ely.by")
+        dialog.setMinimumWidth(420)
+        form = QFormLayout(dialog)
+        username = QLineEdit()
+        username.setPlaceholderText("E-mail или логин Ely.by")
+        password = QLineEdit()
+        password.setEchoMode(QLineEdit.EchoMode.Password)
+        password.setPlaceholderText("Пароль")
+        twofa = QLineEdit()
+        twofa.setPlaceholderText("Код 2FA (если включён)")
+        form.addRow("Логин:", username)
+        form.addRow("Пароль:", password)
+        form.addRow("2FA:", twofa)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
+        buttons.button(QDialogButtonBox.StandardButton.Ok).setText("Войти")
+        buttons.button(QDialogButtonBox.StandardButton.Cancel).setText("Отмена")
+        buttons.accepted.connect(dialog.accept)
+        buttons.rejected.connect(dialog.reject)
+        form.addRow(buttons)
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return
+        login = username.text().strip()
+        secret = password.text()
+        code = twofa.text().strip()
+        if not login or not secret:
+            QMessageBox.warning(self, "Ely.by", "Введи логин и пароль.")
+            return
+        payload = {
+            "agent": {"name": "Minecraft", "version": 1},
+            "username": login,
+            "password": secret + (":" + code if code else ""),
+            "requestUser": True
+        }
         try:
-            login_url, state, verifier = minecraft_launcher_lib.microsoft_account.get_secure_login_data(client_id, REDIRECT_URI)
-            import webbrowser
-            webbrowser.open(login_url)
-            dialog = LoginDialog(self)
-            if dialog.exec() != QDialog.DialogCode.Accepted:
-                return
-            auth_code = minecraft_launcher_lib.microsoft_account.parse_auth_code_url(dialog.url.text().strip(), state)
-            self.login_data = minecraft_launcher_lib.microsoft_account.complete_login(
-                client_id, None, REDIRECT_URI, auth_code, verifier
+            request = urllib.request.Request(
+                ELYBY_API + "/authenticate",
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json", "User-Agent": "XDvisuals-Loader"}
             )
-            self.account_label.setText("Аккаунт: " + self.login_data["name"])
-            self.status.setText("Вход выполнен.")
-            self.log.append("Вход Microsoft выполнен успешно.")
+            with urllib.request.urlopen(request, timeout=30) as response:
+                auth = json.loads(response.read().decode("utf-8"))
+            profile = auth.get("selectedProfile")
+            if not profile:
+                profiles = auth.get("availableProfiles", [])
+                profile = profiles[0] if profiles else None
+            if not profile or not auth.get("accessToken"):
+                raise RuntimeError("Ely.by не вернул игровой профиль. Проверь привязку Minecraft Java.")
+            self.login_data = {
+                "type": "elyby",
+                "name": profile["name"],
+                "id": profile["id"],
+                "access_token": auth["accessToken"],
+                "client_token": auth.get("clientToken", "")
+            }
+            self.account_label.setText("Ely.by: " + profile["name"])
+            self.status.setText("Вход через Ely.by выполнен.")
+            self.log.append("Успешный вход через Ely.by: " + profile["name"])
             self.play_button.setEnabled(True)
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")
+            QMessageBox.critical(self, "Ошибка Ely.by", "Сервер отклонил вход (" + str(exc.code) + "). Проверь логин, пароль и 2FA.\n" + detail[:500])
         except Exception as exc:
-            QMessageBox.critical(self, "Ошибка входа", f"{type(exc).__name__}: {exc}")
+            QMessageBox.critical(self, "Ошибка Ely.by", type(exc).__name__ + ": " + str(exc))
 
     def play(self):
         self.start_worker("launch")
