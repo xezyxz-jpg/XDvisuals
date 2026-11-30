@@ -113,7 +113,7 @@ extends Screen {
     public static void updateColors() {
         Color color = ClientColor.currentColor();
         if (color == null) {
-            color = new Color(255, 155, 35);
+            color = new Color(151, 54, 255);
         }
         pryrvd.update(color);
         BG_MAIN = ClickGuiScreen.withAlpha(color, 80);
