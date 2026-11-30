@@ -198,7 +198,7 @@ extends Screen {
             float f23 = f19 + 6.5f - 1.0f;
             v6hnga2.a((String)object, f22, (double)f23, color2, matrixStack);
             FontRenderer labelFont = ClientFonts.b[12];
-            Color labelColor = bl ? new Color(255, 255, 255, 235) : pryrvd.a(pryrvd.TEXT, 205);
+            Color labelColor = bl ? new Color(255, 255, 255, 235) : pryrvd.a(pryrvd.ROW_TEXT_INACTIVE, 205);
             labelFont.a(xwbbj72.label, f18 + 34.0f, (double)(f19 + 8.0f), labelColor, matrixStack);
         }
     }
@@ -212,7 +212,7 @@ extends Screen {
         for (int i = 0; i < DOCK_TABS.length; ++i) {
             float f6 = f3 + 8.0f;
             float f7 = f5 + 8.0f + (float)i * 34.0f;
-            if (!((float)n >= f6 - 4.0f) || !((float)n <= f6 + 26.0f + 4.0f) || !((float)n2 >= f7 - 4.0f) || !((float)n2 <= f7 + 26.0f + 4.0f)) continue;
+            if (!((float)n >= f6 - 4.0f) || !((float)n <= f6 + 74.0f + 4.0f) || !((float)n2 >= f7 - 4.0f) || !((float)n2 <= f7 + 26.0f + 4.0f)) continue;
             DockTab xwbbj72 = DOCK_TABS[i];
             if (xwbbj72.tab == null) {
                 return;
