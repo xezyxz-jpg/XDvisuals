@@ -6,7 +6,6 @@ on:
   push:
     branches:
       - main
-      - feature/vertical-clickgui
 
 permissions:
   contents: write
