@@ -766,7 +766,7 @@ extends Screen {
     static {
         DOCK_BACKDROP = new Color(0, 0, 0, 10);
         ClickGuiScreen.updateColors();
-        DOCK_TABS = new DockTab[]{DockTab.MODULES_VISUALS, DockTab.MODULES_HUD, DockTab.MODULES_UTILITIES, DockTab.MARKERS, DockTab.FRIENDS, DockTab.EVENTS};
+        DOCK_TABS = new DockTab[]{DockTab.MODULES_VISUALS, DockTab.MODULES_HUD, DockTab.MODULES_UTILITIES, DockTab.MODULES_COSMETICS, DockTab.MARKERS, DockTab.FRIENDS, DockTab.EVENTS};
     }
 
     public static float e() {
