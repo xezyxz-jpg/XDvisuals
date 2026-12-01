@@ -19,13 +19,14 @@ extends XDvisualsModule {
     private static final String MODE_GRADIENT;
     private static final String MODE_ASTOLFO;
     private static final String MODE_RAINBOW;
+    private static final String MODE_MONO;
     private static final String[] MODES;
     private static final Color DEFAULT_COLOR;
     private static final Color DEFAULT_GRADIENT_START;
     private static final Color DEFAULT_GRADIENT_END;
     private static final Color[] ASTOLFO_COLORS;
     private static final Color[] PRESET_COLORS;
-    public final ModeSetting a = new ModeSetting("Режим", MODES, "Статичный");
+    public final ModeSetting a = new ModeSetting("Режим", MODES, "Чёрно-белый");
     public final ColorSetting b = new ColorSetting("Цвет", DEFAULT_COLOR).a(() -> {
         return this.a.b("Статичный");
     });
@@ -114,12 +115,13 @@ extends XDvisualsModule {
         MODE_GRADIENT = "Градиент";
         MODE_ASTOLFO = "Астольфо";
         MODE_RAINBOW = "Радуга";
-        MODES = new String[]{"Статичный", "Градиент", "Астольфо", "Радуга"};
-        DEFAULT_COLOR = new Color(255, 155, 35);
-        DEFAULT_GRADIENT_START = new Color(255, 210, 80);
-        DEFAULT_GRADIENT_END = new Color(255, 120, 25);
+        MODE_MONO = "Чёрно-белый";
+        MODES = new String[]{"Статичный", "Градиент", "Астольфо", "Радуга", "Чёрно-белый"};
+        DEFAULT_COLOR = new Color(255, 255, 255);
+        DEFAULT_GRADIENT_START = new Color(255, 255, 255);
+        DEFAULT_GRADIENT_END = new Color(0, 0, 0);
         ASTOLFO_COLORS = new Color[]{new Color(255, 121, 198), new Color(170, 70, 255), new Color(80, 181, 255)};
-        PRESET_COLORS = new Color[]{new Color(150, 180, 255), new Color(255, 145, 190), new Color(190, 130, 255), new Color(255, 230, 105), new Color(255, 175, 75), new Color(255, 125, 55), new Color(100, 220, 255), new Color(100, 235, 190), new Color(120, 255, 145), new Color(255, 105, 115), new Color(70, 130, 255), new Color(160, 90, 255), new Color(255, 90, 180), new Color(70, 230, 220)};
+        PRESET_COLORS = new Color[]{new Color(150, 180, 255), new Color(255, 145, 190), new Color(190, 130, 255), new Color(255, 230, 105), new Color(255, 175, 75), new Color(255, 125, 55), new Color(100, 220, 255), new Color(100, 235, 190), new Color(120, 255, 145), new Color(255, 105, 115), new Color(70, 130, 255), new Color(160, 90, 255), new Color(255, 90, 180), new Color(70, 230, 220), Color.WHITE};
     }
 
     public Color n() {
@@ -135,6 +137,9 @@ extends XDvisualsModule {
         }
         if ("Радуга".equals(string)) {
             return Color.getHSBColor(ClientColor.linearProgress(6000), 1.0f, 1.0f);
+        }
+        if (MODE_MONO.equals(string)) {
+            return Color.WHITE;
         }
         return this.b.a();
     }
