@@ -61,8 +61,8 @@ public final class XDvisualsIcons {
     public static void load() {
         if (TEXTURES.isEmpty()) {
             XDvisualsIcons.register("shadow", "textures/shadow.png");
-            XDvisualsIcons.register("logo", "textures/xdvisuals_logo.png");
-            XDvisualsIcons.register("logo_menu", "textures/xdvisuals_logo.png");
+            XDvisualsIcons.register("logo", "textures/xdvisuals_mark.jpg");
+            XDvisualsIcons.register("logo_menu", "textures/xdvisuals_mark.jpg");
             XDvisualsIcons.register("icon", "textures/icon.png");
             XDvisualsIcons.register("bubble_1", "textures/bubble_1.png");
             XDvisualsIcons.register("bubble_2", "textures/bubble_2.png");
