@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "xdvisuals",
+  "version": "${version}",
+  "name": "XDvisuals",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["ru.xdvisuals.XDvisuals"]
+  },
+  "mixins": ["xdvisuals.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "*",
+    "java": ">=21"
+  }
+}

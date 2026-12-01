@@ -1,0 +1,17 @@
+{
+  "clickgui_open": {
+    "sounds": [
+      "xdvisuals:clickgui_open"
+    ]
+  },
+  "toggle": {
+    "sounds": [
+      "xdvisuals:toggle"
+    ]
+  },
+  "critical": {
+    "sounds": [
+      "xdvisuals:critical"
+    ]
+  }
+}
