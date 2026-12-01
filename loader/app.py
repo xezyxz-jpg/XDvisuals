@@ -13,8 +13,8 @@ import uuid as uuid_lib
 from pathlib import Path
 
 import minecraft_launcher_lib
-from PySide6.QtCore import QObject, Signal, QThread, QPropertyAnimation, QEasingCurve
-from PySide6.QtGui import QFont, QColor
+from PySide6.QtCore import QObject, Signal, QThread, QPropertyAnimation, QEasingCurve, Qt
+from PySide6.QtGui import QFont, QColor, QPixmap, QIcon
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QDialog, QDialogButtonBox, QHBoxLayout,
     QLabel, QLineEdit, QMainWindow, QMessageBox, QPushButton,
@@ -195,7 +195,7 @@ class AnimatedButton(QPushButton):
         self.shadow = QGraphicsDropShadowEffect(self)
         self.shadow.setBlurRadius(0)
         self.shadow.setOffset(0, 0)
-        self.shadow.setColor(QColor(105, 158, 255, 150))
+        self.shadow.setColor(QColor(245, 245, 245, 120))
         self.setGraphicsEffect(self.shadow)
         self._glow = QPropertyAnimation(self.shadow, b"blurRadius", self)
         self._glow.setDuration(190)
@@ -237,8 +237,20 @@ class MainWindow(QMainWindow):
         layout.setSpacing(16)
 
         header = QHBoxLayout()
-        logo = QLabel("XD")
+        logo = QLabel()
         logo.setObjectName("logo")
+        logo.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        logo_path = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent)) / "logo.png"
+        logo_pixmap = QPixmap(str(logo_path))
+        if not logo_pixmap.isNull():
+            logo.setPixmap(logo_pixmap.scaled(
+                56, 56,
+                Qt.AspectRatioMode.KeepAspectRatio,
+                Qt.TransformationMode.SmoothTransformation
+            ))
+            self.setWindowIcon(QIcon(str(logo_path)))
+        else:
+            logo.setText("XD")
         title_box = QVBoxLayout()
         title = QLabel("XDvisuals Loader")
         title.setObjectName("title")
@@ -310,20 +322,21 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.log, 1)
         self.setCentralWidget(root)
         self.setStyleSheet("""
-            QMainWindow, QWidget { background: #0c1017; color: #eef2f8; font-family: Segoe UI; font-size: 13px; }
-            QLabel#logo { background: #9bbcff; color: #101827; border-radius: 14px; font-size: 25px; font-weight: 900; min-width: 62px; max-width: 62px; min-height: 62px; qproperty-alignment: AlignCenter; }
-            QLabel#title { font-size: 27px; font-weight: 900; letter-spacing: 1px; }
-            QLabel#hero { background: #151f30; color: #a9c8ff; border: 1px solid #293b56; border-radius: 14px; padding: 18px 20px; font-size: 16px; font-weight: 900; letter-spacing: 1px; }
-            QWidget#panel { background: #121923; border: 1px solid #273449; border-radius: 14px; }
-            QLabel#muted { color: #9ca3af; }
-            QPushButton { background: #9bbcff; color: #101827; border: 0; border-radius: 10px; padding: 13px 16px; font-weight: 850; }
-            QPushButton:hover { background: #b6ceff; }
-            QPushButton:disabled { background: #34363d; color: #777b84; }
-            QPushButton#secondary { background: #202a39; color: #eef2f8; border: 1px solid #344258; }
-            QComboBox, QLineEdit, QTextEdit { background: #1a1c22; border: 1px solid #30333b; border-radius: 8px; padding: 10px; }
-            QTextEdit#log { background: #0b111a; border: 1px solid #273449; border-radius: 12px; padding: 12px; }
-            QProgressBar { background: #252830; border: 0; border-radius: 6px; height: 12px; text-align: center; }
-            QProgressBar::chunk { background: #8db4ff; border-radius: 6px; }
+            QMainWindow, QWidget { background: #0b0b0b; color: #f2f2f2; font-family: Segoe UI; font-size: 13px; }
+            QLabel#logo { background: #050505; color: #ffffff; border: 1px solid #444444; border-radius: 14px; min-width: 62px; max-width: 62px; min-height: 62px; max-height: 62px; }
+            QLabel#title { font-size: 27px; font-weight: 900; letter-spacing: 1px; color: #ffffff; }
+            QLabel#hero { background: #171717; color: #ffffff; border: 1px solid #3a3a3a; border-radius: 14px; padding: 18px 20px; font-size: 16px; font-weight: 900; letter-spacing: 1px; }
+            QWidget#panel { background: #141414; border: 1px solid #333333; border-radius: 14px; }
+            QLabel#muted { color: #a0a0a0; }
+            QPushButton { background: #f2f2f2; color: #080808; border: 0; border-radius: 10px; padding: 13px 16px; font-weight: 850; }
+            QPushButton:hover { background: #ffffff; color: #000000; }
+            QPushButton:disabled { background: #333333; color: #777777; }
+            QPushButton#secondary { background: #242424; color: #f2f2f2; border: 1px solid #484848; }
+            QPushButton#secondary:hover { background: #333333; border-color: #777777; }
+            QComboBox, QLineEdit, QTextEdit { background: #101010; color: #f2f2f2; border: 1px solid #3b3b3b; border-radius: 8px; padding: 10px; }
+            QTextEdit#log { background: #090909; border: 1px solid #303030; border-radius: 12px; padding: 12px; }
+            QProgressBar { background: #292929; border: 0; border-radius: 6px; height: 12px; text-align: center; color: #ffffff; }
+            QProgressBar::chunk { background: #eeeeee; border-radius: 6px; }
         """)
 
     def showEvent(self, event):
