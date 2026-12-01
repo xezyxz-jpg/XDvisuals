@@ -5,13 +5,8 @@ import xdvisuals.module.ModuleManager;
 import xdvisuals.modules.hud.ClientColor;
 import xdvisuals.modules.utilities.StreamerMode;
 import xdvisuals.modules.visuals.Animations;
-import xdvisuals.player.XDvisualsPlayerTracker;
 import xdvisuals.render.icons.XDvisualsIcons;
 import java.awt.Color;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gl.ShaderProgramKey;
@@ -47,21 +42,7 @@ public class PlayerListHudMixin {
     @Unique
     private static final int ICON_PADDING = 2;
     @Unique
-    private static final long NAMES_REFRESH_MS = 1000L;
-    @Unique
-    private static final long LABEL_CACHE_TTL_MS = 2000L;
-    @Unique
     private static final long FLAGS_TTL_MS = 500L;
-    @Unique
-    private static final String NO_MATCH = "";
-    @Unique
-    private final List<String[]> tabNamesLower = new ArrayList<String[]>();
-    @Unique
-    private long tabNamesTime = 0L;
-    @Unique
-    private final Map<String, String> labelCache = new HashMap<String, String>();
-    @Unique
-    private long labelCacheTime = 0L;
     @Unique
     private long flagsTime = 0L;
     @Unique
@@ -118,7 +99,7 @@ public class PlayerListHudMixin {
         if (!this.fHighlightSelf) {
             return false;
         }
-        return this.selfName != null && label.contains(this.selfName) || label.contains("XDvisuals");
+        return this.selfName != null && label.contains(this.selfName);
     }
 
     @Redirect(method={"render"}, at=@At(value="INVOKE", target="Lnet/minecraft/client/gui/DrawContext;drawTextWithShadow(Lnet/minecraft/client/font/TextRenderer;Lnet/minecraft/text/Text;III)I"))
@@ -141,27 +122,12 @@ public class PlayerListHudMixin {
 
     @Unique
     private String findXDvisualsPlayer(String str) {
-        String cached;
-        if (str == null || str.isBlank()) {
+        this.refreshFlags();
+        if (str == null || str.isBlank() || this.selfName == null) {
             return null;
         }
-        long now = System.currentTimeMillis();
-        if (now - this.labelCacheTime > 2000L) {
-            this.labelCacheTime = now;
-            this.labelCache.clear();
-        }
-        if ((cached = this.labelCache.get(str)) != null) {
-            return cached == NO_MATCH ? null : cached;
-        }
-        String result = null;
-        String lowerCase = str.toLowerCase();
-        for (String[] name : this.getTabNames()) {
-            if (!lowerCase.contains(name[0]) || !XDvisualsPlayerTracker.get().has(name[1])) continue;
-            result = name[1];
-            break;
-        }
-        this.labelCache.put(str, result == null ? NO_MATCH : result);
-        return result;
+        // The client badge is intentionally local-only: mark this player's own tab row.
+        return str.contains(this.selfName) ? this.selfName : null;
     }
 
     @Redirect(method={"render"}, at=@At(value="FIELD", target="Lnet/minecraft/client/gui/hud/PlayerListHud;header:Lnet/minecraft/text/Text;", opcode=180))
