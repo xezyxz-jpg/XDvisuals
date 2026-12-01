@@ -61,7 +61,6 @@
     "StatusEffectsMixin",
     "TextMixin",
     "TitleScreenMixin",
-    "SplashOverlayMixin",
     "MenuBackgroundMixin",
     "TotemEffectMixin",
     "WorldMixin"
