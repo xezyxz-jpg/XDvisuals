@@ -139,7 +139,7 @@ public final class pryrvd {
 
     public static void update(Color color) {
         if (color == null) {
-            color = new Color(255, 155, 35);
+            color = Color.WHITE;
         }
         float[] fArray = Color.RGBtoHSB(color.getRed(), color.getGreen(), color.getBlue(), null);
         float f = fArray[0];
