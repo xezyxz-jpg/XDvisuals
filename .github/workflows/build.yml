@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - main
+      - feature/replace-logo-watermark-menu
 
 permissions:
   contents: write
