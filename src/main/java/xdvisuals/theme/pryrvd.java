@@ -134,7 +134,7 @@ public final class pryrvd {
         FriendCard = new Color(0, 0, 0);
         FriendsPanel = new Color(30, 30, 40);
         ad = new Color(0, 0, 0, 125);
-        pryrvd.update(new Color(255, 155, 35));
+        pryrvd.update(Color.WHITE);
     }
 
     public static void update(Color color) {
