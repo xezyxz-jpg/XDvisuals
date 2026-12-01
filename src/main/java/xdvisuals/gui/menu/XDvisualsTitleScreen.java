@@ -26,7 +26,7 @@ import ru.xdvisuals.XDvisuals;
 public class XDvisualsTitleScreen
 extends Screen {
     private static final Logger LOGGER = LoggerFactory.getLogger(XDvisualsTitleScreen.class);
-    private static final Identifier MENU_BG = Identifier.of((String)"xdvisuals", (String)"textures/menu.png");
+    private static final Identifier MENU_BG = Identifier.of((String)"xdvisuals", (String)"textures/menu.jpg");
     private static final Identifier BLOOM_TEX = Identifier.of((String)"xdvisuals", (String)"textures/bloom.png");
     private static final float LOGO_SIZE = 72.0f;
     private static final float BTN_W = 165.0f;
