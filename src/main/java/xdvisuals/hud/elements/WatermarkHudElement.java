@@ -140,8 +140,8 @@ public class WatermarkHudElement extends HudElement {
         String tps = "--";
 
         Watermark module = ModuleManager.WATERMARK;
-        Color panelTop = pryrvd.a(pryrvd.PANEL_BG_TOP, 232);
-        Color panelBottom = pryrvd.a(pryrvd.PANEL_BG_BOT, 236);
+        Color panelTop = pryrvd.a(pryrvd.PANEL_BG_TOP, 155);
+        Color panelBottom = pryrvd.a(pryrvd.PANEL_BG_BOT, 155);
         Color accent = ClientColor.currentColor();
         Color white = Color.WHITE;
         Color glow = alpha(Color.WHITE, 0.08f);
