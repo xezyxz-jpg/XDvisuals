@@ -13,12 +13,13 @@ import uuid as uuid_lib
 from pathlib import Path
 
 import minecraft_launcher_lib
-from PySide6.QtCore import QObject, Signal, QThread
-from PySide6.QtGui import QFont
+from PySide6.QtCore import QObject, Signal, QThread, QPropertyAnimation, QEasingCurve
+from PySide6.QtGui import QFont, QColor
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QDialog, QDialogButtonBox, QHBoxLayout,
     QLabel, QLineEdit, QMainWindow, QMessageBox, QPushButton,
-    QProgressBar, QTextEdit, QVBoxLayout, QWidget, QInputDialog, QFormLayout, QFileDialog
+    QProgressBar, QTextEdit, QVBoxLayout, QWidget, QInputDialog, QFormLayout, QFileDialog,
+    QGraphicsDropShadowEffect
 )
 from PySide6.QtCore import QSettings
 
@@ -186,6 +187,34 @@ class Worker(QObject):
         self.done.emit("Minecraft запущен. XDvisuals загружен из папки mods.")
 
 
+
+class AnimatedButton(QPushButton):
+    """Button with a restrained animated blue glow on hover."""
+    def __init__(self, text="", parent=None):
+        super().__init__(text, parent)
+        self.shadow = QGraphicsDropShadowEffect(self)
+        self.shadow.setBlurRadius(0)
+        self.shadow.setOffset(0, 0)
+        self.shadow.setColor(QColor(105, 158, 255, 150))
+        self.setGraphicsEffect(self.shadow)
+        self._glow = QPropertyAnimation(self.shadow, b"blurRadius", self)
+        self._glow.setDuration(190)
+        self._glow.setEasingCurve(QEasingCurve.Type.OutCubic)
+
+    def _animate_glow(self, target):
+        self._glow.stop()
+        self._glow.setStartValue(self.shadow.blurRadius())
+        self._glow.setEndValue(target)
+        self._glow.start()
+
+    def enterEvent(self, event):
+        self._animate_glow(17)
+        super().enterEvent(event)
+
+    def leaveEvent(self, event):
+        self._animate_glow(0)
+        super().leaveEvent(event)
+
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -198,6 +227,9 @@ class MainWindow(QMainWindow):
         self.settings = QSettings("XDvisuals", "Loader")
         self.game_dir = Path(self.settings.value("game_dir", str(GAME_DIR)))
         self.ram_gb = int(self.settings.value("ram_gb", 4))
+        self._intro_animation = None
+        self._progress_animation = None
+        self._intro_started = False
 
         root = QWidget()
         layout = QVBoxLayout(root)
@@ -254,15 +286,15 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.status)
 
         actions = QHBoxLayout()
-        self.install_button = QPushButton("УСТАНОВИТЬ XDvisuals")
+        self.install_button = AnimatedButton("УСТАНОВИТЬ XDvisuals")
         self.install_button.clicked.connect(self.install)
-        self.offline_button = QPushButton("ОФФЛАЙН")
+        self.offline_button = AnimatedButton("ОФФЛАЙН")
         self.offline_button.clicked.connect(self.login_offline)
         self.offline_button.setObjectName("secondary")
-        self.login_button = QPushButton("ВОЙТИ ЧЕРЕЗ ELY.BY")
+        self.login_button = AnimatedButton("ВОЙТИ ЧЕРЕЗ ELY.BY")
         self.login_button.clicked.connect(self.login_elyby)
         self.login_button.setObjectName("secondary")
-        self.play_button = QPushButton("ИГРАТЬ")
+        self.play_button = AnimatedButton("ИГРАТЬ")
         self.play_button.clicked.connect(self.play)
         self.play_button.setEnabled(False)
         actions.addWidget(self.install_button)
@@ -293,6 +325,18 @@ class MainWindow(QMainWindow):
             QProgressBar { background: #252830; border: 0; border-radius: 6px; height: 12px; text-align: center; }
             QProgressBar::chunk { background: #8db4ff; border-radius: 6px; }
         """)
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        if not self._intro_started:
+            self._intro_started = True
+            self.setWindowOpacity(0.0)
+            self._intro_animation = QPropertyAnimation(self, b"windowOpacity", self)
+            self._intro_animation.setDuration(520)
+            self._intro_animation.setEasingCurve(QEasingCurve.Type.OutCubic)
+            self._intro_animation.setStartValue(0.0)
+            self._intro_animation.setEndValue(1.0)
+            self._intro_animation.start()
 
     def open_settings(self):
         dialog = QDialog(self)
@@ -358,7 +402,14 @@ class MainWindow(QMainWindow):
 
     def on_progress(self, value, message):
         if value >= 0:
-            self.progress.setValue(value)
+            if self._progress_animation is not None:
+                self._progress_animation.stop()
+            self._progress_animation = QPropertyAnimation(self.progress, b"value", self)
+            self._progress_animation.setDuration(260)
+            self._progress_animation.setEasingCurve(QEasingCurve.Type.OutCubic)
+            self._progress_animation.setStartValue(self.progress.value())
+            self._progress_animation.setEndValue(value)
+            self._progress_animation.start()
         self.status.setText(message)
         self.log.append(message)
 
