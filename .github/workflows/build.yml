@@ -87,7 +87,7 @@ jobs:
 
           path = Path("gradle.properties")
           content = path.read_text(encoding="utf-8")
-          match = re.search(r"(?m)^mod_version=(\d+)\\.(\d+)\\.(\d+)$", content)
+          match = re.search(r"(?m)^mod_version=(\d+)\.(\d+)\.(\d+)$", content)
           if not match:
               raise SystemExit("mod_version not found or has an unsupported format")
           major, minor, patch = map(int, match.groups())
