@@ -175,8 +175,7 @@ public class WatermarkHudElement extends HudElement {
         float drawX = x + pad;
         float logoY = y + (rowHeight - logoSize) / 2.0f;
         renderer.a(XDvisualsIcons.get(XDvisualsIcons.LOGO), drawX, logoY,
-                logoSize, logoSize, logoSize * 0.22f, 1.0f, 1.0f,
-                -1.0f, -1.0f, alpha(accent, 1.0f), matrices);
+                logoSize, logoSize, Color.WHITE, matrices);
         drawX += logoSize + gap;
         float textY = y + 7.0f * scale;
         font.a(brand, drawX, (double)textY, white, matrices);
