@@ -78,23 +78,6 @@ public class PlayerListHudMixin {
     }
 
     @Unique
-    private List<String[]> getTabNames() {
-        long now = System.currentTimeMillis();
-        if (now - this.tabNamesTime > 1000L) {
-            this.tabNamesTime = now;
-            this.tabNamesLower.clear();
-            if (this.client.player != null && this.client.player.networkHandler != null) {
-                for (PlayerListEntry PlayerListEntryVar : this.client.player.networkHandler.getListedPlayerListEntries()) {
-                    String name;
-                    if (PlayerListEntryVar.getProfile() == null || PlayerListEntryVar.getProfile().getName() == null || (name = PlayerListEntryVar.getProfile().getName()).length() < 3) continue;
-                    this.tabNamesLower.add(new String[]{name.toLowerCase(), name});
-                }
-            }
-        }
-        return this.tabNamesLower;
-    }
-
-    @Unique
     private boolean isSelfRow(String label) {
         if (!this.fHighlightSelf) {
             return false;
