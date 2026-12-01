@@ -251,7 +251,7 @@ extends Screen {
         Identifier identifier = XDvisualsIcons.get("logo_menu");
         if (identifier != null) {
             object = ClientColor.currentColor();
-            s7swsm2.a(identifier, f7, f8, 72.0f, 72.0f, 8.639999f, 0.0f, 0.0f, 1.0f, 1.0f, (Color)(object != null ? object : new Color(255, 255, 255, 255)), matrixStack);
+            s7swsm2.a(identifier, f7, f8, 72.0f, 72.0f, Color.WHITE, matrixStack);
         }
         object = ClientFonts.b[14];
         FontRenderer v6hnga2 = ClientFonts.a[10];
