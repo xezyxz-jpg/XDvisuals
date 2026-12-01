@@ -54,7 +54,6 @@
     "ParticleManagerMixin",
     "PlayerEntityMixin",
     "PlayerEntityRendererMixin",
-    "LocalCapeMixin",
     "PlayerListHudMixin",
     "PlayerListMixin",
     "ScoreboardMixin",
