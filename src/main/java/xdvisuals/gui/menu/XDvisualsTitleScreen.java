@@ -240,18 +240,18 @@ extends Screen {
         float f4 = this.screenW();
         float f5 = this.screenH();
         float f6 = this.getCenterY();
-        Color color3 = ClientColor.currentColor();
-        s7swsm2.a(MENU_BG, 0.0f, 0.0f, f4, f5, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, color3 != null ? color3 : new Color(255, 255, 255, 255), matrixStack);
+        // Keep the generated monochrome background neutral; accent colours must not tint the image.
+        s7swsm2.a(MENU_BG, 0.0f, 0.0f, f4, f5, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, Color.WHITE, matrixStack);
         float f7 = (f4 - 72.0f) / 2.0f;
         float f8 = f6 - 140.0f;
         float f9 = 158.40001f;
         float f10 = f7 - 43.200005f;
         float f11 = f8 - 43.200005f;
-        s7swsm2.a(BLOOM_TEX, f10, f11, 158.40001f, 158.40001f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, pryrvd.a(pryrvd.ACCENT, 180), matrixStack);
+        s7swsm2.a(BLOOM_TEX, f10, f11, 158.40001f, 158.40001f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, new Color(255, 255, 255, 70), matrixStack);
         Identifier identifier = XDvisualsIcons.get("logo_menu");
         if (identifier != null) {
-            object = ClientColor.currentColor();
-            s7swsm2.a(identifier, f7, f8, 72.0f, 72.0f, 8.639999f, 0.0f, 0.0f, 1.0f, 1.0f, (Color)(object != null ? object : new Color(255, 255, 255, 255)), matrixStack);
+            // Draw the new black-and-white X mark without applying the selected HUD accent.
+            s7swsm2.a(identifier, f7, f8, 72.0f, 72.0f, 8.639999f, 0.0f, 0.0f, 1.0f, 1.0f, Color.WHITE, matrixStack);
         }
         object = ClientFonts.b[14];
         FontRenderer v6hnga2 = ClientFonts.a[10];
