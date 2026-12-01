@@ -70,7 +70,7 @@ public class tfzl8f extends ijsfy3 {
         float center1 = y + ROW_H / 2.0f;
         float center2 = row2Y + ROW_H / 2.0f;
 
-        Color panel = this.a(pryrvd.a(pryrvd.PANEL_BG_TOP, 242), alpha);
+        Color panel = this.a(pryrvd.a(pryrvd.PANEL_BG_TOP, 155), alpha);
         Color accentBase = ClientColor.currentColor() != null ? ClientColor.currentColor() : pryrvd.ACCENT;
         Color accent = this.a(accentBase, alpha);
         Color white = this.a(TEXT_WHITE, alpha);
