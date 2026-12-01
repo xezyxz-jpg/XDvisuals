@@ -7,6 +7,7 @@ on:
     branches:
       - main
       - feature/replace-logo-watermark-menu
+      - feature/local-cape-self-badge-sharp-logo
 
 permissions:
   contents: write
