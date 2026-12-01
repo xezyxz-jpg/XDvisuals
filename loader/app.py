@@ -13,8 +13,8 @@ import uuid as uuid_lib
 from pathlib import Path
 
 import minecraft_launcher_lib
-from PySide6.QtCore import QObject, Signal, QThread, QPropertyAnimation, QEasingCurve, Qt
-from PySide6.QtGui import QFont, QColor, QPixmap, QIcon
+from PySide6.QtCore import QObject, Signal, QThread, QPropertyAnimation, QEasingCurve
+from PySide6.QtGui import QFont, QColor
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QDialog, QDialogButtonBox, QHBoxLayout,
     QLabel, QLineEdit, QMainWindow, QMessageBox, QPushButton,
@@ -237,20 +237,8 @@ class MainWindow(QMainWindow):
         layout.setSpacing(16)
 
         header = QHBoxLayout()
-        logo = QLabel()
+        logo = QLabel("XD")
         logo.setObjectName("logo")
-        logo.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        logo_path = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent)) / "logo.png"
-        logo_pixmap = QPixmap(str(logo_path))
-        if not logo_pixmap.isNull():
-            logo.setPixmap(logo_pixmap.scaled(
-                56, 56,
-                Qt.AspectRatioMode.KeepAspectRatio,
-                Qt.TransformationMode.SmoothTransformation
-            ))
-            self.setWindowIcon(QIcon(str(logo_path)))
-        else:
-            logo.setText("XD")
         title_box = QVBoxLayout()
         title = QLabel("XDvisuals Loader")
         title.setObjectName("title")
