@@ -234,31 +234,56 @@ implements ShapeRenderer {
 
     @Override
     public void a(Identifier identifier, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, Color color, MatrixStack matrixStack, boolean bl) {
-        Window window = MinecraftClient.getInstance().getWindow();
+        MinecraftClient client = MinecraftClient.getInstance();
+        int textureId = client.getTextureManager().getTexture(identifier).getGlId();
+        int filter = bl ? 9728 : 9729;
+        GlStateManager._activeTexture(33984);
+        GlStateManager._bindTexture(textureId);
+        GL11.glTexParameteri(3553, 10241, filter);
+        GL11.glTexParameteri(3553, 10240, filter);
+
         Optional<ShaderProgram> optional = DefaultShaders.getRegistry().find("round_texture");
-        if (optional.isPresent()) {
-            ShaderProgram s5pbng2 = optional.get();
-            int n = MinecraftClient.getInstance().getTextureManager().getTexture(identifier).getGlId();
-            GlStateManager._activeTexture((int)33984);
-            GlStateManager._bindTexture((int)n);
-            int n2 = bl ? 9728 : 9729;
-            GL11.glTexParameteri((int)3553, (int)10241, (int)n2);
-            GL11.glTexParameteri((int)3553, (int)10240, (int)n2);
-            s5pbng2.d();
-            s5pbng2.a("location", f * ScaledGuiProjection.d(), (float)window.getHeight() - f4 * ScaledGuiProjection.d() - f2 * ScaledGuiProjection.d());
-            s5pbng2.a("rectSize", f3 * ScaledGuiProjection.d(), f4 * ScaledGuiProjection.d());
-            s5pbng2.a("radius", f5);
-            s5pbng2.b("tex", 0);
-            s5pbng2.a("u", f6);
-            s5pbng2.a("v", f7);
-            s5pbng2.a("w", f8);
-            s5pbng2.a("h", f9);
-            s5pbng2.a("tintColor", color);
+        if (optional.isPresent() && optional.get().b()) {
+            Window window = client.getWindow();
+            ShaderProgram shader = optional.get();
+            shader.d();
+            shader.a("location", f * ScaledGuiProjection.d(),
+                    (float) window.getHeight() - f4 * ScaledGuiProjection.d() - f2 * ScaledGuiProjection.d());
+            shader.a("rectSize", f3 * ScaledGuiProjection.d(), f4 * ScaledGuiProjection.d());
+            shader.a("radius", f5);
+            shader.b("tex", 0);
+            shader.a("u", f6);
+            shader.a("v", f7);
+            shader.a("w", f8);
+            shader.a("h", f9);
+            shader.a("tintColor", color);
+            BlendedRenderScope.runBlended(() -> this.a(f, f2, f3, f4));
+            shader.e();
+        } else {
+            // The custom rounded-texture shader can fail to compile on some drivers.
+            // Draw the same image with Minecraft's built-in textured-colour pipeline.
+            RenderSystem.setShaderTexture(0, textureId);
+            RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
             BlendedRenderScope.runBlended(() -> {
-                this.a(f, f2, f3, f4);
+                Matrix4f matrix = matrixStack.peek().getPositionMatrix();
+                BufferBuilder buffer = Tessellator.getInstance().begin(
+                        VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+                float u0 = f6;
+                float v0 = f7;
+                float u1 = f6 + f8;
+                float v1 = f7 + f9;
+                int red = color.getRed();
+                int green = color.getGreen();
+                int blue = color.getBlue();
+                int alpha = color.getAlpha();
+                buffer.vertex(matrix, f, f2, 0.0f).texture(u0, v1).color(red, green, blue, alpha);
+                buffer.vertex(matrix, f, f2 + f4, 0.0f).texture(u0, v0).color(red, green, blue, alpha);
+                buffer.vertex(matrix, f + f3, f2 + f4, 0.0f).texture(u1, v0).color(red, green, blue, alpha);
+                buffer.vertex(matrix, f + f3, f2, 0.0f).texture(u1, v1).color(red, green, blue, alpha);
+                BufferRenderer.drawWithGlobalProgram((BuiltBuffer) buffer.end());
             });
-            s5pbng2.e();
         }
+        GlStateManager._bindTexture(0);
     }
 }
 
